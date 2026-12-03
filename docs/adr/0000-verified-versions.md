@@ -63,8 +63,27 @@ digest that was actually used.
 
 ## Live probe results
 
-Task 2 fills this section with the embedding dimension read from a probe call and the
-`ollama list` digests of the models actually used.
+Recorded on 2026-12-04 against Ollama 0.40.19 on the owner's machine (RTX 4070 SUPER
+12 GB), with `uv run pytest -m live tests/live -v` in `api/`: 3 passed.
+
+- `bge-m3:567m` returns vectors of dimension **1024** through `POST /v1/embeddings`.
+  The Turkish pair ("yıllık izin", "senelik tatil hakkı") scored cosine 0.709, the
+  unrelated pair ("yıllık izin", "banka promosyonu") 0.407.
+- `gemma4:12b` returned `{"city": "Ankara"}` for the probe schema through
+  `POST /v1/chat/completions` with `response_format: json_schema`, `strict: true`.
+- The first chat request after a cold start can exceed the 60-second timeout while
+  the generation model loads next to the embedding model; warm requests took about
+  five seconds. Live runs therefore send one warm-up request first.
+
+Models used, from `GET /api/tags` (the data behind `ollama list`):
+
+| Tag | Digest | Parameters | Quantisation |
+|---|---|---|---|
+| `bge-m3:567m` | `7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab` | 566.70M | F16 |
+| `gemma4:12b` | `4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c` | 11.9B | Q4_K_M |
+
+The generation model used is the local image above, not the newer registry image; a
+later pull changes this digest and must be recorded here.
 
 ## Consequences
 
