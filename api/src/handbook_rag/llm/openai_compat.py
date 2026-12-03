@@ -6,7 +6,6 @@ import httpx
 
 from handbook_rag.llm.client import ChatResult, LlmOutputError, LlmUnavailable
 
-EMBED_TIMEOUT_S = 120.0  # a cold model load can take longer than a chat round trip
 FALLBACK_SCHEMA_NAME = "response"
 
 
@@ -91,11 +90,13 @@ class OpenAICompatEmbedder:
         api_key: str,
         model: str,
         http: httpx.AsyncClient | None = None,
+        *,
+        timeout_s: float = 60.0,
     ) -> None:
         self._url = f"{base_url.rstrip('/')}/embeddings"
         self._api_key = api_key
         self._model = model
-        self._http = http or httpx.AsyncClient(timeout=EMBED_TIMEOUT_S)
+        self._http = http or httpx.AsyncClient(timeout=timeout_s)
         self._dimension: int | None = None
         self.slug = re.sub(r"[^a-z0-9]", "-", model)
 

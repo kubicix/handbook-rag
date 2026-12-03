@@ -11,6 +11,9 @@ def make_clients(settings: Settings) -> tuple[ChatClient, Embedder]:
         settings.llm_base_url, settings.llm_api_key, settings.llm_model, settings.llm_timeout_s
     )
     embedder = OpenAICompatEmbedder(
-        settings.effective_embed_base_url, settings.llm_api_key, settings.embed_model
+        settings.effective_embed_base_url,
+        settings.llm_api_key,
+        settings.embed_model,
+        timeout_s=settings.llm_timeout_s,
     )
     return chat, embedder

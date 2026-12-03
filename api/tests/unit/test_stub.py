@@ -86,3 +86,10 @@ def test_make_clients_returns_stubs_or_http_clients() -> None:
     chat, embedder = make_clients(Settings(_env_file=None, llm_provider="openai_compat"))
     assert isinstance(chat, OpenAICompatChat) and isinstance(embedder, OpenAICompatEmbedder)
     assert embedder.slug == "bge-m3-567m"
+
+
+def test_make_clients_passes_the_configured_timeout_to_both_clients() -> None:
+    chat, embedder = make_clients(Settings(_env_file=None, llm_timeout_s=12.5))
+    assert isinstance(chat, OpenAICompatChat) and isinstance(embedder, OpenAICompatEmbedder)
+    assert chat._http.timeout.read == 12.5
+    assert embedder._http.timeout.read == 12.5
