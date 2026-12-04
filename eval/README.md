@@ -88,7 +88,9 @@ the clarification should offer: the option groups, or both versions of a version
   machine-translated documents, and name every reading in `notes`.
 - A versioned question that states a date sets `as_of` to that date, expects `answer`, and
   puts the other version's figure in `must_not_match`. A versioned question without a date
-  expects `clarify` (or `answer` and `clarify`) with `clarify_gold` expecting a date.
+  expects `clarify` (or `answer` and `clarify`) with `clarify_gold` expecting a date. One
+  exception: `os-dev-004` states its dates but keeps `as_of: null`, because the plan fixes it
+  as the test of date extraction.
 - `must_include` holds the facts a correct answer cannot omit, as short strings written as
   they appear in the clause, for example "18 iş günü" or "6.000".
 - `must_not_match` holds what would make the answer wrong: the other version's figure, the
