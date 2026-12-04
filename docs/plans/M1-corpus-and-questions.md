@@ -41,6 +41,8 @@ marked **Owner** stop and wait for Kubilay.
 
 **Files:**
 - Modify: `api/src/handbook_rag/corpus/model.py`, `api/src/handbook_rag/corpus/loader.py`
+  (M0 left two checks open: `translation_status` must be one of the three literals, and the
+  front-matter `lang` must match the language directory; `validate_collection` covers both)
 - Create: `api/src/handbook_rag/corpus/validate.py`
 - Modify: `api/src/handbook_rag/cli.py` (commands `corpus validate`, `corpus stats`)
 - Create: `.gitattributes`
@@ -56,7 +58,9 @@ marked **Owner** stop and wait for Kubilay.
   CLI `handbook-rag corpus validate` (exit 1 and one line per error) and `handbook-rag corpus stats --format md`.
 
 - [ ] **Step 1: Write `.gitattributes`.** `data/** text eol=lf`, `eval/** text eol=lf`,
-  `data/collections/clef/en/** -text`. Hashes in Task 7 depend on it.
+  `*.sh text eol=lf`, `*.ps1 text eol=lf`, `data/collections/clef/en/** -text`. Hashes
+  in Task 7 depend on it; the script lines keep `scripts/smoke.sh` runnable in bash on a
+  Windows clone with `core.autocrlf=true` (found in M0).
 - [ ] **Step 2: Write the failing loader tests** on a fixture `egitim.md` that follows
   the example of design section 5.3 with both limit clauses and one unversioned clause
 

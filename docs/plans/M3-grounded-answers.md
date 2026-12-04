@@ -261,6 +261,7 @@ async def test_missing_date_asks_the_basis_question():
 
 **Files:**
 - Modify: `api/src/handbook_rag/answer/pipeline.py`, `api/src/handbook_rag/api/app.py`, `api/src/handbook_rag/api/errors.py`
+- Modify: `compose.yaml` (the `api` healthcheck), `scripts/smoke.sh`, `scripts/smoke.ps1` (see Step 4)
 - Create: `api/tests/fixtures/stub_script_samples.json`
 - Test: `api/tests/integration/test_ask.py`, `api/tests/unit/test_pipeline_errors.py`
 
@@ -366,9 +367,17 @@ async def test_ready_reports_a_missing_model_endpoint(app_with(chat=FakeChat([Ll
 
 - [ ] **Step 3: Run both files.** Expected: FAIL (the M0 pipeline has no version step, validation or error mapping).
 - [ ] **Step 4: Implement the pipeline and handlers, write the script file, run again.**
-  `SearchService` wraps the Elasticsearch client's connection and timeout errors in
-  `SearchUnavailable`. `/api/health/ready` checks Elasticsearch, the index for the
-  configured embedder, and one embedding call. Script entries may match on a passage
+  `SearchService` wraps the Elasticsearch client's connection and timeout errors, and
+  every `ApiError` with status 429 or 5xx, in `SearchUnavailable` (in M0 those API
+  errors still surface as a 500). `/api/health/ready` checks Elasticsearch, the index for
+  the configured embedder, and one embedding call. Because ready now needs the index,
+  a fresh stack is not ready until it has been ingested, while Compose's `up --wait`
+  and both smoke scripts wait before they ingest (M0 ruling R4). So in the same step:
+  the `api` healthcheck in `compose.yaml` calls `/api/health/live`; both smoke scripts
+  wait for `/api/health/live`, run the ingest, and then require `/api/health/ready` to
+  answer 200 before they ask the question. Re-run the stub-mode smoke run of M0 Task 5
+  Step 4 and expect `SMOKE OK`. Add a test that a request body which is not valid UTF-8
+  gets a 422 `invalid_request` problem response, not FastAPI's plain 400. Script entries may match on a passage
   ID that appears in the prompt (for example `egitim/2025/limit`), which is how one
   question gets different scripted answers for different dates. Expected: all pass.
 - [ ] **Step 5: Commit.** `git commit -m "feat: full answer pipeline behind /api/ask"`
