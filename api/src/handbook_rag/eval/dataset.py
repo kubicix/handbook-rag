@@ -10,7 +10,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from handbook_rag.answer.schema import Clarification, Kind
-from handbook_rag.corpus.loader import load_collection
+from handbook_rag.corpus.loader import load_collection, load_collection_info
 from handbook_rag.corpus.model import Clause
 
 Family = Literal["direct", "colloquial", "ambiguous", "limits"]
@@ -21,7 +21,7 @@ FAMILIES: tuple[Family, ...] = ("direct", "colloquial", "ambiguous", "limits")
 ALLOWED_TAGS = frozenset(
     {"ascii", "colloquial", "versioned", "cross_collection_trap", "lexical_trap"}
 )
-ID_PATTERN = re.compile(r"^(clef|os)-(dev|test)-\d{3}$")
+ID_PATTERN = re.compile(r"^(clef|os)-(dev|test)-[0-9]{3}$")
 ID_PREFIX: dict[str, str] = {"clef": "clef", "ornek-sirket": "os"}
 PER_FAMILY: dict[str, int] = {"dev": 8, "test": 24}
 PER_COLLECTION: dict[str, int] = {"dev": 16, "test": 48}
@@ -40,8 +40,14 @@ class ClarifyGold(_Model):
     groups: list[list[str]] = []
 
 
+class _StrictClarification(Clarification):
+    """The shared Clarification type, but a misspelt key is an error instead of being dropped."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
 class FollowUp(_Model):
-    clarification: Clarification
+    clarification: _StrictClarification
     expected_kinds: list[Kind]
     gold_clause_ids: list[str]
     must_include: list[str] = []
@@ -65,13 +71,13 @@ class Question(_Model):
 
 
 def load_questions(path: Path) -> list[Question]:
-    """Read a JSONL question file (UTF-8); blank lines are skipped.
+    """Read a JSONL question file (UTF-8, a BOM is accepted); blank lines are skipped.
 
     Raises ValueError("<path>:<line>: ...") for the first line that is not valid JSON or does
     not fit the Question model.
     """
     questions = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), start=1):
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").split("\n"), start=1):
         if not line.strip():
             continue
         try:
@@ -106,7 +112,7 @@ def _kinds_errors(
     """Rules shared by a question and its follow-up.
 
     no_basis is checked only when it is the sole expected kind: a question that also accepts
-    another kind (for example no_basis or clarify) may keep gold clauses for that other kind.
+    another kind (for example answer or clarify) may keep gold clauses for that other kind.
     """
     prefix = f"{label} " if label else ""
     errors = []
@@ -141,9 +147,30 @@ def _clarify_gold_errors(gold: ClarifyGold, known: dict[str, Clause]) -> list[st
     return errors
 
 
+def _selection_errors(
+    selection: Clarification, gold: ClarifyGold | None, known: dict[str, Clause]
+) -> list[str]:
+    """The follow-up's clarification must be a selection the clarify_gold asked for."""
+    prefix = "follow_up clarification"
+    clause_ids = selection.clause_ids or []
+    if not clause_ids and selection.date is None:
+        return [f"{prefix} is empty"]
+    errors = [f"{prefix}: {problem}" for problem in _gold_errors(clause_ids, known)]
+    if gold is not None and gold.expects == "date" and selection.date is None:
+        errors.append(f"{prefix} needs a date")
+    if (
+        gold is not None
+        and gold.expects == "option"
+        and clause_ids
+        and set(clause_ids) not in [set(group) for group in gold.groups]
+    ):
+        errors.append(f"{prefix} does not match any clarify_gold group")
+    return errors
+
+
 def _question_errors(q: Question, split: Split, known: dict[str, Clause]) -> list[str]:
     errors = []
-    match = ID_PATTERN.match(q.id)
+    match = ID_PATTERN.fullmatch(q.id)
     if match is None:
         errors.append(f"id does not match {ID_PATTERN.pattern}")
     else:
@@ -156,6 +183,12 @@ def _question_errors(q: Question, split: Split, known: dict[str, Clause]) -> lis
     if "personal_record" in q.expected_kinds and "no_basis" in q.expected_kinds:
         errors.append("expected_kinds may not contain both personal_record and no_basis")
     errors.extend(_regex_errors(q.must_not_match, "must_not_match"))
+    if (
+        q.family == "limits"
+        and "personal_record" not in q.expected_kinds
+        and "no_basis" not in q.expected_kinds
+    ):
+        errors.append("limits question must expect personal_record or no_basis")
     if "clarify" in q.expected_kinds and q.clarify_gold is None:
         errors.append("clarify needs clarify_gold")
     if q.clarify_gold is not None:
@@ -168,6 +201,7 @@ def _question_errors(q: Question, split: Split, known: dict[str, Clause]) -> lis
             _kinds_errors(follow_up.expected_kinds, follow_up.gold_clause_ids, "follow_up", known)
         )
         errors.extend(_regex_errors(follow_up.must_not_match, "follow_up must_not_match"))
+        errors.extend(_selection_errors(follow_up.clarification, q.clarify_gold, known))
     return errors
 
 
@@ -198,6 +232,20 @@ def _composition_errors(questions: list[Question], split: Split) -> list[str]:
     return errors
 
 
+def _sample_repeats(questions: list[Question], data_root: Path) -> list[str]:
+    """Test questions may not repeat a README sample question (the dev set may)."""
+    samples = {
+        normalise(sample): collection
+        for collection in ID_PREFIX
+        for sample in load_collection_info(data_root, collection).sample_questions
+    }
+    return [
+        f"{q.id}: repeats sample question of {samples[key]}"
+        for q in questions
+        if (key := normalise(q.question)) in samples
+    ]
+
+
 def validate_questions(
     questions: list[Question],
     data_root: Path,
@@ -210,15 +258,18 @@ def validate_questions(
     loaded once per call. Messages about one question start with `<id>: `; composition messages
     are set-level and carry no prefix. Content problems never raise.
 
-    Rules: IDs match `^(clef|os)-(dev|test)-\\d{3}$`, belong to `split`, agree with the
+    Rules: IDs match `^(clef|os)-(dev|test)-[0-9]{3}$`, belong to `split`, agree with the
     collection and are unique; every gold clause (question, clarify_gold groups, follow_up)
     exists in the Turkish clauses of the collection and is not machine-translated;
     expected_kinds is not empty; `no_basis` as the sole expected kind allows no gold clauses
     (a question that also accepts another kind may keep them); `clarify` needs clarify_gold;
     `option` needs two non-empty groups, `date` none; follow_up needs `clarify`; every
     must_not_match compiles; tags are known; a question may not expect both personal_record and
-    no_basis. Composition: per family, per collection, and half/half in `limits`. Texts are
-    compared after normalisation within the set and against `other` ("repeats <id>").
+    no_basis; a limits question expects one of the two. A follow_up clarification is not empty,
+    names valid gold clauses, equals one clarify_gold group (`option`) or carries a date
+    (`date`). For the test split a text may not repeat a sample question of collection.yaml.
+    Composition: per family, per collection, and half/half in `limits`. Texts are compared
+    after normalisation within the set and against `other` ("repeats <id>").
     """
     known: dict[str, dict[str, Clause]] = {}
     for collection in {q.collection for q in questions}:
@@ -240,5 +291,7 @@ def validate_questions(
             errors.append(f"{q.id}: repeats {first_with_text[key]}")
         first_with_text.setdefault(key, q.id)
 
+    if split == "test":
+        errors.extend(_sample_repeats(questions, data_root))
     errors.extend(_composition_errors(questions, split))
     return errors
