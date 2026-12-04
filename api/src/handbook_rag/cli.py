@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import sys
 from pathlib import Path
 from typing import Literal, cast
 
@@ -79,6 +80,9 @@ def main(argv: list[str] | None = None) -> int:
     stats_cmd.add_argument("--format", choices=("md",), default="md")
     stats_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
     args = parser.parse_args(argv)
+    reconfigure = getattr(sys.stdout, "reconfigure", None)
+    if reconfigure is not None:
+        reconfigure(encoding="utf-8")  # Turkish messages must not depend on the console codepage
 
     settings = get_settings()
     if args.data_dir is not None:

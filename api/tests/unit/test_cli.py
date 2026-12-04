@@ -46,3 +46,9 @@ def test_corpus_stats_prints_a_markdown_table(capsys: pytest.CaptureFixture[str]
     )
     assert lines[1] == "| --- | --- | --- | ---: | ---: | ---: |"
     assert lines[2].startswith("| ornek-sirket | tr | original | 1 | 3 | ")
+
+
+def test_corpus_validate_writes_utf_8(capfd: pytest.CaptureFixture[str]) -> None:
+    root = FIXTURES / "bad" / "missing_banner"
+    assert main(["corpus", "validate", "--data-dir", str(root)]) == 1
+    assert "Örnek Şirket · kurgusal politika" in capfd.readouterr().out

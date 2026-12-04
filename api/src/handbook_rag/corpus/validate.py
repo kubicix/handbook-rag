@@ -99,7 +99,7 @@ def _check_catalog(collection_root: Path, clause_ids: set[str]) -> list[str]:
     path = collection_root / "catalog.yaml"
     try:
         catalog: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as error:
+    except (OSError, ValueError, yaml.YAMLError) as error:
         return [f"catalog.yaml: cannot read catalog.yaml: {error}"]
     if not isinstance(catalog, dict):
         return ["catalog.yaml: catalog.yaml must map clause IDs to rules"]
@@ -168,4 +168,6 @@ def validate_collection(root: Path, collection_id: str) -> list[str]:
                     errors.extend(_duplicates(load_collection(root, collection_id, lang)))
                 except CorpusError as error:
                     errors.append(f"{_relative(error.path, collection_root)}: {error.message}")
+                except (ValueError, TypeError) as error:
+                    errors.append(f"{lang}/: invalid document: {error}")
     return errors

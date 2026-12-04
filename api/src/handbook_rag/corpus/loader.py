@@ -42,7 +42,7 @@ def split_front_matter(text: str, path: Path) -> tuple[dict[str, Any], int]:
         raise CorpusError(path, "unterminated YAML front matter")
     try:
         meta = yaml.safe_load(text[len(FRONT_MATTER_FENCE) : close + 1])
-    except yaml.YAMLError as error:
+    except (ValueError, yaml.YAMLError) as error:
         raise CorpusError(path, f"front matter is not valid YAML: {error}") from error
     if not isinstance(meta, dict):
         raise CorpusError(path, "front matter is not a mapping")
@@ -147,7 +147,7 @@ def load_collection_info(root: Path, collection_id: str) -> CollectionInfo:
     path = root / collection_id / "collection.yaml"
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as error:
+    except (OSError, ValueError, yaml.YAMLError) as error:
         raise CorpusError(path, f"cannot read collection.yaml: {error}") from error
     if not isinstance(raw, dict):
         raise CorpusError(path, "collection.yaml is not a mapping")

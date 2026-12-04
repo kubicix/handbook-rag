@@ -1,3 +1,4 @@
+import shutil
 from pathlib import Path
 
 import pytest
@@ -58,3 +59,40 @@ def test_unreadable_collection_yaml_is_reported(tmp_path: Path) -> None:
     (tmp_path / "x" / "collection.yaml").write_text("id: y\n", encoding="utf-8")
     errors = validate_collection(tmp_path, "x")
     assert errors and errors[0].startswith("collection.yaml: ")
+
+
+def _copy_versions(tmp_path: Path, languages: str) -> Path:
+    root = tmp_path / "root"
+    shutil.copytree(FIX / "versions", root)
+    collection_yaml = root / "ornek-sirket" / "collection.yaml"
+    text = collection_yaml.read_text(encoding="utf-8")
+    collection_yaml.write_text(text.replace("languages: [tr]", languages), encoding="utf-8")
+    return root
+
+
+def test_language_listed_without_directory_is_skipped(tmp_path: Path) -> None:
+    root = _copy_versions(tmp_path, "languages: [tr, en]")
+    assert validate_collection(root, "ornek-sirket") == []
+
+
+@pytest.mark.parametrize("valid_from", ["2025-13-45", '"2025-13-45"'])
+def test_bad_date_in_other_language_is_a_message(tmp_path: Path, valid_from: str) -> None:
+    root = _copy_versions(tmp_path, "languages: [tr, en]")
+    en = root / "ornek-sirket" / "en"
+    en.mkdir()
+    (en / "doc.md").write_text(
+        "---\ncollection: ornek-sirket\ndoc_id: doc\ntitle: Doc\nlang: en\nlicense: CC0-1.0\n"
+        f"translation_status: original\nclauses:\n  doc/a:\n    valid_from: {valid_from}\n---\n"
+        "## A {#doc/a}\n\nText.\n",
+        encoding="utf-8",
+    )
+    errors = validate_collection(root, "ornek-sirket")
+    assert len(errors) == 1 and errors[0].startswith("en/"), errors
+
+
+def test_bad_date_in_collection_yaml_is_a_message(tmp_path: Path) -> None:
+    root = _copy_versions(tmp_path, "languages: [tr]")
+    collection_yaml = root / "ornek-sirket" / "collection.yaml"
+    collection_yaml.write_text("id: ornek-sirket\nname: 2025-13-45\n", encoding="utf-8")
+    errors = validate_collection(root, "ornek-sirket")
+    assert len(errors) == 1 and errors[0].startswith("collection.yaml: "), errors
