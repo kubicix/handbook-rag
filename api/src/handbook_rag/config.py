@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     llm_api_key: str = "ollama"
     llm_model: str = "gemma4:12b"
     embed_base_url: str | None = None
-    embed_model: str = "bge-m3:567m"
+    embed_model: str = "embeddinggemma:300m"
     llm_provider: Literal["openai_compat", "stub"] = "openai_compat"
     stub_script: Path | None = None
     k_context: int = 5

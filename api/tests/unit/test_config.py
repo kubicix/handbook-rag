@@ -7,7 +7,7 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("ES_URL", "LLM_PROVIDER", "K_CONTEXT", "EMBED_BASE_URL"):
         monkeypatch.delenv(name, raising=False)
     s = Settings(_env_file=None)
-    assert s.llm_model == "gemma4:12b" and s.embed_model == "bge-m3:567m"
+    assert s.llm_model == "gemma4:12b" and s.embed_model == "embeddinggemma:300m"
     assert s.k_context == 5 and s.version_trigger_rank == 2
     assert s.effective_embed_base_url == s.llm_base_url
 

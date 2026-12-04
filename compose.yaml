@@ -31,7 +31,7 @@ services:
       LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-60}
       LLM_MODEL: ${LLM_MODEL:-gemma4:12b}
       EMBED_BASE_URL: ${EMBED_BASE_URL:-}
-      EMBED_MODEL: ${EMBED_MODEL:-bge-m3:567m}
+      EMBED_MODEL: ${EMBED_MODEL:-embeddinggemma:300m}
       DATA_DIR: /data
       STUB_SCRIPT: /stub/script.json
       K_CONTEXT: ${K_CONTEXT:-5}
@@ -77,7 +77,7 @@ services:
       OLLAMA_HOST: http://ollama:11434
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - ollama pull "${EMBED_MODEL:-bge-m3:567m}" && ollama pull "${LLM_MODEL:-gemma4:12b}"
+      - ollama pull "${EMBED_MODEL:-embeddinggemma:300m}" && ollama pull "${LLM_MODEL:-gemma4:12b}"
 
 volumes:
   es-data:

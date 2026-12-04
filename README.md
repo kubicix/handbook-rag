@@ -35,7 +35,7 @@ LLM_PROVIDER=stub K_CONTEXT=400 docker compose --profile app up --build -d --wai
 ./scripts/smoke.sh
 ```
 
-With a local Ollama on the host that has `gemma4:12b` and `bge-m3:567m` pulled:
+With a local Ollama on the host that has `gemma4:12b` and `embeddinggemma:300m` pulled:
 
 ```bash
 LLM_BASE_URL=http://host.docker.internal:11434/v1 docker compose --profile app up -d --wait
