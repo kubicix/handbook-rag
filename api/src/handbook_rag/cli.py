@@ -143,6 +143,13 @@ def retrieval_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"must be at least 1, got {value}")
+    return value
+
+
 def _run_line(label: str, path: Path, report: RetrievalReport) -> str:
     config = report.config
     parts = [f"{key}: {config[key]}" for key in ("lang", "chunker", "depth", "candidate_depth")]
@@ -172,11 +179,11 @@ def _compare_markdown(
 
 def compare_command(args: argparse.Namespace) -> int:
     """Run `eval compare`: paired Hit@k counts of two result files; exit 2 when they cannot pair."""
-    a, b = load_report(args.a), load_report(args.b)
-    try:
+    try:  # pydantic's ValidationError is a ValueError
+        a, b = load_report(args.a), load_report(args.b)
         result = compare_runs(a, b, method=args.method, k=args.k)
-    except ValueError as error:
-        print(error, file=sys.stderr)
+    except (OSError, ValueError) as error:
+        print(f"cannot compare: {error}", file=sys.stderr)
         return 2
     print(_compare_markdown(args, a, b, result), end="")
     return 0
@@ -248,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     compare_cmd.add_argument("--a", type=Path, required=True, help="First JSON results file.")
     compare_cmd.add_argument("--b", type=Path, required=True, help="Second JSON results file.")
     compare_cmd.add_argument("--method", choices=METHODS, default="hybrid")
-    compare_cmd.add_argument("--k", type=int, default=3)
+    compare_cmd.add_argument("--k", type=_positive_int, default=3)
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:

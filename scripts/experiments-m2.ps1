@@ -24,8 +24,12 @@ $Bge = "bge-m3:567m"
 $Gemma = "embeddinggemma:300m"
 
 function Invoke-Cli {
+    # uv and the CLI write progress to stderr; Windows PowerShell 5.1 turns that into an error
+    # record under "Stop". The exit code is the only failure test for a native command.
+    $ErrorActionPreference = "Continue"
     uv run --project api handbook-rag @args
-    if ($LASTEXITCODE -ne 0) { throw "handbook-rag $($args -join ' ') exited with $LASTEXITCODE" }
+    $code = $LASTEXITCODE
+    if ($code -ne 0) { throw "handbook-rag $($args -join ' ') exited with $code" }
 }
 
 function Invoke-Run([string]$Name, [string]$Embed, [string]$Chunker, [int]$Depth, [int]$CandidateDepth, [bool]$Ingest) {

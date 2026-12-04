@@ -156,3 +156,27 @@ def test_cli_compare_exits_2_with_the_refusal_message(
     assert main(["eval", "compare", "--a", a, "--b", b]) == 2
     captured = capsys.readouterr()
     assert "questions_sha256" in captured.err and captured.out == ""
+
+
+def test_cli_compare_exits_2_for_missing_or_malformed_files(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    good = _write(tmp_path / "a.json", make_run(A))
+    bad = tmp_path / "bad.json"
+    bad.write_text("{not a report", encoding="utf-8")
+    for other in (str(tmp_path / "missing.json"), str(bad)):
+        assert main(["eval", "compare", "--a", good, "--b", other]) == 2
+        captured = capsys.readouterr()
+        assert "cannot compare" in captured.err and "Traceback" not in captured.err
+        assert captured.out == ""
+
+
+def test_cli_compare_rejects_k_below_one(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = _write(tmp_path / "a.json", make_run(A))
+    for k in ("0", "-1"):
+        with pytest.raises(SystemExit) as exit_:
+            main(["eval", "compare", "--a", path, "--b", path, "--k", k])
+        assert exit_.value.code == 2
+        assert "at least 1" in capsys.readouterr().err
