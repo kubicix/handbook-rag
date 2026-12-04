@@ -15,7 +15,7 @@ Bu politika, her çalışanın iş haftasının büyük bölümünde aynı ofist
 * Ayda 1 hafta ofisten çalışan veya zamanının çoğunda uzaktan çalışan bir çalışan
 * Dağıtık bir ekip
 
-Mevcut şirket yapısı ileride değişirse, yukarıdaki durumları o zaman ele almalıyız. Bu belgenin amacı doğrultusunda uzaktan çalışmayı, ekibiyle aynı yerde çalışan bir Clef çalışanının evden veya her zamankinden farklı bir yerden çalışması olarak yorumluyoruz.
+Mevcut şirket yapısı ileride değişirse, yukarıdaki durumları o zaman ele almalıyız. Bu belgenin amacı doğrultusunda uzaktan çalışmayı, ekibiyle aynı yerde çalışan bir Clef çalışanının evden veya düzenli olarak çalışmadığı bir yerden çalışması olarak yorumluyoruz.
 
 ## Yaklaşım {#working-remotely/approach}
 
@@ -48,7 +48,7 @@ Clef'te uzaktan çalışmayı destekleyen politikaların çoğu yalnızca uzakta
 
 ## Uzun süreli uzaktan çalışmanın tanımı {#working-remotely/extended-definition}
 
-***Uzun süreli uzaktan çalışma dönemi, 2 günden uzun süren her uzaktan çalışmayı veya her zamankinden farklı bir yerden çalıştığımız her dönemi kapsar.***
+***Uzun süreli uzaktan çalışma dönemi, 2 günden uzun süren her uzaktan çalışmayı veya düzenli olarak çalışmadığımız bir yerden çalıştığımız her dönemi kapsar.***
 
 İki ardışık günden fazla uzaktan çalışmayı ya da evinizden farklı bir yerden (yani partnerinizin başka bir şehirdeki evinden) uzaktan çalışmayı planlıyorsanız, bu ek yönergelere uymanız gerekir. Uzun süreli uzaktan çalışma, standart uzaktan çalışmadan da fazla bir ayrıcalıktır — siz uzaktan çalışırken ekibin etkili olmasını sağlamak için sizden büyük miktarda ek çaba **gerektirecektir**.
 
