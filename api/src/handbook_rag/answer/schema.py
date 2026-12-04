@@ -1,0 +1,63 @@
+import datetime as dt
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from handbook_rag.retrieval.service import Hit
+
+Kind = Literal["answer", "clarify", "personal_record", "no_basis"]
+
+
+class ClarifyOption(BaseModel):
+    label: str
+    clause_ids: list[str]
+
+
+class LlmAnswer(BaseModel):
+    """What the model must return."""
+
+    kind: Kind
+    answer_text: str
+    citations: list[str]
+    clarify_question: str | None = None
+    clarify_options: list[ClarifyOption] = []
+
+
+class Clarification(BaseModel):
+    """What the client sends back after a clarify response."""
+
+    clause_ids: list[str] | None = None
+    date: dt.date | None = None
+
+
+class AskRequest(BaseModel):
+    collection_id: str
+    question: str = Field(min_length=1, max_length=500)
+    clarification: Clarification | None = None
+
+
+class Citation(BaseModel):
+    clause_id: str
+    doc_title: str
+    heading: str
+    version: str | None
+
+
+class ClarificationPrompt(BaseModel):
+    question: str
+    expects: Literal["option", "date"]
+    options: list[ClarifyOption] = []
+
+
+class AskResponse(BaseModel):
+    kind: Kind
+    answer_text: str
+    citations: list[Citation]
+    clarification: ClarificationPrompt | None
+    passages: list[Hit]
+    fallback: bool
+    attempts: int  # 0 when no generation call ran
+    timings_ms: dict[str, float]
+    trace_id: str | None
+    model: str
+    prompt_version: str

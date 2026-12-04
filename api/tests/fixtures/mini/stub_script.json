@@ -1,0 +1,13 @@
+[
+  {
+    "schema": "LlmAnswer",
+    "match": "bordromu",
+    "data": {
+      "kind": "answer",
+      "answer_text": "Çalışan Portalı → Belgelerim → Bordrolar.",
+      "citations": [
+        "bordro/erisim"
+      ]
+    }
+  }
+]

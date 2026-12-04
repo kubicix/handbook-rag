@@ -1,0 +1,28 @@
+import pytest
+
+from handbook_rag.config import Settings
+
+
+def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("ES_URL", "LLM_PROVIDER", "K_CONTEXT", "EMBED_BASE_URL"):
+        monkeypatch.delenv(name, raising=False)
+    s = Settings(_env_file=None)
+    assert s.llm_model == "gemma4:12b" and s.embed_model == "bge-m3:567m"
+    assert s.k_context == 5 and s.version_trigger_rank == 2
+    assert s.effective_embed_base_url == s.llm_base_url
+
+
+def test_env_override(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_PROVIDER", "stub")
+    monkeypatch.setenv("K_CONTEXT", "8")
+    s = Settings(_env_file=None)
+    assert s.llm_provider == "stub" and s.k_context == 8
+
+
+def test_empty_optional_values_are_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("EMBED_BASE_URL", "STUB_SCRIPT", "OTEL_EXPORTER_OTLP_ENDPOINT"):
+        monkeypatch.setenv(name, "")
+    s = Settings(_env_file=None)
+    assert s.embed_base_url is None and s.stub_script is None
+    assert s.otel_exporter_otlp_endpoint is None
+    assert s.effective_embed_base_url == s.llm_base_url
