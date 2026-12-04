@@ -180,7 +180,7 @@ def test_claims_never_say_production():
   10. **Decisions**: the ADR table with links.
   11. **Evaluation**: the method in one paragraph (question sets, freeze, test-run
       log); retrieval table on test; answer table on test; ablations (chunker,
-      embedder, rerank); cross-lingual result; "What missed"; the before and after
+      embedder; rerank was not run, ADR 0012); cross-lingual result; "What missed"; the before and after
       example; how to rerun (`scripts/reproduce`), and how a test-set run is logged.
   12. **Failure scenarios**: the table of `docs/testing.md`.
   13. **Measurements**: stage latency p50 and p95, hardware, the sentence "these are

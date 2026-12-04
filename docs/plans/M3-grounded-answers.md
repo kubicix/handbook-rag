@@ -35,6 +35,70 @@ source links and citations are built from index metadata; prompt changes bump
 
 ---
 
+### Task 0: Window text and clause expansion (added after M2)
+
+M2 made the `fixed` chunker the serving default (ADR 0004): a retrieved passage is a
+window of about 400 characters that can carry several clauses. Every later task of
+this plan works on clauses (prompt passages, citations, numeric grounding, version
+selection). The owner chose "small-to-big": search on windows, then expand the hits
+into the clauses they carry before anything else reads them.
+
+**Files:**
+- Modify: `api/src/handbook_rag/index/indexer.py` (`_document`)
+- Create: `api/src/handbook_rag/answer/expand.py`
+- Test: `api/tests/unit/test_indexer_document.py`, `api/tests/unit/test_expand.py`
+
+**Interfaces:**
+- Consumes: `Passage`, `Hit`, `CorpusStore` (M2 Task 4).
+- Produces: `_document` stores as `body` the passage's own text: for the `clause`
+  chunker the clause text (unchanged), for `fixed` the window text without the
+  prepended document title. `expand_to_clauses(hits: list[Hit], store: CorpusStore, collection_id: str, *, lang: str = "tr", only: list[str] | None = None) -> list[Hit]`
+  returns one clause-level `Hit` per distinct clause ID of the input hits, in order of
+  first appearance (rank order, then the order of `clause_ids` inside a window), with
+  `passage_id = clause_id`, `clause_ids = [clause_id]`, the window's `score`, and
+  `doc_title`, `heading`, `text` and the validity fields read from the store's clause;
+  ranks renumbered from 1; with `only`, clauses outside it are dropped.
+
+- [ ] **Step 1: Write the failing tests**
+
+```python
+def test_fixed_window_body_is_the_window_text():
+    p = next(p for p in chunk(load_collection(DATA, "ornek-sirket", "tr"), "fixed") if len(p.clause_ids) > 1)
+    body = _document(p, [0.0])["body"]
+    assert body == p.indexed_text.split("\n", 1)[1] and p.clause.doc_title not in body.splitlines()[0]
+
+def test_clause_body_is_unchanged():
+    p = chunk(load_collection(DATA, "ornek-sirket", "tr"), "clause")[0]
+    assert _document(p, [0.0])["body"] == p.clause.text
+
+def test_expand_keeps_rank_order_and_drops_duplicates():
+    store = CorpusStore(DATA)
+    hits = [window("bordro#f0", ["bordro/erisim", "bordro/odeme-gunu"], rank=1),
+            window("bordro#f1", ["bordro/odeme-gunu", "bordro/itiraz"], rank=2)]
+    out = expand_to_clauses(hits, store, "ornek-sirket")
+    assert [h.passage_id for h in out] == ["bordro/erisim", "bordro/odeme-gunu", "bordro/itiraz"]
+    assert [h.rank for h in out] == [1, 2, 3] and out[0].clause_ids == ["bordro/erisim"]
+    assert out[0].text == store.clause("ornek-sirket", "bordro/erisim").text
+
+def test_expand_reads_validity_from_the_clause():
+    out = expand_to_clauses([window("egitim#f1", ["egitim/2026/limit"], rank=1)], CorpusStore(DATA), "ornek-sirket")
+    assert out[0].version == "2026" and out[0].valid_from == date(2026, 1, 1)
+
+def test_expand_only_keeps_the_chosen_clauses():
+    hits = [window("bordro#f0", ["bordro/erisim", "bordro/odeme-gunu"], rank=1)]
+    assert [h.passage_id for h in expand_to_clauses(hits, CorpusStore(DATA), "ornek-sirket", only=["bordro/odeme-gunu"])] == ["bordro/odeme-gunu"]
+```
+
+  `window(passage_id, clause_ids, rank)` is a local test helper that builds a `Hit`
+  with placeholder text. Use the real window IDs and clause lists that `chunk` gives
+  for the current corpus; adjust the IDs above to them, never the assertions' intent.
+
+- [ ] **Step 2: Run, implement, run again.** Expected: all pass. Re-ingest is needed
+  for the new `body`; the integration `indexed` fixture rebuilds its indices per session.
+- [ ] **Step 3: Commit.** `git commit -m "feat: window body text and clause expansion for answers"`
+
+---
+
 ### Task 1: Answer contract and prompt builder
 
 **Files:**
@@ -266,7 +330,7 @@ async def test_missing_date_asks_the_basis_question():
 - Test: `api/tests/integration/test_ask.py`, `api/tests/unit/test_pipeline_errors.py`
 
 **Interfaces:**
-- Consumes: `SearchService`, `CorpusStore`, `select_version`, `build_answer_prompt`, `generate_validated`.
+- Consumes: `SearchService`, `CorpusStore`, `expand_to_clauses` (Task 0), `select_version`, `build_answer_prompt`, `generate_validated`.
 - Produces: `AnswerPipeline(search, chat, store: CorpusStore, settings)` with
   `async ask(req: AskRequest) -> AskResponse`; exceptions `UnknownCollection`,
   `InvalidRequest(detail)`, `SearchUnavailable` in `errors.py` with handlers mapping
@@ -276,10 +340,11 @@ async def test_missing_date_asks_the_basis_question():
   follow-ups (M4 reuses it for browser tests).
 - Stage order inside `ask`: (1) collection exists, else `UnknownCollection`;
   (2) every `clarification.clause_ids` entry is in `store.clause_ids(collection)`,
-  else `InvalidRequest`; (3) hybrid search, `top_n = k_context`, restricted when
-  clause IDs were sent; (4) `select_version`; a clarify decision returns at once with
+  else `InvalidRequest`; (3) hybrid search on `settings.chunker`, `top_n = k_context` windows, restricted when
+  clause IDs were sent, then `expand_to_clauses` (with `only` = the sent clause IDs);
+  every later stage and `AskResponse.passages` see clause-level hits; (4) `select_version`; a clarify decision returns at once with
   `kind="clarify"`, empty `answer_text`, no citations, `attempts=0`, `model` from settings;
-  (5) with an `as_of`, search again with it; (6) `generate_validated` with
+  (5) with an `as_of`, search again with it and expand again; (6) `generate_validated` with
   `selection_made = clarification is not None`; (7) build the response: citations
   resolved through the store, model `clarify` output mapped to
   `ClarificationPrompt(expects="option")`.
@@ -569,7 +634,8 @@ This task runs on the owner's machine with real models.
 - [ ] **Step 0: Check the live clarification path first.** With the real models, call
   `/api/search/compare` for "Promosyon ne zaman?" at `top_n = K_CONTEXT`. The
   clarify flow works live only when both `kariyer/terfi` and
-  `yan-hak/banka-promosyonu` are among the hybrid hits; BM25 cannot find the first,
+  `yan-hak/banka-promosyonu` are among the `clause_ids` of the hybrid hits (windows,
+  so one hit can carry both); BM25 cannot find the first,
   so it depends on dense retrieval. If it is missing, record the three rankings in
   `docs/progress.md`: that is the first dev finding, and `K_CONTEXT` or the
   embedding choice of M2 is reopened before any prompt work.
@@ -582,7 +648,8 @@ This task runs on the owner's machine with real models.
   Keep a change only when it helps by the rule. Stop when two consecutive changes do
   not help. Never open the test-set results during this step.
 - [ ] **Step 3: Tune `VERSION_TRIGGER_RANK` and confirm `K_CONTEXT`** on dev by the
-  rules; write the chosen values and their dev numbers into ADR 0006 and
+  rules (`K_CONTEXT` counts windows; M2 chose 3, ADR 0005, and the prompt receives
+  the clauses those windows carry); write the chosen values and their dev numbers into ADR 0006 and
   `config.py`.
 - [ ] **Step 4: Compare the two generation models** on dev with the final prompt
   (check the `qwen3:14b` tag and licence, add them to ADR 0000). Write ADR 0009 with

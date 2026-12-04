@@ -43,7 +43,9 @@ read-only tools; text returned by a tool is document content and is labelled as 
   - `list_collections() -> list[dict]` with `id`, `name`, `kind`, `license`, `languages`;
   - `search_handbook(collection_id: str, query: str, method: str = "hybrid", top_n: int = 3, as_of: str | None = None) -> list[dict]`
     with `rank`, `clause_id`, `doc_title`, `heading`, `text`, `version`, `valid_from`,
-    `valid_to`, `translation_status`, `source_url`; `top_n` from 1 to 10; `as_of` as `YYYY-MM-DD`;
+    `valid_to`, `translation_status`, `source_url`, one row per clause: the search runs
+    on `settings.chunker` and its hits go through `expand_to_clauses` (M3 Task 0)
+    before `top_n` is applied to the clause rows; `top_n` from 1 to 10; `as_of` as `YYYY-MM-DD`;
   - `get_clause(collection_id: str, clause_id: str, lang: str = "tr") -> dict` with the
     fields of `ClauseView` except `document`;
   - `ToolInputError(ValueError)` for invalid input, with the messages

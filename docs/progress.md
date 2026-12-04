@@ -56,6 +56,8 @@
 - `restrict_clause_ids=[]` gives zero hits.
 - The index does not record the corpus hash it was built from.
 
+- M3 Task 0: fixed-window documents store the first clause's full text as `body` (and so as `Hit.text`), not the window; M3 Task 0 fixes it and adds clause expansion.
+
 ## Notes for ADR 0002
 
 - The built-in Turkish stemmer does not unify `izinlerim` and `izin`: on `text` the first
