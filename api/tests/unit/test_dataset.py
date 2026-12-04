@@ -385,3 +385,9 @@ def test_test_question_may_not_repeat_a_sample_question() -> None:
 def test_dev_may_contain_the_sample_questions() -> None:
     q = Question(**good(question="Promosyon ne zaman?"))
     assert not any("sample question" in e for e in validate_questions([q], DATA, "dev"))
+
+
+def test_option_follow_up_with_only_a_date_is_an_error() -> None:
+    q = _clarify_question({"date": "2025-12-15"}, expects="option")
+    errors = validate_questions([q], DATA, "dev")
+    assert any("follow_up clarification needs clause_ids" in e for e in errors), errors

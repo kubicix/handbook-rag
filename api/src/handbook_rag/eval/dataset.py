@@ -158,13 +158,11 @@ def _selection_errors(
     errors = [f"{prefix}: {problem}" for problem in _gold_errors(clause_ids, known)]
     if gold is not None and gold.expects == "date" and selection.date is None:
         errors.append(f"{prefix} needs a date")
-    if (
-        gold is not None
-        and gold.expects == "option"
-        and clause_ids
-        and set(clause_ids) not in [set(group) for group in gold.groups]
-    ):
-        errors.append(f"{prefix} does not match any clarify_gold group")
+    if gold is not None and gold.expects == "option":
+        if not clause_ids:
+            errors.append(f"{prefix} needs clause_ids")
+        elif set(clause_ids) not in [set(group) for group in gold.groups]:
+            errors.append(f"{prefix} does not match any clarify_gold group")
     return errors
 
 
@@ -266,8 +264,8 @@ def validate_questions(
     `option` needs two non-empty groups, `date` none; follow_up needs `clarify`; every
     must_not_match compiles; tags are known; a question may not expect both personal_record and
     no_basis; a limits question expects one of the two. A follow_up clarification is not empty,
-    names valid gold clauses, equals one clarify_gold group (`option`) or carries a date
-    (`date`). For the test split a text may not repeat a sample question of collection.yaml.
+    names valid gold clauses, equals one clarify_gold group (`option`, so it needs clause_ids) or carries
+    a date (`date`). For the test split a text may not repeat a sample question of collection.yaml.
     Composition: per family, per collection, and half/half in `limits`. Texts are compared
     after normalisation within the set and against `other` ("repeats <id>").
     """
