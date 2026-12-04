@@ -1,0 +1,5414 @@
+{
+  "info": {
+    "date": "2026-12-04",
+    "commit": "2bfb2f59a909f36ad8483238a5778aed23c8a4d3",
+    "dirty": false,
+    "corpus_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+    "questions_sha256": "db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6",
+    "split": "test",
+    "embed_model": "bge-m3:567m",
+    "embed_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "llm_model": "gemma4:12b",
+    "llm_digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "prompt_version": "p0",
+    "hardware": "Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2",
+    "repeats": 1
+  },
+  "config": {
+    "lang": "tr",
+    "index_lang": "tr",
+    "chunker": "fixed",
+    "depth": 10,
+    "candidate_depth": 20,
+    "methods": [
+      "bm25",
+      "dense",
+      "hybrid"
+    ],
+    "questions in split": 96,
+    "questions scored (with gold clauses)": 84,
+    "questions skipped (gold not in the English set)": 0
+  },
+  "rows": [
+    {
+      "question_id": "os-test-001",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f2",
+        "kariyer#f1",
+        "uzaktan#f2",
+        "ise-baslangic#f0",
+        "izin#f0",
+        "hastalik#f0",
+        "egitim#f0",
+        "egitim#f1",
+        "yan-hak-banka#f1",
+        "referans#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-001",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f2",
+        "ise-baslangic#f0",
+        "ise-baslangic#f1",
+        "referans#f0",
+        "kariyer#f1",
+        "egitim-izni#f0",
+        "izin#f2",
+        "hastalik#f0",
+        "masraf#f1",
+        "fazla-mesai#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-001",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f2",
+        "ise-baslangic#f0",
+        "kariyer#f1",
+        "hastalik#f0",
+        "uzaktan#f2",
+        "referans#f0",
+        "izin#f0",
+        "referans#f1",
+        "egitim#f3",
+        "yan-hak-banka#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-002",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f3",
+        "egitim#f2",
+        "egitim#f0",
+        "egitim#f1",
+        "masraf#f0",
+        "egitim-izni#f1",
+        "kariyer#f2",
+        "egitim-izni#f0",
+        "yan-hak-banka#f1",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-002",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f2",
+        "egitim#f1",
+        "egitim#f3",
+        "egitim#f0",
+        "ise-baslangic#f0",
+        "egitim-izni#f0",
+        "referans#f1",
+        "yan-hak-banka#f1",
+        "ise-baslangic#f1",
+        "egitim-izni#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-002",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f2",
+        "egitim#f3",
+        "egitim#f1",
+        "egitim#f0",
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "yan-hak-banka#f1",
+        "ise-baslangic#f0",
+        "masraf#f0",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-003",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "izin#f1",
+        "izin#f0",
+        "hastalik#f1",
+        "yemek#f2",
+        "hastalik#f0",
+        "uzaktan#f2",
+        "yemek#f0",
+        "egitim#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-003",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim-izni#f1",
+        "egitim-izni#f0",
+        "izin#f0",
+        "uzaktan#f2",
+        "izin#f1",
+        "hastalik#f1",
+        "hastalik#f0",
+        "uzaktan#f0",
+        "uzaktan#f1",
+        "ise-baslangic#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-003",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "izin#f0",
+        "izin#f1",
+        "hastalik#f1",
+        "uzaktan#f2",
+        "hastalik#f0",
+        "ise-baslangic#f0",
+        "yemek#f2",
+        "uzaktan#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-004",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "izin#f0",
+        "izin#f2",
+        "egitim-izni#f0",
+        "izin#f1",
+        "uzaktan#f2",
+        "fazla-mesai#f0",
+        "hastalik#f1",
+        "egitim#f2",
+        "yemek#f2",
+        "kariyer#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-004",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "izin#f0",
+        "izin#f1",
+        "uzaktan#f2",
+        "hastalik#f0",
+        "ise-baslangic#f0",
+        "izin#f2",
+        "kariyer#f2",
+        "egitim-izni#f0",
+        "uzaktan#f1",
+        "egitim-izni#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-004",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "izin#f0",
+        "izin#f1",
+        "izin#f2",
+        "uzaktan#f2",
+        "egitim-izni#f0",
+        "ise-baslangic#f0",
+        "fazla-mesai#f0",
+        "egitim#f2",
+        "uzaktan#f1",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-005",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "hastalik#f1",
+        "yan-hak-banka#f0",
+        "yan-hak-banka#f1",
+        "yemek#f2",
+        "referans#f1",
+        "ise-baslangic#f1",
+        "uzaktan#f0",
+        "hastalik#f0",
+        "fazla-mesai#f1",
+        "bordro#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-005",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "hastalik#f1",
+        "hastalik#f0",
+        "referans#f1",
+        "bordro#f0",
+        "masraf#f0",
+        "bordro#f1",
+        "fazla-mesai#f1",
+        "yan-hak-banka#f0",
+        "yan-hak-banka#f1",
+        "yemek#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-005",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "hastalik#f1",
+        "referans#f1",
+        "yan-hak-banka#f0",
+        "hastalik#f0",
+        "yan-hak-banka#f1",
+        "yemek#f2",
+        "bordro#f0",
+        "fazla-mesai#f1",
+        "bordro#f1",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-006",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "referans#f0",
+        "referans#f1",
+        "ekipman#f0",
+        "egitim#f0",
+        "egitim#f1",
+        "ise-baslangic#f0",
+        "egitim-izni#f1",
+        "izin#f0",
+        "uzaktan#f2",
+        "masraf#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-006",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referans#f0",
+        "referans#f1",
+        "masraf#f0",
+        "yan-hak-banka#f0",
+        "masraf#f1",
+        "kariyer#f0",
+        "kariyer#f2",
+        "kariyer#f1",
+        "ise-baslangic#f0",
+        "egitim#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-006",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referans#f0",
+        "referans#f1",
+        "masraf#f0",
+        "yan-hak-banka#f0",
+        "egitim#f1",
+        "ise-baslangic#f0",
+        "masraf#f1",
+        "egitim#f0",
+        "egitim#f2",
+        "ise-baslangic#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-007",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "referans#f0",
+        "referans#f1",
+        "hastalik#f0",
+        "uzaktan#f0",
+        "fazla-mesai#f0",
+        "uzaktan#f2",
+        "egitim#f2",
+        "izin#f0",
+        "egitim-izni#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-007",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "hastalik#f0",
+        "kariyer#f2",
+        "kariyer#f1",
+        "kariyer#f0",
+        "izin#f1",
+        "uzaktan#f2",
+        "hastalik#f1",
+        "referans#f0",
+        "egitim-izni#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-007",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "hastalik#f0",
+        "referans#f0",
+        "uzaktan#f2",
+        "uzaktan#f0",
+        "fazla-mesai#f0",
+        "hastalik#f1",
+        "referans#f1",
+        "izin#f1",
+        "egitim#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-008",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "yemek#f1",
+        "egitim-izni#f1",
+        "egitim#f3",
+        "egitim#f2",
+        "egitim-izni#f0",
+        "izin#f1",
+        "referans#f0",
+        "izin#f0",
+        "fazla-mesai#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-008",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f2",
+        "egitim#f3",
+        "egitim-izni#f1",
+        "egitim-izni#f0",
+        "yemek#f1",
+        "referans#f0",
+        "masraf#f1",
+        "uzaktan#f1",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-008",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f2",
+        "egitim-izni#f1",
+        "egitim#f3",
+        "yemek#f1",
+        "egitim-izni#f0",
+        "referans#f0",
+        "masraf#f1",
+        "izin#f0",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-009",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f0",
+        "egitim#f0",
+        "yemek#f2",
+        "hastalik#f0",
+        "izin#f1",
+        "masraf#f1",
+        "masraf#f0",
+        "uzaktan#f0",
+        "referans#f0",
+        "hastalik#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-009",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f0",
+        "yemek#f2",
+        "masraf#f0",
+        "egitim#f0",
+        "bordro#f1",
+        "ise-baslangic#f1",
+        "masraf#f1",
+        "fazla-mesai#f1",
+        "referans#f0",
+        "hastalik#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-009",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f0",
+        "yemek#f2",
+        "egitim#f0",
+        "masraf#f0",
+        "masraf#f1",
+        "bordro#f1",
+        "referans#f0",
+        "izin#f1",
+        "hastalik#f1",
+        "yan-hak-banka#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-010",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f3",
+        "egitim#f2",
+        "egitim#f1",
+        "egitim-izni#f1",
+        "egitim-izni#f0",
+        "masraf#f1",
+        "masraf#f0",
+        "fazla-mesai#f1",
+        "yemek#f1",
+        "masraf#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-010",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f3",
+        "egitim#f2",
+        "egitim-izni#f1",
+        "yemek#f1",
+        "egitim-izni#f0",
+        "masraf#f0",
+        "masraf#f1",
+        "referans#f0",
+        "uzaktan#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-010",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f3",
+        "egitim#f1",
+        "egitim#f2",
+        "egitim-izni#f1",
+        "egitim-izni#f0",
+        "yemek#f1",
+        "masraf#f1",
+        "masraf#f0",
+        "masraf#f2",
+        "hastalik#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-011",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f3",
+        "egitim#f2",
+        "egitim-izni#f0",
+        "yemek#f1",
+        "egitim-izni#f1",
+        "masraf#f0",
+        "masraf#f1",
+        "referans#f0",
+        "masraf#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-011",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f3",
+        "egitim#f1",
+        "egitim#f2",
+        "egitim-izni#f0",
+        "yemek#f1",
+        "egitim-izni#f1",
+        "masraf#f1",
+        "referans#f1",
+        "referans#f0",
+        "masraf#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-011",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f3",
+        "egitim#f2",
+        "egitim-izni#f0",
+        "yemek#f1",
+        "egitim-izni#f1",
+        "masraf#f1",
+        "masraf#f0",
+        "referans#f0",
+        "masraf#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-012",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f0",
+        "egitim#f1",
+        "egitim#f2",
+        "egitim-izni#f1",
+        "hastalik#f1",
+        "egitim-izni#f0",
+        "izin#f1",
+        "izin#f0",
+        "egitim#f3",
+        "masraf#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-012",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f0",
+        "egitim#f2",
+        "egitim#f3",
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "hastalik#f1",
+        "yemek#f0",
+        "referans#f0",
+        "yemek#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-012",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f0",
+        "egitim#f1",
+        "egitim#f2",
+        "egitim-izni#f1",
+        "egitim-izni#f0",
+        "hastalik#f1",
+        "egitim#f3",
+        "yemek#f0",
+        "izin#f1",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-013",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "bordro#f0",
+        "bordro#f1",
+        "yan-hak-banka#f1",
+        "yan-hak-banka#f0",
+        "ise-baslangic#f1",
+        "yemek#f2",
+        "izin#f0",
+        "masraf#f0",
+        "ise-baslangic#f0",
+        "kariyer#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-013",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yan-hak-banka#f1",
+        "bordro#f1",
+        "yemek#f2",
+        "yan-hak-banka#f0",
+        "yemek#f1",
+        "bordro#f0",
+        "yemek#f0",
+        "izin#f1",
+        "referans#f1",
+        "masraf#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-013",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yan-hak-banka#f1",
+        "bordro#f1",
+        "bordro#f0",
+        "yan-hak-banka#f0",
+        "yemek#f2",
+        "ise-baslangic#f1",
+        "masraf#f0",
+        "ise-baslangic#f0",
+        "yemek#f1",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-014",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "izin#f2",
+        "ise-baslangic#f1",
+        "uzaktan#f1",
+        "bordro#f0",
+        "uzaktan#f0",
+        "ekipman#f1",
+        "ekipman#f2",
+        "referans#f1",
+        "masraf#f1",
+        "ekipman#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-014",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "uzaktan#f1",
+        "ekipman#f0",
+        "ekipman#f1",
+        "ekipman#f2",
+        "uzaktan#f0",
+        "uzaktan#f2",
+        "fazla-mesai#f0",
+        "bordro#f0",
+        "kariyer#f2",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-014",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "uzaktan#f1",
+        "ekipman#f1",
+        "uzaktan#f0",
+        "ekipman#f2",
+        "ekipman#f0",
+        "bordro#f0",
+        "izin#f2",
+        "ise-baslangic#f1",
+        "masraf#f1",
+        "yan-hak-banka#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-015",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "ekipman#f1",
+        "hastalik#f0",
+        "ekipman#f2",
+        "referans#f1",
+        "masraf#f1",
+        "ekipman#f0",
+        "yan-hak-banka#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-015",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "ekipman#f0",
+        "ekipman#f1",
+        "ekipman#f2",
+        "uzaktan#f1",
+        "ise-baslangic#f1",
+        "uzaktan#f0",
+        "ise-baslangic#f0",
+        "bordro#f0",
+        "hastalik#f0",
+        "yan-hak-banka#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-015",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "ekipman#f1",
+        "ekipman#f2",
+        "ekipman#f0",
+        "hastalik#f0",
+        "referans#f1",
+        "yan-hak-banka#f0",
+        "uzaktan#f1",
+        "masraf#f1",
+        "ise-baslangic#f1",
+        "uzaktan#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-016",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "os-test-016",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "yemek#f2",
+        "yemek#f0",
+        "yemek#f1",
+        "masraf#f2",
+        "hastalik#f1",
+        "egitim#f3",
+        "masraf#f0",
+        "ekipman#f2",
+        "bordro#f1",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-016",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 4,
+      "top_ids": [
+        "yemek#f2",
+        "yemek#f0",
+        "yemek#f1",
+        "masraf#f2",
+        "hastalik#f1",
+        "egitim#f3",
+        "masraf#f0",
+        "ekipman#f2",
+        "bordro#f1",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-017",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "bordro#f1",
+        "yemek#f2",
+        "bordro#f0",
+        "kariyer#f1",
+        "kariyer#f0",
+        "fazla-mesai#f1",
+        "ekipman#f0",
+        "ise-baslangic#f0",
+        "egitim-izni#f0",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-017",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "referans#f1",
+        "referans#f0",
+        "ekipman#f0",
+        "bordro#f1",
+        "ise-baslangic#f1",
+        "hastalik#f0",
+        "bordro#f0",
+        "masraf#f0",
+        "ekipman#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-017",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 5,
+      "top_ids": [
+        "bordro#f1",
+        "ise-baslangic#f0",
+        "bordro#f0",
+        "ekipman#f0",
+        "referans#f0",
+        "hastalik#f0",
+        "yemek#f2",
+        "ise-baslangic#f1",
+        "referans#f1",
+        "fazla-mesai#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-018",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "yan-hak-banka#f1",
+        "referans#f1",
+        "uzaktan#f2",
+        "yemek#f2",
+        "uzaktan#f0",
+        "kariyer#f1",
+        "izin#f0",
+        "ekipman#f0",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-018",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f1",
+        "ise-baslangic#f0",
+        "yemek#f2",
+        "ekipman#f0",
+        "uzaktan#f0",
+        "uzaktan#f2",
+        "uzaktan#f1",
+        "bordro#f1",
+        "hastalik#f0",
+        "referans#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-018",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "yemek#f2",
+        "uzaktan#f2",
+        "uzaktan#f0",
+        "ise-baslangic#f1",
+        "referans#f1",
+        "ekipman#f0",
+        "yan-hak-banka#f1",
+        "hastalik#f0",
+        "bordro#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-019",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "bordro#f0",
+        "yemek#f2",
+        "bordro#f1",
+        "yan-hak-banka#f1",
+        "hastalik#f1",
+        "kariyer#f0",
+        "fazla-mesai#f1",
+        "uzaktan#f2",
+        "uzaktan#f1",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-019",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f0",
+        "fazla-mesai#f1",
+        "uzaktan#f2",
+        "uzaktan#f1",
+        "hastalik#f1",
+        "hastalik#f0",
+        "uzaktan#f0",
+        "ise-baslangic#f0",
+        "izin#f0",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-019",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 4,
+      "top_ids": [
+        "fazla-mesai#f1",
+        "hastalik#f1",
+        "uzaktan#f2",
+        "fazla-mesai#f0",
+        "uzaktan#f1",
+        "hastalik#f0",
+        "bordro#f0",
+        "bordro#f1",
+        "kariyer#f2",
+        "yan-hak-banka#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-020",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "izin#f0",
+        "bordro#f1",
+        "bordro#f0",
+        "yemek#f2",
+        "yan-hak-banka#f1",
+        "kariyer#f0",
+        "fazla-mesai#f1",
+        "kariyer#f2",
+        "fazla-mesai#f0",
+        "masraf#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-020",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "izin#f0",
+        "hastalik#f1",
+        "izin#f1",
+        "egitim-izni#f1",
+        "fazla-mesai#f1",
+        "egitim-izni#f0",
+        "uzaktan#f2",
+        "fazla-mesai#f0",
+        "yemek#f2",
+        "uzaktan#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-020",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "izin#f0",
+        "fazla-mesai#f1",
+        "yemek#f2",
+        "bordro#f0",
+        "fazla-mesai#f0",
+        "bordro#f1",
+        "yan-hak-banka#f1",
+        "kariyer#f2",
+        "hastalik#f1",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-021",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "fazla-mesai#f0",
+        "yan-hak-banka#f1",
+        "yan-hak-banka#f0",
+        "bordro#f1",
+        "izin#f0",
+        "bordro#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-021",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "uzaktan#f1",
+        "uzaktan#f2",
+        "uzaktan#f0",
+        "ekipman#f0",
+        "ise-baslangic#f0",
+        "hastalik#f0",
+        "ekipman#f1",
+        "fazla-mesai#f0",
+        "masraf#f0",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-021",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 6,
+      "top_ids": [
+        "fazla-mesai#f0",
+        "yan-hak-banka#f1",
+        "izin#f0",
+        "bordro#f1",
+        "bordro#f0",
+        "uzaktan#f1",
+        "uzaktan#f2",
+        "yan-hak-banka#f0",
+        "uzaktan#f0",
+        "ekipman#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-022",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "egitim#f1",
+        "referans#f0",
+        "masraf#f1",
+        "masraf#f0",
+        "hastalik#f0",
+        "yemek#f2",
+        "kariyer#f2",
+        "egitim#f3",
+        "uzaktan#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-022",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "yemek#f2",
+        "ise-baslangic#f1",
+        "masraf#f0",
+        "egitim#f1",
+        "bordro#f1",
+        "egitim#f3",
+        "hastalik#f1",
+        "uzaktan#f1",
+        "fazla-mesai#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-022",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "egitim#f1",
+        "yemek#f2",
+        "masraf#f0",
+        "egitim#f3",
+        "referans#f0",
+        "uzaktan#f1",
+        "fazla-mesai#f1",
+        "egitim#f2",
+        "referans#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-023",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "versioned",
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f0",
+        "yemek#f0",
+        "egitim-izni#f0",
+        "kariyer#f0",
+        "ekipman#f1",
+        "egitim#f3",
+        "yan-hak-banka#f0",
+        "izin#f1",
+        "yan-hak-banka#f1",
+        "kariyer#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-023",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "versioned",
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f0",
+        "yemek#f0",
+        "egitim#f3",
+        "egitim-izni#f0",
+        "fazla-mesai#f1",
+        "masraf#f0",
+        "egitim#f2",
+        "egitim-izni#f1",
+        "referans#f0",
+        "referans#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-023",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "versioned",
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f0",
+        "yemek#f0",
+        "egitim-izni#f0",
+        "egitim#f3",
+        "masraf#f0",
+        "kariyer#f0",
+        "referans#f1",
+        "ise-baslangic#f0",
+        "masraf#f1",
+        "uzaktan#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-024",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f0",
+        "uzaktan#f0",
+        "egitim#f0",
+        "yemek#f2",
+        "hastalik#f1",
+        "uzaktan#f1",
+        "hastalik#f0",
+        "bordro#f1",
+        "uzaktan#f2",
+        "fazla-mesai#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-024",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f0",
+        "masraf#f0",
+        "yemek#f2",
+        "masraf#f1",
+        "bordro#f1",
+        "egitim#f0",
+        "bordro#f0",
+        "uzaktan#f0",
+        "fazla-mesai#f1",
+        "fazla-mesai#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-024",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f0",
+        "yemek#f2",
+        "egitim#f0",
+        "uzaktan#f0",
+        "bordro#f1",
+        "hastalik#f1",
+        "uzaktan#f1",
+        "bordro#f0",
+        "fazla-mesai#f0",
+        "uzaktan#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-025",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "egitim#f2",
+        "hastalik#f1",
+        "egitim#f0",
+        "hastalik#f0",
+        "egitim#f1",
+        "izin#f1",
+        "yemek#f0",
+        "egitim#f3"
+      ]
+    },
+    {
+      "question_id": "os-test-025",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "izin#f0",
+        "izin#f1",
+        "hastalik#f1",
+        "egitim#f2",
+        "egitim#f0",
+        "egitim#f1",
+        "uzaktan#f2",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-025",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "egitim#f2",
+        "hastalik#f1",
+        "izin#f1",
+        "egitim#f0",
+        "izin#f0",
+        "egitim#f1",
+        "hastalik#f0",
+        "uzaktan#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-026",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "egitim#f0",
+        "egitim#f1",
+        "masraf#f0",
+        "masraf#f2",
+        "egitim#f3"
+      ]
+    },
+    {
+      "question_id": "os-test-026",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "masraf#f1",
+        "masraf#f0",
+        "egitim#f1",
+        "egitim#f3",
+        "egitim#f0",
+        "masraf#f2",
+        "egitim#f2",
+        "fazla-mesai#f1",
+        "fazla-mesai#f0",
+        "bordro#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-026",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "egitim#f1",
+        "masraf#f0",
+        "egitim#f0",
+        "egitim#f3",
+        "masraf#f2",
+        "masraf#f1",
+        "egitim#f2",
+        "fazla-mesai#f1",
+        "fazla-mesai#f0",
+        "bordro#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-027",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "kariyer#f1",
+        "izin#f1",
+        "uzaktan#f0",
+        "yan-hak-banka#f1",
+        "kariyer#f0",
+        "referans#f1",
+        "hastalik#f1",
+        "yemek#f2",
+        "referans#f0",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-027",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "izin#f1",
+        "yemek#f2",
+        "hastalik#f0",
+        "uzaktan#f0",
+        "bordro#f1",
+        "hastalik#f1",
+        "yan-hak-banka#f1",
+        "ekipman#f1",
+        "ise-baslangic#f0",
+        "uzaktan#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-027",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "izin#f1",
+        "uzaktan#f0",
+        "yemek#f2",
+        "yan-hak-banka#f1",
+        "hastalik#f0",
+        "hastalik#f1",
+        "kariyer#f1",
+        "bordro#f1",
+        "ekipman#f1",
+        "ise-baslangic#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-028",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "izin#f2",
+        "hastalik#f1",
+        "egitim#f2",
+        "fazla-mesai#f1",
+        "ise-baslangic#f0",
+        "egitim#f3",
+        "masraf#f0",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-028",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "izin#f2",
+        "izin#f1",
+        "yemek#f2",
+        "ekipman#f1",
+        "yan-hak-banka#f1",
+        "bordro#f1",
+        "hastalik#f0",
+        "izin#f0",
+        "hastalik#f1",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-028",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "izin#f2",
+        "hastalik#f1",
+        "izin#f0",
+        "fazla-mesai#f1",
+        "ise-baslangic#f0",
+        "izin#f1",
+        "egitim#f2",
+        "yemek#f2",
+        "ekipman#f1",
+        "yan-hak-banka#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-029",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "uzaktan#f1",
+        "ekipman#f0",
+        "ekipman#f1",
+        "uzaktan#f0",
+        "ise-baslangic#f1",
+        "fazla-mesai#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-029",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "ekipman#f0",
+        "ekipman#f1",
+        "uzaktan#f1",
+        "uzaktan#f0",
+        "hastalik#f0",
+        "bordro#f1",
+        "ise-baslangic#f0",
+        "uzaktan#f2",
+        "ekipman#f2",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-029",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "ekipman#f0",
+        "uzaktan#f1",
+        "ekipman#f1",
+        "uzaktan#f0",
+        "ise-baslangic#f1",
+        "hastalik#f0",
+        "fazla-mesai#f1",
+        "bordro#f1",
+        "ise-baslangic#f0",
+        "uzaktan#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-030",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f0",
+        "kariyer#f1",
+        "ise-baslangic#f0",
+        "fazla-mesai#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-030",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f0",
+        "ise-baslangic#f0",
+        "kariyer#f1",
+        "referans#f1",
+        "bordro#f1",
+        "referans#f0",
+        "egitim#f2",
+        "masraf#f0",
+        "kariyer#f2",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-030",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f0",
+        "kariyer#f1",
+        "ise-baslangic#f0",
+        "fazla-mesai#f1",
+        "referans#f1",
+        "bordro#f1",
+        "referans#f0",
+        "egitim#f2",
+        "masraf#f0",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-031",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "uzaktan#f2",
+        "izin#f0",
+        "uzaktan#f1",
+        "fazla-mesai#f0",
+        "egitim-izni#f0",
+        "egitim#f2",
+        "yan-hak-banka#f1",
+        "kariyer#f0",
+        "yan-hak-banka#f0",
+        "ise-baslangic#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-031",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "uzaktan#f2",
+        "ise-baslangic#f0",
+        "egitim#f2",
+        "yemek#f2",
+        "uzaktan#f1",
+        "kariyer#f2",
+        "bordro#f1",
+        "izin#f0",
+        "kariyer#f1",
+        "yan-hak-banka#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-031",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "uzaktan#f2",
+        "uzaktan#f1",
+        "egitim#f2",
+        "izin#f0",
+        "ise-baslangic#f0",
+        "yan-hak-banka#f1",
+        "fazla-mesai#f0",
+        "kariyer#f0",
+        "kariyer#f2",
+        "yemek#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-032",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "egitim#f3",
+        "egitim-izni#f0",
+        "egitim#f2",
+        "masraf#f1",
+        "masraf#f0",
+        "izin#f1",
+        "masraf#f2",
+        "egitim-izni#f1",
+        "uzaktan#f2",
+        "uzaktan#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-032",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f0",
+        "egitim-izni#f1",
+        "egitim#f1",
+        "masraf#f1",
+        "egitim-izni#f0",
+        "masraf#f0",
+        "egitim#f3",
+        "egitim#f2",
+        "yemek#f1",
+        "yemek#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-032",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 7,
+      "top_ids": [
+        "egitim-izni#f0",
+        "egitim#f3",
+        "masraf#f1",
+        "egitim-izni#f1",
+        "egitim#f2",
+        "masraf#f0",
+        "egitim#f0",
+        "egitim#f1",
+        "masraf#f2",
+        "yemek#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-033",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "yemek#f2",
+        "bordro#f1",
+        "yemek#f0",
+        "yemek#f1",
+        "bordro#f0",
+        "hastalik#f1",
+        "fazla-mesai#f0",
+        "yan-hak-banka#f1",
+        "uzaktan#f0",
+        "hastalik#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-033",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "yemek#f0",
+        "fazla-mesai#f1",
+        "hastalik#f1",
+        "yemek#f2",
+        "masraf#f0",
+        "fazla-mesai#f0",
+        "referans#f0",
+        "uzaktan#f0",
+        "bordro#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-033",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "yemek#f0",
+        "yemek#f2",
+        "hastalik#f1",
+        "bordro#f1",
+        "fazla-mesai#f0",
+        "fazla-mesai#f1",
+        "uzaktan#f0",
+        "bordro#f0",
+        "uzaktan#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-034",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "masraf#f1",
+        "masraf#f0",
+        "kariyer#f2",
+        "kariyer#f1",
+        "ise-baslangic#f0",
+        "referans#f0",
+        "ekipman#f1",
+        "ekipman#f2",
+        "referans#f1",
+        "ekipman#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-034",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 3,
+      "top_ids": [
+        "egitim-izni#f1",
+        "masraf#f0",
+        "egitim#f1",
+        "egitim#f0",
+        "masraf#f1",
+        "egitim#f3",
+        "ekipman#f0",
+        "yemek#f1",
+        "egitim-izni#f0",
+        "egitim#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-034",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "masraf#f0",
+        "masraf#f1",
+        "ekipman#f0",
+        "referans#f0",
+        "ekipman#f1",
+        "ekipman#f2",
+        "ise-baslangic#f0",
+        "referans#f1",
+        "yan-hak-banka#f0",
+        "egitim-izni#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-035",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "egitim#f1",
+        "uzaktan#f0",
+        "hastalik#f0",
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "fazla-mesai#f1",
+        "hastalik#f1",
+        "yemek#f2",
+        "izin#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-035",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "yemek#f0",
+        "masraf#f1",
+        "egitim#f1",
+        "masraf#f0",
+        "fazla-mesai#f1",
+        "referans#f0",
+        "yemek#f2",
+        "ekipman#f2",
+        "egitim#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-035",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek#f1",
+        "egitim#f1",
+        "yemek#f0",
+        "fazla-mesai#f1",
+        "yemek#f2",
+        "hastalik#f1",
+        "egitim-izni#f1",
+        "bordro#f1",
+        "egitim#f2",
+        "ise-baslangic#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-036",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "egitim#f2",
+        "egitim#f0",
+        "egitim#f1",
+        "masraf#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-036",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f0",
+        "masraf#f1",
+        "masraf#f0",
+        "fazla-mesai#f1",
+        "fazla-mesai#f0",
+        "yemek#f1",
+        "referans#f0",
+        "yemek#f0",
+        "egitim#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-036",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f1",
+        "egitim#f0",
+        "masraf#f1",
+        "egitim#f2",
+        "masraf#f0",
+        "fazla-mesai#f1",
+        "fazla-mesai#f0",
+        "yemek#f1",
+        "referans#f0",
+        "yemek#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-037",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "izin#f0",
+        "izin#f1",
+        "izin#f2",
+        "egitim-izni#f0",
+        "hastalik#f1",
+        "egitim-izni#f1",
+        "yemek#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-037",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "izin#f1",
+        "ekipman#f1",
+        "ekipman#f2",
+        "izin#f0",
+        "hastalik#f1",
+        "izin#f2",
+        "ekipman#f0",
+        "egitim-izni#f1",
+        "uzaktan#f1",
+        "egitim-izni#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-037",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "izin#f1",
+        "izin#f0",
+        "izin#f2",
+        "hastalik#f1",
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "yemek#f2",
+        "ekipman#f1",
+        "ekipman#f2",
+        "ekipman#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-038",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f1",
+        "yemek#f2",
+        "kariyer#f0",
+        "yan-hak-banka#f1",
+        "bordro#f0",
+        "fazla-mesai#f0",
+        "izin#f1",
+        "izin#f0",
+        "izin#f2",
+        "yan-hak-banka#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-038",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f1",
+        "fazla-mesai#f0",
+        "yan-hak-banka#f1",
+        "yemek#f2",
+        "hastalik#f1",
+        "yan-hak-banka#f0",
+        "yemek#f1",
+        "referans#f1",
+        "masraf#f0",
+        "yemek#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-038",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f1",
+        "yemek#f2",
+        "yan-hak-banka#f1",
+        "fazla-mesai#f0",
+        "hastalik#f1",
+        "yan-hak-banka#f0",
+        "bordro#f0",
+        "referans#f1",
+        "bordro#f1",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-039",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f2",
+        "egitim#f3",
+        "egitim#f0",
+        "egitim-izni#f1",
+        "egitim#f1",
+        "egitim-izni#f0",
+        "ekipman#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-039",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f2",
+        "egitim#f3",
+        "egitim#f1",
+        "egitim#f0",
+        "kariyer#f0",
+        "egitim-izni#f0",
+        "ise-baslangic#f0",
+        "referans#f1",
+        "ise-baslangic#f1",
+        "referans#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-039",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim#f2",
+        "egitim#f3",
+        "egitim#f0",
+        "egitim#f1",
+        "egitim-izni#f0",
+        "egitim-izni#f1",
+        "kariyer#f0",
+        "ekipman#f1",
+        "ise-baslangic#f0",
+        "referans#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-040",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f0",
+        "fazla-mesai#f1",
+        "bordro#f0",
+        "yemek#f2",
+        "bordro#f1",
+        "yan-hak-banka#f1",
+        "kariyer#f0",
+        "egitim-izni#f0",
+        "hastalik#f0",
+        "kariyer#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-040",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f0",
+        "fazla-mesai#f1",
+        "hastalik#f1",
+        "uzaktan#f2",
+        "hastalik#f0",
+        "izin#f0",
+        "uzaktan#f1",
+        "uzaktan#f0",
+        "ise-baslangic#f0",
+        "masraf#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-040",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai#f0",
+        "fazla-mesai#f1",
+        "hastalik#f0",
+        "yemek#f2",
+        "uzaktan#f2",
+        "bordro#f0",
+        "egitim-izni#f0",
+        "uzaktan#f1",
+        "uzaktan#f0",
+        "masraf#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-041",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f0",
+        "kariyer#f2",
+        "izin#f0",
+        "kariyer#f1",
+        "egitim#f2",
+        "egitim-izni#f0",
+        "izin#f2",
+        "uzaktan#f2",
+        "referans#f0",
+        "egitim#f3"
+      ]
+    },
+    {
+      "question_id": "os-test-041",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f0",
+        "kariyer#f1",
+        "egitim#f2",
+        "egitim#f3",
+        "kariyer#f2",
+        "referans#f0",
+        "ise-baslangic#f0",
+        "yan-hak-banka#f0",
+        "referans#f1",
+        "ise-baslangic#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-041",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f0",
+        "kariyer#f1",
+        "kariyer#f2",
+        "egitim#f2",
+        "egitim#f3",
+        "referans#f0",
+        "referans#f1",
+        "uzaktan#f2",
+        "fazla-mesai#f0",
+        "izin#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-042",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "kariyer#f0",
+        "kariyer#f1",
+        "egitim#f2",
+        "bordro#f1",
+        "egitim-izni#f1",
+        "uzaktan#f2",
+        "masraf#f1",
+        "uzaktan#f0",
+        "fazla-mesai#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-042",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f1",
+        "referans#f0",
+        "kariyer#f0",
+        "ise-baslangic#f0",
+        "masraf#f0",
+        "hastalik#f1",
+        "ekipman#f2",
+        "referans#f1",
+        "kariyer#f2",
+        "masraf#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-042",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "kariyer#f1",
+        "ise-baslangic#f0",
+        "kariyer#f0",
+        "referans#f0",
+        "masraf#f0",
+        "masraf#f1",
+        "egitim-izni#f1",
+        "fazla-mesai#f0",
+        "uzaktan#f2",
+        "ekipman#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-043",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "referans#f1",
+        "referans#f0",
+        "yan-hak-banka#f1",
+        "fazla-mesai#f0"
+      ]
+    },
+    {
+      "question_id": "os-test-043",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "referans#f1",
+        "egitim#f3",
+        "referans#f0",
+        "ise-baslangic#f1",
+        "fazla-mesai#f1",
+        "ekipman#f2",
+        "masraf#f1",
+        "egitim-izni#f0",
+        "masraf#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-043",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "ise-baslangic#f0",
+        "referans#f1",
+        "referans#f0",
+        "fazla-mesai#f0",
+        "yan-hak-banka#f1",
+        "egitim#f3",
+        "ise-baslangic#f1",
+        "fazla-mesai#f1",
+        "ekipman#f2",
+        "masraf#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-044",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "hastalik#f0",
+        "masraf#f0",
+        "hastalik#f1",
+        "yemek#f2",
+        "uzaktan#f0",
+        "izin#f1",
+        "egitim-izni#f0",
+        "yemek#f0",
+        "yemek#f1",
+        "bordro#f1"
+      ]
+    },
+    {
+      "question_id": "os-test-044",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "hastalik#f0",
+        "ise-baslangic#f0",
+        "kariyer#f2",
+        "hastalik#f1",
+        "kariyer#f1",
+        "uzaktan#f1",
+        "ekipman#f0",
+        "bordro#f1",
+        "referans#f1",
+        "yemek#f2"
+      ]
+    },
+    {
+      "question_id": "os-test-044",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "hastalik#f0",
+        "hastalik#f1",
+        "yemek#f2",
+        "ise-baslangic#f0",
+        "bordro#f1",
+        "izin#f1",
+        "yemek#f0",
+        "yan-hak-banka#f0",
+        "ekipman#f1",
+        "yan-hak-banka#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f11",
+        "working-remotely#f10",
+        "working-remotely#f9",
+        "working-remotely#f18",
+        "working-remotely#f8",
+        "clef-offer-letter#f4",
+        "working-remotely#f12",
+        "working-remotely#f15",
+        "welcome-to-clef#f12",
+        "working-remotely#f14"
+      ]
+    },
+    {
+      "question_id": "clef-test-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f10",
+        "working-remotely#f11",
+        "working-remotely#f12",
+        "working-remotely#f9",
+        "working-remotely#f18",
+        "working-remotely#f14",
+        "working-remotely#f6",
+        "working-remotely#f17",
+        "working-remotely#f4",
+        "working-remotely#f19"
+      ]
+    },
+    {
+      "question_id": "clef-test-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f11",
+        "working-remotely#f10",
+        "working-remotely#f9",
+        "working-remotely#f18",
+        "working-remotely#f12",
+        "working-remotely#f14",
+        "working-remotely#f4",
+        "working-remotely#f8",
+        "working-remotely#f15",
+        "vacation-and-sick-leave#f2"
+      ]
+    },
+    {
+      "question_id": "clef-test-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f3",
+        "vacation-and-sick-leave#f2",
+        "new-parent-leave#f4",
+        "salary-and-equity-compensation#f1",
+        "clef-offer-letter#f1",
+        "budgeting#f0",
+        "salary-and-equity-compensation#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f3",
+        "salary-and-equity-compensation#f0",
+        "complaint-policy#f3",
+        "budgeting#f0",
+        "vacation-and-sick-leave#f2",
+        "continuing-education#f3",
+        "sourcing-candidates#f6",
+        "referral-bonuses#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f3",
+        "vacation-and-sick-leave#f2",
+        "budgeting#f0",
+        "complaint-policy#f3",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f1",
+        "salary-and-equity-compensation#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-003",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "budgeting#f2",
+        "referral-bonuses#f1",
+        "sourcing-candidates#f2",
+        "working-remotely#f13",
+        "working-remotely#f14",
+        "communication-and-transparency#f7",
+        "communication-and-transparency#f12",
+        "sourcing-candidates#f10",
+        "onboarding#f11",
+        "onboarding#f10"
+      ]
+    },
+    {
+      "question_id": "clef-test-003",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 5,
+      "top_ids": [
+        "sourcing-candidates#f2",
+        "sourcing-candidates#f10",
+        "sourcing-candidates#f3",
+        "sourcing-candidates#f6",
+        "referral-bonuses#f2",
+        "referral-bonuses#f1",
+        "sourcing-candidates#f7",
+        "sourcing-candidates#f9",
+        "salary-and-equity-compensation#f9",
+        "clef-offer-letter#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-003",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "sourcing-candidates#f2",
+        "referral-bonuses#f1",
+        "sourcing-candidates#f10",
+        "budgeting#f2",
+        "sourcing-candidates#f8",
+        "employee-privacy#f1",
+        "sourcing-candidates#f3",
+        "working-remotely#f13",
+        "sourcing-candidates#f6",
+        "working-remotely#f14"
+      ]
+    },
+    {
+      "question_id": "clef-test-004",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f6",
+        "referral-bonuses#f4",
+        "referral-bonuses#f3",
+        "referral-bonuses#f5",
+        "referral-bonuses#f0",
+        "referral-bonuses#f1",
+        "referral-bonuses#f2",
+        "sourcing-candidates#f3",
+        "acknowledgment-of-receipt#f10"
+      ]
+    },
+    {
+      "question_id": "clef-test-004",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f5",
+        "referral-bonuses#f3",
+        "referral-bonuses#f1",
+        "referral-bonuses#f6",
+        "referral-bonuses#f0",
+        "referral-bonuses#f2",
+        "sourcing-candidates#f4",
+        "sourcing-candidates#f5",
+        "new-parent-leave#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-004",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f6",
+        "referral-bonuses#f5",
+        "referral-bonuses#f3",
+        "referral-bonuses#f1",
+        "referral-bonuses#f0",
+        "referral-bonuses#f2",
+        "sourcing-candidates#f3",
+        "sourcing-candidates#f4",
+        "acknowledgment-of-receipt#f10"
+      ]
+    },
+    {
+      "question_id": "clef-test-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f9",
+        "salary-and-equity-compensation#f8",
+        "welcome-to-clef#f0",
+        "clef-offer-letter#f11",
+        "clef-offer-letter#f1",
+        "clef-offer-letter#f2",
+        "salary-and-equity-compensation#f5",
+        "objectives-and-key-results#f6",
+        "salary-and-equity-compensation#f0",
+        "objectives-and-key-results#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f9",
+        "clef-offer-letter#f2",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f5",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f7",
+        "salary-and-equity-compensation#f4",
+        "acknowledgment-of-receipt#f6",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f9",
+        "clef-offer-letter#f2",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f4",
+        "clef-offer-letter#f11",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f7"
+      ]
+    },
+    {
+      "question_id": "clef-test-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "salary-and-equity-compensation#f3",
+        "budgeting#f0",
+        "budgeting#f2",
+        "drug-and-alcohol-policy#f0",
+        "at-will-employment#f0",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f7",
+        "complaint-policy#f4",
+        "welcome-to-clef#f13",
+        "new-parent-leave#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "policy-changes#f17",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f3",
+        "salary-and-equity-compensation#f2",
+        "working-remotely#f0",
+        "budgeting#f2",
+        "policy-changes#f16",
+        "at-will-employment#f0",
+        "welcome-to-clef#f13",
+        "salary-and-equity-compensation#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 7,
+      "top_ids": [
+        "salary-and-equity-compensation#f3",
+        "budgeting#f2",
+        "at-will-employment#f0",
+        "budgeting#f0",
+        "salary-and-equity-compensation#f2",
+        "welcome-to-clef#f13",
+        "salary-and-equity-compensation#f5",
+        "complaint-policy#f0",
+        "policy-changes#f17",
+        "salary-and-equity-compensation#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-007",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "working-remotely#f10",
+        "working-remotely#f18",
+        "working-remotely#f8",
+        "objectives-and-key-results#f11",
+        "objectives-and-key-results#f10",
+        "working-remotely#f12",
+        "working-remotely#f4",
+        "working-remotely#f15"
+      ]
+    },
+    {
+      "question_id": "clef-test-007",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "working-remotely#f10",
+        "working-remotely#f4",
+        "working-remotely#f12",
+        "working-remotely#f18",
+        "working-remotely#f17",
+        "working-remotely#f0",
+        "working-remotely#f1",
+        "working-remotely#f15"
+      ]
+    },
+    {
+      "question_id": "clef-test-007",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "working-remotely#f10",
+        "working-remotely#f18",
+        "working-remotely#f4",
+        "working-remotely#f12",
+        "working-remotely#f15",
+        "working-remotely#f17",
+        "working-remotely#f5",
+        "working-remotely#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-008",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "sabbatical#f4",
+        "vacation-and-sick-leave#f1",
+        "new-parent-leave#f2",
+        "vacation-and-sick-leave#f2",
+        "vacation-and-sick-leave#f0",
+        "new-parent-leave#f3",
+        "sabbatical#f5",
+        "welcome-to-clef#f11",
+        "communication-and-transparency#f6",
+        "welcome-to-clef#f12"
+      ]
+    },
+    {
+      "question_id": "clef-test-008",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f2",
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f0",
+        "new-parent-leave#f1",
+        "other-protected-absences#f1",
+        "acknowledgment-of-receipt#f9",
+        "clef-offer-letter#f4",
+        "new-parent-leave#f2",
+        "sabbatical#f4",
+        "clef-offer-letter#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-008",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f2",
+        "vacation-and-sick-leave#f0",
+        "sabbatical#f4",
+        "new-parent-leave#f2",
+        "acknowledgment-of-receipt#f9",
+        "sabbatical#f5",
+        "new-parent-leave#f1",
+        "new-parent-leave#f3",
+        "clef-offer-letter#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-009",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f3",
+        "referral-bonuses#f4",
+        "referral-bonuses#f5",
+        "referral-bonuses#f1",
+        "sourcing-candidates#f4",
+        "onboarding#f16",
+        "referral-bonuses#f2",
+        "referral-bonuses#f0",
+        "referral-bonuses#f6",
+        "sourcing-candidates#f2"
+      ]
+    },
+    {
+      "question_id": "clef-test-009",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f6",
+        "referral-bonuses#f5",
+        "referral-bonuses#f3",
+        "referral-bonuses#f1",
+        "referral-bonuses#f2",
+        "sourcing-candidates#f4",
+        "referral-bonuses#f0",
+        "salary-and-equity-compensation#f0",
+        "continuing-education#f7"
+      ]
+    },
+    {
+      "question_id": "clef-test-009",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f3",
+        "referral-bonuses#f5",
+        "referral-bonuses#f1",
+        "referral-bonuses#f6",
+        "sourcing-candidates#f4",
+        "referral-bonuses#f2",
+        "referral-bonuses#f0",
+        "onboarding#f16",
+        "salary-and-equity-compensation#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-010",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave#f3",
+        "new-parent-leave#f2",
+        "sabbatical#f4",
+        "new-parent-leave#f1",
+        "sabbatical#f3",
+        "sabbatical#f5",
+        "new-parent-leave#f0",
+        "clef-offer-letter#f6",
+        "acknowledgment-of-receipt#f11",
+        "sabbatical#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-010",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave#f3",
+        "new-parent-leave#f2",
+        "sabbatical#f5",
+        "new-parent-leave#f0",
+        "sabbatical#f4",
+        "clef-offer-letter#f6",
+        "sabbatical#f3",
+        "sabbatical#f0",
+        "other-protected-absences#f0",
+        "acknowledgment-of-receipt#f11"
+      ]
+    },
+    {
+      "question_id": "clef-test-010",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave#f3",
+        "new-parent-leave#f2",
+        "sabbatical#f4",
+        "sabbatical#f5",
+        "new-parent-leave#f0",
+        "sabbatical#f3",
+        "clef-offer-letter#f6",
+        "new-parent-leave#f1",
+        "sabbatical#f0",
+        "acknowledgment-of-receipt#f11"
+      ]
+    },
+    {
+      "question_id": "clef-test-011",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave#f3",
+        "other-protected-absences#f0",
+        "new-parent-leave#f4",
+        "vacation-and-sick-leave#f2",
+        "new-parent-leave#f0",
+        "sabbatical#f5",
+        "sourcing-candidates#f8",
+        "new-parent-leave#f2",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-011",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave#f3",
+        "other-protected-absences#f0",
+        "new-parent-leave#f4",
+        "new-parent-leave#f0",
+        "new-parent-leave#f2",
+        "vacation-and-sick-leave#f2",
+        "vacation-and-sick-leave#f0",
+        "sabbatical#f4",
+        "referral-bonuses#f5",
+        "vacation-and-sick-leave#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-011",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave#f3",
+        "other-protected-absences#f0",
+        "new-parent-leave#f4",
+        "new-parent-leave#f0",
+        "vacation-and-sick-leave#f2",
+        "new-parent-leave#f2",
+        "salary-and-equity-compensation#f5",
+        "vacation-and-sick-leave#f1",
+        "sabbatical#f0",
+        "sabbatical#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-012",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f3",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f0",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f7",
+        "objectives-and-key-results#f7",
+        "salary-and-equity-compensation#f6",
+        "budgeting#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-012",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f3",
+        "salary-and-equity-compensation#f4",
+        "acknowledgment-of-receipt#f10",
+        "salary-and-equity-compensation#f7",
+        "acknowledgment-of-receipt#f9",
+        "acknowledgment-of-receipt#f5",
+        "acknowledgment-of-receipt#f6",
+        "salary-and-equity-compensation#f2",
+        "acknowledgment-of-receipt#f7",
+        "clef-offer-letter#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-012",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f3",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f7",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f0",
+        "clef-offer-letter#f1",
+        "budgeting#f0",
+        "salary-and-equity-compensation#f6",
+        "continuing-education#f3",
+        "salary-and-equity-compensation#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-013",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f0",
+        "budgeting#f1",
+        "working-remotely#f1",
+        "communication-and-transparency#f7",
+        "objectives-and-key-results#f11",
+        "communication-and-transparency#f1",
+        "communication-and-transparency#f8",
+        "mission-statement#f0",
+        "sabbatical#f5",
+        "welcome-to-clef#f8"
+      ]
+    },
+    {
+      "question_id": "clef-test-013",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely#f4",
+        "working-remotely#f16",
+        "working-remotely#f3",
+        "working-remotely#f1",
+        "working-remotely#f0",
+        "other-protected-absences#f3",
+        "working-remotely#f6",
+        "clef-offer-letter#f5",
+        "one-on-ones#f3",
+        "working-remotely#f10"
+      ]
+    },
+    {
+      "question_id": "clef-test-013",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 6,
+      "top_ids": [
+        "working-remotely#f0",
+        "working-remotely#f1",
+        "working-remotely#f5",
+        "working-remotely#f4",
+        "budgeting#f1",
+        "working-remotely#f16",
+        "working-remotely#f3",
+        "communication-and-transparency#f7",
+        "objectives-and-key-results#f11",
+        "communication-and-transparency#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-014",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "effective-meetings#f1",
+        "communication-and-transparency#f15",
+        "new-parent-leave#f4",
+        "welcome-to-clef#f4",
+        "new-parent-leave#f3",
+        "policy-changes#f0",
+        "sabbatical#f0",
+        "objectives-and-key-results#f2",
+        "policy-changes#f1",
+        "welcome-to-clef#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-014",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f4",
+        "hack-weeks#f2",
+        "continuing-education#f3",
+        "welcome-to-clef#f5",
+        "sabbatical#f1",
+        "hack-weeks#f1",
+        "sabbatical#f0",
+        "welcome-to-clef#f4",
+        "communication-and-transparency#f6",
+        "sabbatical#f2"
+      ]
+    },
+    {
+      "question_id": "clef-test-014",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f4",
+        "welcome-to-clef#f4",
+        "sabbatical#f0",
+        "continuing-education#f3",
+        "effective-meetings#f1",
+        "communication-and-transparency#f15",
+        "hack-weeks#f2",
+        "new-parent-leave#f4",
+        "welcome-to-clef#f5",
+        "new-parent-leave#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-015",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "clef-offer-letter#f7",
+        "sourcing-candidates#f8",
+        "policy-changes#f13",
+        "handbook-introduction#f0",
+        "objectives-and-key-results#f11",
+        "salary-and-equity-compensation#f7",
+        "employee-privacy#f9",
+        "handbook-introduction#f1",
+        "policy-changes#f12",
+        "working-remotely#f17"
+      ]
+    },
+    {
+      "question_id": "clef-test-015",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f3",
+        "continuing-education#f7",
+        "sourcing-candidates#f4",
+        "continuing-education#f1",
+        "continuing-education#f6",
+        "referral-bonuses#f3",
+        "continuing-education#f2",
+        "salary-and-equity-compensation#f5",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-015",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 5,
+      "top_ids": [
+        "clef-offer-letter#f7",
+        "continuing-education#f6",
+        "salary-and-equity-compensation#f4",
+        "working-remotely#f16",
+        "continuing-education#f3",
+        "sourcing-candidates#f8",
+        "continuing-education#f7",
+        "policy-changes#f13",
+        "sourcing-candidates#f4",
+        "handbook-introduction#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-016",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f4",
+        "working-remotely#f5",
+        "communication-and-transparency#f9",
+        "clef-offer-letter#f8",
+        "clef-values#f3",
+        "sourcing-candidates#f7",
+        "communication-and-transparency#f10",
+        "sourcing-candidates#f12",
+        "communication-and-transparency#f8",
+        "interview-process#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-016",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "sourcing-candidates#f4",
+        "referral-bonuses#f3",
+        "referral-bonuses#f5",
+        "sourcing-candidates#f5",
+        "referral-bonuses#f4",
+        "referral-bonuses#f1",
+        "referral-bonuses#f6",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f4",
+        "clef-offer-letter#f8"
+      ]
+    },
+    {
+      "question_id": "clef-test-016",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 6,
+      "top_ids": [
+        "clef-offer-letter#f8",
+        "sourcing-candidates#f7",
+        "working-remotely#f4",
+        "sourcing-candidates#f4",
+        "working-remotely#f5",
+        "referral-bonuses#f3",
+        "communication-and-transparency#f9",
+        "referral-bonuses#f5",
+        "sourcing-candidates#f5",
+        "clef-values#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-017",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "salary-and-equity-compensation#f8",
+        "working-remotely#f9",
+        "working-remotely#f0",
+        "working-remotely#f10",
+        "welcome-to-clef#f4",
+        "communication-and-transparency#f7",
+        "new-parent-leave#f4",
+        "communication-and-transparency#f17",
+        "salary-and-equity-compensation#f2",
+        "welcome-to-clef#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-017",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "sabbatical#f5",
+        "vacation-and-sick-leave#f1",
+        "sabbatical#f4",
+        "other-protected-absences#f3",
+        "other-protected-absences#f1",
+        "new-parent-leave#f2",
+        "vacation-and-sick-leave#f0",
+        "clef-offer-letter#f5",
+        "other-protected-absences#f0",
+        "new-parent-leave#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-017",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f1",
+        "other-protected-absences#f2",
+        "salary-and-equity-compensation#f8",
+        "sabbatical#f5",
+        "working-remotely#f9",
+        "working-remotely#f0",
+        "sabbatical#f4",
+        "working-remotely#f10",
+        "other-protected-absences#f3",
+        "welcome-to-clef#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-018",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 8,
+      "top_ids": [
+        "product-manifesto#f4",
+        "interview-process#f7",
+        "onboarding#f17",
+        "onboarding#f13",
+        "continuing-education#f3",
+        "working-remotely#f0",
+        "onboarding#f14",
+        "working-remotely#f11",
+        "hack-weeks#f3",
+        "continuing-education#f7"
+      ]
+    },
+    {
+      "question_id": "clef-test-018",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f9",
+        "hack-weeks#f2",
+        "working-remotely#f10",
+        "welcome-to-clef#f15",
+        "working-remotely#f11",
+        "working-remotely#f0",
+        "hack-weeks#f3",
+        "working-remotely#f14",
+        "working-remotely#f16",
+        "hack-weeks#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-018",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely#f0",
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "hack-weeks#f3",
+        "working-remotely#f10",
+        "clef-offer-letter#f5",
+        "hack-weeks#f0",
+        "product-manifesto#f4",
+        "interview-process#f7",
+        "hack-weeks#f2"
+      ]
+    },
+    {
+      "question_id": "clef-test-019",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "welcome-to-clef#f18",
+        "salary-and-equity-compensation#f8",
+        "referral-bonuses#f6",
+        "new-parent-leave#f1",
+        "objectives-and-key-results#f2",
+        "referral-bonuses#f4",
+        "referral-bonuses#f5",
+        "continuing-education#f3",
+        "continuing-education#f8",
+        "salary-and-equity-compensation#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-019",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f7",
+        "salary-and-equity-compensation#f8",
+        "one-on-ones#f1",
+        "welcome-to-clef#f18",
+        "policy-changes#f17",
+        "communication-and-transparency#f14",
+        "referral-bonuses#f6",
+        "clef-offer-letter#f1",
+        "communication-and-transparency#f6",
+        "one-on-ones#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-019",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f8",
+        "welcome-to-clef#f18",
+        "referral-bonuses#f6",
+        "salary-and-equity-compensation#f7",
+        "referral-bonuses#f4",
+        "one-on-ones#f1",
+        "new-parent-leave#f1",
+        "objectives-and-key-results#f2",
+        "policy-changes#f17",
+        "communication-and-transparency#f14"
+      ]
+    },
+    {
+      "question_id": "clef-test-020",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f10",
+        "working-remotely#f0",
+        "working-remotely#f9",
+        "working-remotely#f4",
+        "objectives-and-key-results#f5",
+        "working-remotely#f12",
+        "welcome-to-clef#f15",
+        "new-parent-leave#f0",
+        "communication-and-transparency#f7",
+        "working-remotely#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-020",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely#f10",
+        "working-remotely#f20",
+        "working-remotely#f11",
+        "working-remotely#f12",
+        "working-remotely#f18",
+        "working-remotely#f0",
+        "working-remotely#f4",
+        "working-remotely#f17",
+        "working-remotely#f1",
+        "working-remotely#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-020",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f10",
+        "working-remotely#f0",
+        "working-remotely#f12",
+        "working-remotely#f4",
+        "working-remotely#f11",
+        "working-remotely#f9",
+        "working-remotely#f1",
+        "working-remotely#f5",
+        "communication-and-transparency#f7",
+        "one-on-ones#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-021",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f10",
+        "welcome-to-clef#f5",
+        "welcome-to-clef#f4",
+        "working-remotely#f9",
+        "interview-process#f7",
+        "one-on-ones#f2",
+        "policy-changes#f9",
+        "one-on-ones#f7",
+        "one-on-ones#f0",
+        "one-on-ones#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-021",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 6,
+      "top_ids": [
+        "one-on-ones#f3",
+        "one-on-ones#f1",
+        "one-on-ones#f2",
+        "one-on-ones#f0",
+        "working-remotely#f10",
+        "working-remotely#f18",
+        "working-remotely#f11",
+        "onboarding#f14",
+        "working-remotely#f19",
+        "continuing-education#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-021",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f10",
+        "one-on-ones#f2",
+        "one-on-ones#f3",
+        "one-on-ones#f0",
+        "working-remotely#f11",
+        "working-remotely#f9",
+        "one-on-ones#f7",
+        "policy-changes#f12",
+        "welcome-to-clef#f5",
+        "one-on-ones#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-022",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f0",
+        "welcome-to-clef#f11",
+        "salary-and-equity-compensation#f7",
+        "welcome-to-clef#f4",
+        "welcome-to-clef#f18",
+        "clef-offer-letter#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-022",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f0",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f7",
+        "salary-and-equity-compensation#f1",
+        "salary-and-equity-compensation#f2",
+        "working-remotely#f16"
+      ]
+    },
+    {
+      "question_id": "clef-test-022",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f7",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f3",
+        "welcome-to-clef#f11",
+        "welcome-to-clef#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-023",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "one-on-ones#f5",
+        "effective-meetings#f2",
+        "sabbatical#f5",
+        "communication-and-transparency#f2",
+        "sabbatical#f4",
+        "one-on-ones#f1",
+        "new-parent-leave#f3",
+        "effective-meetings#f3",
+        "code-of-conduct-in-the-community#f0",
+        "welcome-to-clef#f15"
+      ]
+    },
+    {
+      "question_id": "clef-test-023",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f14",
+        "hack-weeks#f2",
+        "working-remotely#f19",
+        "working-remotely#f12",
+        "onboarding#f13",
+        "working-remotely#f10",
+        "welcome-to-clef#f7",
+        "working-remotely#f11",
+        "onboarding#f14",
+        "effective-meetings#f2"
+      ]
+    },
+    {
+      "question_id": "clef-test-023",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "effective-meetings#f2",
+        "working-remotely#f14",
+        "working-remotely#f10",
+        "welcome-to-clef#f15",
+        "one-on-ones#f5",
+        "hack-weeks#f2",
+        "sabbatical#f5",
+        "working-remotely#f19",
+        "communication-and-transparency#f2",
+        "working-remotely#f12"
+      ]
+    },
+    {
+      "question_id": "clef-test-024",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "sourcing-candidates#f8",
+        "continuing-education#f4",
+        "acknowledgement-of-receipt-of-changes#f0",
+        "acknowledgment-of-receipt#f0",
+        "policy-changes#f2",
+        "working-remotely#f17",
+        "one-on-ones#f2",
+        "employee-privacy#f3",
+        "policy-changes#f0",
+        "objectives-and-key-results#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-024",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f5",
+        "continuing-education#f6",
+        "continuing-education#f4",
+        "clef-values#f1",
+        "one-on-ones#f1",
+        "continuing-education#f7",
+        "clef-offer-letter#f7",
+        "welcome-to-clef#f17",
+        "one-on-ones#f0",
+        "direct-reports#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-024",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f4",
+        "continuing-education#f5",
+        "direct-reports#f1",
+        "one-on-ones#f2",
+        "continuing-education#f1",
+        "sourcing-candidates#f8",
+        "continuing-education#f6",
+        "acknowledgement-of-receipt-of-changes#f0",
+        "acknowledgment-of-receipt#f0",
+        "clef-values#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-025",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "ascii",
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f1",
+        "continuing-education#f8",
+        "continuing-education#f7",
+        "equal-opportunity-employment#f0",
+        "sharing-files#f3",
+        "direct-reports#f0",
+        "welcome-to-clef#f3",
+        "objectives-and-key-results#f2",
+        "vacation-and-sick-leave#f2",
+        "code-of-conduct-in-the-community#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-025",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "ascii",
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "sourcing-candidates#f4",
+        "continuing-education#f7",
+        "referral-bonuses#f3",
+        "salary-and-equity-compensation#f6",
+        "continuing-education#f8",
+        "working-remotely#f16",
+        "continuing-education#f1",
+        "salary-and-equity-compensation#f4",
+        "continuing-education#f6",
+        "salary-and-equity-compensation#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-025",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "ascii",
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f7",
+        "continuing-education#f8",
+        "continuing-education#f1",
+        "working-remotely#f16",
+        "continuing-education#f3",
+        "sourcing-candidates#f4",
+        "referral-bonuses#f3",
+        "equal-opportunity-employment#f0",
+        "salary-and-equity-compensation#f6",
+        "sharing-files#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-026",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "effective-meetings#f2",
+        "working-remotely#f11",
+        "onboarding#f17",
+        "communication-and-transparency#f7",
+        "working-remotely#f9",
+        "product-manifesto#f10",
+        "at-will-employment#f1",
+        "clef-offer-letter#f9",
+        "new-parent-leave#f1",
+        "effective-meetings#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-026",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f14",
+        "working-remotely#f19",
+        "working-remotely#f10",
+        "working-remotely#f11",
+        "working-remotely#f6",
+        "working-remotely#f12",
+        "working-remotely#f18",
+        "working-remotely#f4",
+        "working-remotely#f15",
+        "working-remotely#f17"
+      ]
+    },
+    {
+      "question_id": "clef-test-026",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f11",
+        "effective-meetings#f2",
+        "working-remotely#f14",
+        "working-remotely#f9",
+        "communication-and-transparency#f7",
+        "working-remotely#f13",
+        "working-remotely#f19",
+        "onboarding#f17",
+        "working-remotely#f10",
+        "working-remotely#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-027",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 6,
+      "top_ids": [
+        "one-on-ones#f1",
+        "one-on-ones#f5",
+        "communication-and-transparency#f2",
+        "one-on-ones#f0",
+        "welcome-to-clef#f15",
+        "salary-and-equity-compensation#f8",
+        "working-remotely#f2",
+        "continuing-education#f5",
+        "working-remotely#f12",
+        "new-parent-leave#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-027",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f8",
+        "working-remotely#f20",
+        "communication-and-transparency#f10",
+        "working-remotely#f19",
+        "working-remotely#f2",
+        "acknowledgment-of-receipt#f9",
+        "working-remotely#f3",
+        "continuing-education#f3",
+        "salary-and-equity-compensation#f6",
+        "interview-process#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-027",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f8",
+        "working-remotely#f2",
+        "working-remotely#f12",
+        "new-parent-leave#f1",
+        "one-on-ones#f1",
+        "one-on-ones#f5",
+        "working-remotely#f20",
+        "communication-and-transparency#f2",
+        "communication-and-transparency#f10",
+        "one-on-ones#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-028",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f2",
+        "new-parent-leave#f3",
+        "other-protected-absences#f0",
+        "acknowledgment-of-receipt#f9",
+        "healthcare-and-disability-insurance#f2",
+        "working-remotely#f20",
+        "healthcare-and-disability-insurance#f0",
+        "sabbatical#f5",
+        "equal-opportunity-employment#f0",
+        "referral-bonuses#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-028",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "other-protected-absences#f0",
+        "new-parent-leave#f3",
+        "clef-offer-letter#f4",
+        "acknowledgment-of-receipt#f9",
+        "vacation-and-sick-leave#f2",
+        "healthcare-and-disability-insurance#f2",
+        "equal-opportunity-employment#f1",
+        "other-protected-absences#f1",
+        "other-protected-absences#f2",
+        "new-parent-leave#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-028",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "other-protected-absences#f0",
+        "new-parent-leave#f3",
+        "vacation-and-sick-leave#f2",
+        "acknowledgment-of-receipt#f9",
+        "healthcare-and-disability-insurance#f2",
+        "clef-offer-letter#f4",
+        "sabbatical#f5",
+        "healthcare-and-disability-insurance#f3",
+        "new-parent-leave#f2",
+        "vacation-and-sick-leave#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-029",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 10,
+      "top_ids": [
+        "working-remotely#f11",
+        "working-remotely#f10",
+        "working-remotely#f9",
+        "working-remotely#f19",
+        "sabbatical#f2",
+        "working-remotely#f18",
+        "working-remotely#f8",
+        "new-parent-leave#f2",
+        "working-remotely#f4",
+        "new-parent-leave#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-029",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 5,
+      "top_ids": [
+        "clef-offer-letter#f5",
+        "working-remotely#f9",
+        "sabbatical#f0",
+        "other-protected-absences#f3",
+        "vacation-and-sick-leave#f0",
+        "vacation-and-sick-leave#f1",
+        "other-protected-absences#f1",
+        "continuing-education#f3",
+        "sabbatical#f5",
+        "new-parent-leave#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-029",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "other-protected-absences#f3",
+        "new-parent-leave#f2",
+        "working-remotely#f4",
+        "working-remotely#f12",
+        "clef-offer-letter#f5",
+        "working-remotely#f10",
+        "sabbatical#f0",
+        "working-remotely#f19"
+      ]
+    },
+    {
+      "question_id": "clef-test-030",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "effective-meetings#f1",
+        "vacation-and-sick-leave#f1",
+        "new-parent-leave#f1",
+        "new-parent-leave#f2",
+        "sabbatical#f3",
+        "vacation-and-sick-leave#f0",
+        "welcome-to-clef#f11",
+        "sabbatical#f5",
+        "welcome-to-clef#f12",
+        "clef-offer-letter#f9"
+      ]
+    },
+    {
+      "question_id": "clef-test-030",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 3,
+      "top_ids": [
+        "sabbatical#f3",
+        "new-parent-leave#f1",
+        "working-remotely#f12",
+        "working-remotely#f11",
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f0",
+        "other-protected-absences#f3",
+        "new-parent-leave#f0",
+        "sabbatical#f4",
+        "referral-bonuses#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-030",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 3,
+      "top_ids": [
+        "new-parent-leave#f1",
+        "sabbatical#f3",
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f0",
+        "effective-meetings#f1",
+        "new-parent-leave#f2",
+        "vacation-and-sick-leave#f2",
+        "sabbatical#f4",
+        "working-remotely#f12",
+        "working-remotely#f11"
+      ]
+    },
+    {
+      "question_id": "clef-test-031",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 4,
+      "top_ids": [
+        "budgeting#f0",
+        "new-parent-leave#f4",
+        "salary-and-equity-compensation#f1",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f5",
+        "clef-offer-letter#f1",
+        "effective-meetings#f1",
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-031",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f3",
+        "referral-bonuses#f4",
+        "referral-bonuses#f3",
+        "salary-and-equity-compensation#f2",
+        "salary-and-equity-compensation#f5",
+        "referral-bonuses#f6",
+        "clef-offer-letter#f8",
+        "budgeting#f0",
+        "salary-and-equity-compensation#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-031",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "salary-and-equity-compensation#f0",
+        "salary-and-equity-compensation#f2",
+        "budgeting#f0",
+        "salary-and-equity-compensation#f5",
+        "salary-and-equity-compensation#f3",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f1",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f7"
+      ]
+    },
+    {
+      "question_id": "clef-test-032",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "onboarding#f10",
+        "vacation-and-sick-leave#f1",
+        "onboarding#f12",
+        "working-remotely#f13",
+        "drug-and-alcohol-policy#f2",
+        "onboarding#f5",
+        "one-on-ones#f1",
+        "one-on-ones#f5",
+        "communication-and-transparency#f15",
+        "communication-and-transparency#f14"
+      ]
+    },
+    {
+      "question_id": "clef-test-032",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 5,
+      "top_ids": [
+        "communication-and-transparency#f7",
+        "sabbatical#f4",
+        "working-remotely#f4",
+        "working-remotely#f5",
+        "working-remotely#f13",
+        "communication-and-transparency#f10",
+        "sabbatical#f3",
+        "holiday-list#f1",
+        "working-remotely#f19",
+        "holiday-list#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-032",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f13",
+        "working-remotely#f5",
+        "onboarding#f10",
+        "communication-and-transparency#f7",
+        "vacation-and-sick-leave#f1",
+        "sabbatical#f4",
+        "onboarding#f12",
+        "working-remotely#f4",
+        "drug-and-alcohol-policy#f2",
+        "onboarding#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-033",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "policy-changes#f7",
+        "interview-process#f2",
+        "employee-privacy#f2",
+        "onboarding#f4",
+        "handbook-introduction#f2",
+        "interview-process#f1",
+        "policy-changes#f12",
+        "policy-changes#f0",
+        "policy-changes#f2",
+        "policy-changes#f15"
+      ]
+    },
+    {
+      "question_id": "clef-test-033",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": null,
+      "top_ids": [
+        "sabbatical#f5",
+        "acknowledgement-of-receipt-of-changes#f2",
+        "acknowledgment-of-receipt#f2",
+        "acknowledgment-of-receipt#f9",
+        "acknowledgment-of-receipt#f1",
+        "acknowledgement-of-receipt-of-changes#f1",
+        "working-remotely#f20",
+        "acknowledgment-of-receipt#f11",
+        "clef-offer-letter#f8",
+        "one-on-ones#f7"
+      ]
+    },
+    {
+      "question_id": "clef-test-033",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "employee-privacy#f2",
+        "handbook-introduction#f2",
+        "employee-privacy#f4",
+        "policy-changes#f7",
+        "sabbatical#f5",
+        "interview-process#f2",
+        "acknowledgement-of-receipt-of-changes#f2",
+        "acknowledgment-of-receipt#f2",
+        "onboarding#f4",
+        "acknowledgment-of-receipt#f9"
+      ]
+    },
+    {
+      "question_id": "clef-test-034",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "communication-and-transparency#f3",
+        "working-remotely#f18",
+        "working-remotely#f4",
+        "working-remotely#f14",
+        "working-remotely#f5",
+        "working-remotely#f17",
+        "communication-and-transparency#f4",
+        "working-remotely#f20",
+        "working-remotely#f6",
+        "working-remotely#f7"
+      ]
+    },
+    {
+      "question_id": "clef-test-034",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 3,
+      "top_ids": [
+        "working-remotely#f18",
+        "working-remotely#f14",
+        "working-remotely#f6",
+        "working-remotely#f4",
+        "working-remotely#f17",
+        "working-remotely#f12",
+        "working-remotely#f20",
+        "working-remotely#f10",
+        "working-remotely#f19",
+        "working-remotely#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-034",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 3,
+      "top_ids": [
+        "working-remotely#f18",
+        "working-remotely#f14",
+        "working-remotely#f4",
+        "working-remotely#f17",
+        "working-remotely#f6",
+        "communication-and-transparency#f3",
+        "working-remotely#f20",
+        "working-remotely#f5",
+        "working-remotely#f12",
+        "working-remotely#f10"
+      ]
+    },
+    {
+      "question_id": "clef-test-035",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 6,
+      "top_ids": [
+        "working-remotely#f2",
+        "working-remotely#f19",
+        "communication-and-transparency#f7",
+        "hack-weeks#f1",
+        "working-remotely#f7",
+        "working-remotely#f10",
+        "working-remotely#f11",
+        "working-remotely#f9",
+        "employee-privacy#f13",
+        "working-remotely#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-035",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "working-remotely#f12",
+        "working-remotely#f10",
+        "working-remotely#f4",
+        "working-remotely#f17",
+        "working-remotely#f18",
+        "working-remotely#f19",
+        "working-remotely#f0",
+        "working-remotely#f15"
+      ]
+    },
+    {
+      "question_id": "clef-test-035",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely#f9",
+        "working-remotely#f11",
+        "working-remotely#f19",
+        "working-remotely#f10",
+        "working-remotely#f2",
+        "working-remotely#f4",
+        "working-remotely#f12",
+        "working-remotely#f17",
+        "working-remotely#f0",
+        "working-remotely#f18"
+      ]
+    },
+    {
+      "question_id": "clef-test-036",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f7",
+        "working-remotely#f10",
+        "complaint-policy#f2",
+        "welcome-to-clef#f14",
+        "working-remotely#f11",
+        "healthcare-and-disability-insurance#f1",
+        "complaint-policy#f3",
+        "healthcare-and-disability-insurance#f2",
+        "onboarding#f13",
+        "onboarding#f10"
+      ]
+    },
+    {
+      "question_id": "clef-test-036",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 7,
+      "top_ids": [
+        "complaint-policy#f3",
+        "complaint-policy#f1",
+        "sourcing-candidates#f6",
+        "vacation-and-sick-leave#f2",
+        "policy-changes#f17",
+        "onboarding#f14",
+        "working-remotely#f10",
+        "complaint-policy#f2",
+        "onboarding#f7",
+        "working-remotely#f11"
+      ]
+    },
+    {
+      "question_id": "clef-test-036",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "complaint-policy#f3",
+        "working-remotely#f10",
+        "complaint-policy#f2",
+        "working-remotely#f11",
+        "complaint-policy#f1",
+        "policy-changes#f16",
+        "continuing-education#f7",
+        "sourcing-candidates#f6",
+        "welcome-to-clef#f14",
+        "vacation-and-sick-leave#f2"
+      ]
+    },
+    {
+      "question_id": "clef-test-037",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f2",
+        "vacation-and-sick-leave#f1",
+        "sabbatical#f5",
+        "sabbatical#f4",
+        "onboarding#f7",
+        "vacation-and-sick-leave#f0",
+        "new-parent-leave#f2",
+        "onboarding#f5",
+        "acknowledgment-of-receipt#f9",
+        "other-protected-absences#f0"
+      ]
+    },
+    {
+      "question_id": "clef-test-037",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f2",
+        "sabbatical#f5",
+        "other-protected-absences#f0",
+        "sabbatical#f4",
+        "vacation-and-sick-leave#f0",
+        "other-protected-absences#f3",
+        "sabbatical#f3",
+        "new-parent-leave#f3",
+        "communication-and-transparency#f6"
+      ]
+    },
+    {
+      "question_id": "clef-test-037",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "vacation-and-sick-leave#f2",
+        "vacation-and-sick-leave#f1",
+        "sabbatical#f5",
+        "sabbatical#f4",
+        "vacation-and-sick-leave#f0",
+        "other-protected-absences#f0",
+        "new-parent-leave#f2",
+        "new-parent-leave#f3",
+        "other-protected-absences#f1",
+        "acknowledgment-of-receipt#f9"
+      ]
+    },
+    {
+      "question_id": "clef-test-038",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f3",
+        "communication-and-transparency#f3",
+        "policy-changes#f4",
+        "referral-bonuses#f0",
+        "referral-bonuses#f5",
+        "referral-bonuses#f6",
+        "referral-bonuses#f1",
+        "onboarding#f2",
+        "communication-and-transparency#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-038",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f3",
+        "referral-bonuses#f6",
+        "referral-bonuses#f5",
+        "sourcing-candidates#f4",
+        "referral-bonuses#f1",
+        "referral-bonuses#f0",
+        "referral-bonuses#f2",
+        "sourcing-candidates#f5",
+        "clef-offer-letter#f13"
+      ]
+    },
+    {
+      "question_id": "clef-test-038",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses#f4",
+        "referral-bonuses#f3",
+        "referral-bonuses#f6",
+        "referral-bonuses#f5",
+        "referral-bonuses#f0",
+        "referral-bonuses#f1",
+        "sourcing-candidates#f4",
+        "referral-bonuses#f2",
+        "communication-and-transparency#f3",
+        "policy-changes#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-039",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f3",
+        "continuing-education#f7",
+        "continuing-education#f2",
+        "continuing-education#f1",
+        "welcome-to-clef#f18",
+        "budgeting#f0",
+        "continuing-education#f0",
+        "budgeting#f1",
+        "continuing-education#f8",
+        "salary-and-equity-compensation#f3"
+      ]
+    },
+    {
+      "question_id": "clef-test-039",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f3",
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f0",
+        "continuing-education#f1",
+        "continuing-education#f7",
+        "new-parent-leave#f2",
+        "other-protected-absences#f3",
+        "continuing-education#f2",
+        "salary-and-equity-compensation#f8",
+        "clef-offer-letter#f1"
+      ]
+    },
+    {
+      "question_id": "clef-test-039",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education#f3",
+        "continuing-education#f7",
+        "continuing-education#f1",
+        "continuing-education#f2",
+        "continuing-education#f8",
+        "salary-and-equity-compensation#f7",
+        "new-parent-leave#f2",
+        "vacation-and-sick-leave#f1",
+        "vacation-and-sick-leave#f0",
+        "welcome-to-clef#f18"
+      ]
+    },
+    {
+      "question_id": "clef-test-040",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f9",
+        "clef-offer-letter#f3",
+        "clef-offer-letter#f2",
+        "salary-and-equity-compensation#f6",
+        "salary-and-equity-compensation#f7",
+        "clef-offer-letter#f1",
+        "code-of-conduct-in-the-community#f5",
+        "effective-meetings#f2",
+        "salary-and-equity-compensation#f5"
+      ]
+    },
+    {
+      "question_id": "clef-test-040",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f6",
+        "clef-offer-letter#f2",
+        "salary-and-equity-compensation#f7",
+        "salary-and-equity-compensation#f5",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f9",
+        "objectives-and-key-results#f10",
+        "objectives-and-key-results#f4"
+      ]
+    },
+    {
+      "question_id": "clef-test-040",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-and-equity-compensation#f6",
+        "clef-offer-letter#f2",
+        "salary-and-equity-compensation#f8",
+        "salary-and-equity-compensation#f7",
+        "salary-and-equity-compensation#f9",
+        "clef-offer-letter#f1",
+        "salary-and-equity-compensation#f5",
+        "clef-offer-letter#f3",
+        "salary-and-equity-compensation#f4",
+        "salary-and-equity-compensation#f0"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Retrieval evaluation
 
 - date: 2026-12-04
-- commit: f86ddc8933a9bc323402237141d94023db9189b9 (dirty working tree)
+- commit: 2bfb2f59a909f36ad8483238a5778aed23c8a4d3
 - corpus sha256: a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80
 - questions sha256 (dev): 837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe
 - embedding model: bge-m3:567m (7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab)

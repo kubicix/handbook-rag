@@ -8,3 +8,6 @@ No result is a pass or fail criterion.
 | 2026-12-04 | e96695e466269092b4d26c79c62e22014f7ee83d | retrieval | docs/results/data/m2-test-gemma-clause.json |
 | 2026-12-04 | e96695e466269092b4d26c79c62e22014f7ee83d | retrieval | docs/results/data/m2-test-gemma-fixed.json |
 | 2026-12-04 | e96695e466269092b4d26c79c62e22014f7ee83d | retrieval | docs/results/data/m2-test-bge-clause.json |
+| 2026-12-04 | 2bfb2f59a909f36ad8483238a5778aed23c8a4d3 | retrieval | docs/results/data/m2-test-bge-fixed.json |
+| 2026-12-04 | 2bfb2f59a909f36ad8483238a5778aed23c8a4d3 | retrieval | docs/results/data/m2-test-gemma-fixed-segmented.json |
+| 2026-12-04 | 2bfb2f59a909f36ad8483238a5778aed23c8a4d3 | retrieval | docs/results/data/m2-test-xling.json |
