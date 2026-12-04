@@ -10,6 +10,7 @@ from handbook_rag.cli import ingest
 from handbook_rag.config import Settings
 from handbook_rag.index.es import ensure_index
 from handbook_rag.index.mappings import build_mapping
+from handbook_rag.llm.client import Embedder
 from handbook_rag.llm.factory import make_clients
 from handbook_rag.retrieval.service import SearchService
 
@@ -55,8 +56,32 @@ async def indexed(es_url: str, es: AsyncElasticsearch) -> tuple[AsyncElasticsear
     return es, settings
 
 
+class CountingEmbedder:
+    """Wraps an embedder and counts `embed` calls."""
+
+    def __init__(self, inner: Embedder) -> None:
+        self._inner = inner
+        self.slug = inner.slug
+        self.calls = 0
+
+    async def embed(self, texts: list[str]) -> list[list[float]]:
+        self.calls += 1
+        return await self._inner.embed(texts)
+
+    async def dimension(self) -> int:
+        return await self._inner.dimension()
+
+
 @pytest.fixture
-def search(indexed: tuple[AsyncElasticsearch, Settings]) -> SearchService:
-    es, settings = indexed
+def counting_embedder(indexed: tuple[AsyncElasticsearch, Settings]) -> CountingEmbedder:
+    _, settings = indexed
     _, embedder = make_clients(settings)
-    return SearchService(es, embedder, settings)
+    return CountingEmbedder(embedder)
+
+
+@pytest.fixture
+def search(
+    indexed: tuple[AsyncElasticsearch, Settings], counting_embedder: CountingEmbedder
+) -> SearchService:
+    es, settings = indexed
+    return SearchService(es, counting_embedder, settings)

@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     llm_provider: Literal["openai_compat", "stub"] = "openai_compat"
     stub_script: Path | None = None
     k_context: int = 5
+    candidate_depth: int = 20
     version_trigger_rank: int = 2
     data_dir: Path = Path("data/collections")
     otel_exporter_otlp_endpoint: str | None = None
