@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import json
 import sys
 from pathlib import Path
 from typing import Literal, cast
@@ -10,6 +11,7 @@ from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import collection_ids, corpus_stats, load_collection
 from handbook_rag.corpus.model import Clause
 from handbook_rag.corpus.validate import validate_collection
+from handbook_rag.eval.freeze import check_frozen, freeze
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import build_index
 from handbook_rag.index.mappings import index_name
@@ -67,6 +69,38 @@ def corpus_stats_md(data_dir: Path) -> str:
     return "\n".join(lines)
 
 
+def find_repo_root() -> Path | None:
+    """Walk up from the working directory, then from this file, to the repository root.
+
+    The root is the first directory that holds both `eval/` and `data/collections/`.
+    """
+    for start in (Path.cwd(), Path(__file__).resolve().parent):
+        for candidate in (start, *start.parents):
+            if (candidate / "eval").is_dir() and (candidate / "data" / "collections").is_dir():
+                return candidate
+    return None
+
+
+def eval_command(args: argparse.Namespace) -> int:
+    """Run `eval freeze` or `eval check-frozen` against the repository."""
+    repo = args.repo if args.repo is not None else find_repo_root()
+    if repo is None:
+        raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
+    if args.eval_command == "freeze":
+        try:
+            entry = freeze(repo, args.reason, args.approved_by)
+        except ValueError as error:
+            raise SystemExit(str(error)) from error
+        print(json.dumps(entry, indent=2, ensure_ascii=False))
+        return 0
+    messages = check_frozen(repo)
+    if messages:
+        print(*messages, sep="\n")
+        return 1
+    print("OK")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="handbook-rag")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -84,10 +118,21 @@ def main(argv: list[str] | None = None) -> int:
     import_cmd = corpus_commands.add_parser("import-clef", help="Download the Clef handbook.")
     import_cmd.add_argument("--commit", required=True, help="Commit of github.com/clef/handbook.")
     import_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
+    eval_cmd = commands.add_parser("eval", help="Freeze and check the evaluation sets.")
+    eval_commands = eval_cmd.add_subparsers(dest="eval_command", required=True)
+    freeze_cmd = eval_commands.add_parser("freeze", help="Record the hashes in eval/MANIFEST.json.")
+    freeze_cmd.add_argument("--reason", required=True, help="Why the freeze or change is made.")
+    freeze_cmd.add_argument("--approved-by", required=True, help="Name of the owner who approved.")
+    freeze_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
+    check_cmd = eval_commands.add_parser("check-frozen", help="Compare with the last entry.")
+    check_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:
         reconfigure(encoding="utf-8")  # Turkish messages must not depend on the console codepage
+
+    if args.command == "eval":
+        return eval_command(args)
 
     settings = get_settings()
     if args.data_dir is not None:
