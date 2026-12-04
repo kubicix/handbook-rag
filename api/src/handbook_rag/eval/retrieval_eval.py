@@ -1,6 +1,7 @@
 """Run the retrieval methods over a question set and record the rank of the first gold hit."""
 
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel
@@ -25,6 +26,10 @@ class RetrievalReport(BaseModel):
     info: RunInfo
     config: dict[str, Any]
     rows: list[RetrievalRow]
+
+
+def load_report(path: Path) -> RetrievalReport:
+    return RetrievalReport.model_validate_json(path.read_text(encoding="utf-8"))
 
 
 async def run_retrieval_eval(

@@ -8,10 +8,11 @@ from handbook_rag.config import Settings, get_settings
 from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import collection_ids, corpus_stats
 from handbook_rag.corpus.validate import validate_collection
+from handbook_rag.eval.compare import CompareResult, compare_runs
 from handbook_rag.eval.dataset import load_questions
 from handbook_rag.eval.freeze import check_frozen, freeze
 from handbook_rag.eval.report import render_retrieval_markdown
-from handbook_rag.eval.retrieval_eval import RetrievalReport, run_retrieval_eval
+from handbook_rag.eval.retrieval_eval import RetrievalReport, load_report, run_retrieval_eval
 from handbook_rag.eval.runinfo import collect_run_info, git_state
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import CHUNKERS, ingest
@@ -142,14 +143,54 @@ def retrieval_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_line(label: str, path: Path, report: RetrievalReport) -> str:
+    config = report.config
+    parts = [f"{key}: {config[key]}" for key in ("lang", "chunker", "depth", "candidate_depth")]
+    parts.append(f"embedding: {report.info.embed_model}")
+    return f"- {label}: {path.name} ({', '.join(parts)})"
+
+
+def _compare_markdown(
+    args: argparse.Namespace, a: RetrievalReport, b: RetrievalReport, result: CompareResult
+) -> str:
+    net = (
+        f"a +{result.net}" if result.net > 0 else f"b +{-result.net}" if result.net < 0 else "none"
+    )
+    lines = [
+        f"## Comparison: {result.method}, Hit@{result.k}",
+        "",
+        _run_line("a", args.a, a),
+        _run_line("b", args.b, b),
+        "",
+        f"Hit@{result.k} a: {result.hits_a}/{result.n}, b: {result.hits_b}/{result.n}",
+        f"paired (only a / only b / same): {result.only_a} / {result.only_b} / {result.same}",
+        f"net wins: {net}",
+        f"separated: {'yes' if result.separated else 'no'}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def compare_command(args: argparse.Namespace) -> int:
+    """Run `eval compare`: paired Hit@k counts of two result files; exit 2 when they cannot pair."""
+    a, b = load_report(args.a), load_report(args.b)
+    try:
+        result = compare_runs(a, b, method=args.method, k=args.k)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
+    print(_compare_markdown(args, a, b, result), end="")
+    return 0
+
+
 def eval_command(args: argparse.Namespace) -> int:
     """Run an `eval` subcommand: freeze, check-frozen, retrieval or report."""
     if args.eval_command == "retrieval":
         return retrieval_command(args)
     if args.eval_command == "report":
-        report = RetrievalReport.model_validate_json(args.input.read_text(encoding="utf-8"))
-        print(render_retrieval_markdown(report), end="")
+        print(render_retrieval_markdown(load_report(args.input)), end="")
         return 0
+    if args.eval_command == "compare":
+        return compare_command(args)
     repo = args.repo if args.repo is not None else find_repo_root()
     if repo is None:
         raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
@@ -203,6 +244,11 @@ def main(argv: list[str] | None = None) -> int:
     retrieval_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
     report_cmd = eval_commands.add_parser("report", help="Render a results file as Markdown.")
     report_cmd.add_argument("--in", dest="input", type=Path, required=True)
+    compare_cmd = eval_commands.add_parser("compare", help="Pair two results files on Hit@k.")
+    compare_cmd.add_argument("--a", type=Path, required=True, help="First JSON results file.")
+    compare_cmd.add_argument("--b", type=Path, required=True, help="Second JSON results file.")
+    compare_cmd.add_argument("--method", choices=METHODS, default="hybrid")
+    compare_cmd.add_argument("--k", type=int, default=3)
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:
