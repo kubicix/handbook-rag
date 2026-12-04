@@ -48,7 +48,7 @@
 
 ## Deferred from M2
 
-- M2 Task 7 is pending the owner's decision.
+- M2 Task 7: the rerank ablation was not run (ADR 0012); the cross-lingual experiment was run (`--index-lang`).
 - `search_all` runs kNN with `num_candidates` max(100, 5 × candidate depth), while
   `search(method="dense")` uses max(100, 5 × top_n); their dense lists can diverge once
   `CANDIDATE_DEPTH` is above 20.

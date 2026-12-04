@@ -1,7 +1,7 @@
 {
   "info": {
     "date": "2026-12-04",
-    "commit": "71b43b547907cdf09a53cd3c015a7f18c072a6fe",
+    "commit": "d1056d96e5f16621e494eb252c9b0b4fd220d371",
     "dirty": false,
     "corpus_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
     "questions_sha256": "837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe",
@@ -58,7 +58,7 @@
         "bordro#f1",
         "masraf#f2",
         "masraf#f0",
-        "egitim#f1",
+        "egitim#f2",
         "izin#f2",
         "ise-baslangic#f0",
         "egitim-izni#f0",
@@ -82,7 +82,7 @@
         "hastalik#f1",
         "masraf#f0",
         "yan-hak-banka#f1",
-        "egitim#f1",
+        "egitim#f2",
         "referans#f1"
       ]
     },
@@ -99,11 +99,11 @@
         "fazla-mesai#f1",
         "yan-hak-banka#f0",
         "hastalik#f1",
-        "yemek#f1",
+        "yemek#f2",
         "bordro#f1",
         "kariyer#f0",
-        "yemek#f0",
-        "referans#f1"
+        "referans#f1",
+        "ise-baslangic#f1"
       ]
     },
     {
@@ -173,12 +173,12 @@
         "yan-hak-banka#f0",
         "bordro#f1",
         "referans#f0",
+        "yemek#f0",
+        "yemek#f1",
         "ise-baslangic#f0",
         "referans#f1",
-        "yemek#f1",
         "kariyer#f2",
         "izin#f0",
-        "yemek#f0",
         "izin#f1"
       ]
     },
@@ -196,12 +196,12 @@
         "fazla-mesai#f1",
         "bordro#f1",
         "referans#f0",
+        "yemek#f0",
+        "yemek#f1",
         "ise-baslangic#f0",
         "referans#f1",
-        "yemek#f1",
         "kariyer#f2",
-        "izin#f0",
-        "yemek#f0"
+        "izin#f0"
       ]
     },
     {
@@ -212,18 +212,18 @@
         "versioned"
       ],
       "method": "bm25",
-      "rank": 1,
+      "rank": 2,
       "top_ids": [
+        "egitim#f1",
         "egitim#f0",
-        "yemek#f0",
+        "yemek#f1",
         "egitim#f3",
         "egitim#f2",
-        "egitim#f1",
+        "yemek#f0",
         "kariyer#f2",
         "egitim-izni#f0",
         "egitim-izni#f1",
-        "referans#f0",
-        "referans#f1"
+        "referans#f0"
       ]
     },
     {
@@ -234,18 +234,18 @@
         "versioned"
       ],
       "method": "dense",
-      "rank": 1,
+      "rank": 2,
       "top_ids": [
-        "egitim#f0",
         "egitim#f1",
-        "uzaktan#f2",
-        "yemek#f0",
+        "egitim#f0",
         "egitim#f2",
+        "uzaktan#f2",
+        "yemek#f1",
+        "yemek#f0",
         "egitim-izni#f0",
         "referans#f0",
         "kariyer#f2",
-        "ise-baslangic#f0",
-        "masraf#f0"
+        "ise-baslangic#f0"
       ]
     },
     {
@@ -256,18 +256,18 @@
         "versioned"
       ],
       "method": "hybrid",
-      "rank": 1,
+      "rank": 2,
       "top_ids": [
-        "egitim#f0",
-        "yemek#f0",
         "egitim#f1",
+        "egitim#f0",
+        "yemek#f1",
         "egitim#f2",
+        "yemek#f0",
         "egitim-izni#f0",
         "kariyer#f2",
         "referans#f0",
         "egitim#f3",
-        "referans#f1",
-        "uzaktan#f2"
+        "referans#f1"
       ]
     },
     {
@@ -414,9 +414,9 @@
         "onboarding#f17",
         "working-remotely#f19",
         "working-remotely#f12",
-        "new-parent-leave#f1",
         "holiday-list#f1",
         "continuing-education#f8",
+        "new-parent-leave#f1",
         "onboarding#f13",
         "holiday-list#f2",
         "vacation-and-sick-leave#f1",
@@ -455,12 +455,12 @@
         "cross_collection_trap"
       ],
       "method": "hybrid",
-      "rank": 3,
+      "rank": 4,
       "top_ids": [
         "new-parent-leave#f1",
         "working-remotely#f12",
-        "vacation-and-sick-leave#f1",
         "holiday-list#f1",
+        "vacation-and-sick-leave#f1",
         "clef-offer-letter#f5",
         "holiday-list#f2",
         "holiday-list#f0",
@@ -542,13 +542,13 @@
         "izin#f1",
         "izin#f0",
         "hastalik#f1",
-        "yemek#f1",
+        "yemek#f2",
         "egitim-izni#f0",
         "izin#f2",
         "egitim-izni#f1",
         "egitim#f0",
-        "uzaktan#f0",
-        "yemek#f0"
+        "egitim#f1",
+        "uzaktan#f0"
       ]
     },
     {
@@ -589,7 +589,7 @@
         "izin#f2",
         "egitim-izni#f0",
         "egitim-izni#f1",
-        "yemek#f1",
+        "yemek#f2",
         "hastalik#f0",
         "uzaktan#f2",
         "uzaktan#f0"
@@ -603,18 +603,18 @@
         "versioned"
       ],
       "method": "bm25",
-      "rank": null,
+      "rank": 1,
       "top_ids": [
         "yemek#f1",
+        "egitim#f1",
+        "yemek#f2",
         "bordro#f1",
         "uzaktan#f0",
         "hastalik#f0",
         "izin#f1",
         "izin#f0",
         "yan-hak-banka#f1",
-        "ise-baslangic#f0",
-        "egitim#f3",
-        "uzaktan#f2"
+        "ise-baslangic#f0"
       ]
     },
     {
@@ -625,18 +625,18 @@
         "versioned"
       ],
       "method": "dense",
-      "rank": null,
+      "rank": 1,
       "top_ids": [
         "yemek#f1",
+        "yemek#f2",
+        "egitim#f1",
         "hastalik#f1",
         "izin#f0",
         "izin#f1",
         "bordro#f1",
         "masraf#f0",
-        "egitim#f3",
         "egitim-izni#f1",
-        "uzaktan#f2",
-        "fazla-mesai#f1"
+        "uzaktan#f2"
       ]
     },
     {
@@ -647,18 +647,18 @@
         "versioned"
       ],
       "method": "hybrid",
-      "rank": null,
+      "rank": 1,
       "top_ids": [
         "yemek#f1",
+        "egitim#f1",
+        "yemek#f2",
         "bordro#f1",
         "izin#f0",
         "izin#f1",
         "hastalik#f1",
-        "egitim#f3",
         "uzaktan#f2",
-        "ise-baslangic#f0",
-        "fazla-mesai#f1",
-        "yan-hak-banka#f1"
+        "yan-hak-banka#f1",
+        "ise-baslangic#f0"
       ]
     },
     {
@@ -672,15 +672,15 @@
       "rank": 1,
       "top_ids": [
         "egitim#f0",
+        "egitim#f3",
         "egitim#f2",
         "egitim-izni#f1",
-        "egitim#f3",
         "izin#f1",
         "hastalik#f1",
         "masraf#f1",
         "egitim-izni#f0",
-        "fazla-mesai#f1",
-        "yemek#f0"
+        "yemek#f0",
+        "fazla-mesai#f1"
       ]
     },
     {
@@ -716,11 +716,11 @@
       "rank": 1,
       "top_ids": [
         "egitim#f0",
-        "egitim#f2",
         "egitim#f3",
+        "egitim#f2",
         "egitim-izni#f1",
-        "egitim-izni#f0",
         "yemek#f0",
+        "egitim-izni#f0",
         "masraf#f1",
         "hastalik#f1",
         "izin#f1",
@@ -759,8 +759,8 @@
         "bordro#f1",
         "referans#f0",
         "yan-hak-banka#f1",
-        "uzaktan#f0",
-        "referans#f1"
+        "yemek#f0",
+        "uzaktan#f0"
       ]
     },
     {
@@ -782,7 +782,7 @@
         "yan-hak-banka#f0",
         "bordro#f1",
         "referans#f0",
-        "referans#f1"
+        "yemek#f0"
       ]
     },
     {
@@ -817,9 +817,9 @@
         "uzaktan#f2",
         "hastalik#f0",
         "uzaktan#f0",
+        "yemek#f2",
         "yemek#f1",
-        "fazla-mesai#f1",
-        "bordro#f0"
+        "fazla-mesai#f1"
       ]
     },
     {
@@ -841,8 +841,8 @@
         "uzaktan#f2",
         "hastalik#f0",
         "uzaktan#f0",
-        "yemek#f1",
-        "fazla-mesai#f1"
+        "yemek#f2",
+        "yemek#f1"
       ]
     },
     {
@@ -854,18 +854,18 @@
         "cross_collection_trap"
       ],
       "method": "bm25",
-      "rank": 7,
+      "rank": 8,
       "top_ids": [
         "egitim#f0",
+        "egitim#f1",
         "hastalik#f1",
         "uzaktan#f1",
         "masraf#f1",
-        "egitim#f1",
+        "egitim#f2",
         "fazla-mesai#f0",
         "uzaktan#f0",
         "ekipman#f0",
-        "ise-baslangic#f0",
-        "egitim-izni#f0"
+        "ise-baslangic#f0"
       ]
     },
     {
@@ -886,9 +886,9 @@
         "kariyer#f2",
         "egitim-izni#f0",
         "fazla-mesai#f1",
+        "egitim#f1",
         "masraf#f0",
-        "ise-baslangic#f0",
-        "masraf#f1"
+        "ise-baslangic#f0"
       ]
     },
     {
@@ -900,18 +900,18 @@
         "cross_collection_trap"
       ],
       "method": "hybrid",
-      "rank": 2,
+      "rank": 3,
       "top_ids": [
         "uzaktan#f1",
+        "egitim#f1",
         "uzaktan#f0",
         "fazla-mesai#f0",
         "egitim#f0",
         "masraf#f1",
-        "hastalik#f1",
         "egitim-izni#f0",
+        "hastalik#f1",
         "ise-baslangic#f0",
-        "kariyer#f2",
-        "izin#f0"
+        "kariyer#f2"
       ]
     },
     {
@@ -922,18 +922,18 @@
         "colloquial"
       ],
       "method": "bm25",
-      "rank": 10,
+      "rank": 9,
       "top_ids": [
         "uzaktan#f0",
         "bordro#f1",
         "hastalik#f1",
         "izin#f0",
-        "yemek#f1",
-        "yemek#f0",
-        "egitim#f3",
+        "yemek#f2",
         "hastalik#f0",
         "izin#f1",
-        "egitim-izni#f0"
+        "egitim-izni#f1",
+        "egitim-izni#f0",
+        "yemek#f0"
       ]
     },
     {
@@ -972,12 +972,12 @@
         "izin#f0",
         "bordro#f1",
         "egitim-izni#f0",
-        "hastalik#f1",
         "hastalik#f0",
+        "hastalik#f1",
         "izin#f1",
+        "egitim-izni#f1",
         "uzaktan#f2",
-        "yemek#f1",
-        "egitim-izni#f1"
+        "yemek#f2"
       ]
     },
     {
@@ -1014,8 +1014,8 @@
         "hastalik#f0",
         "ise-baslangic#f0",
         "bordro#f1",
-        "egitim#f1",
         "uzaktan#f2",
+        "egitim#f2",
         "bordro#f0",
         "ekipman#f1",
         "masraf#f2",
@@ -1040,7 +1040,7 @@
         "ise-baslangic#f0",
         "yan-hak-banka#f1",
         "bordro#f1",
-        "egitim#f1",
+        "uzaktan#f2",
         "uzaktan#f1"
       ]
     },
@@ -1057,12 +1057,13 @@
       "top_ids": [
         "yemek#f0",
         "yemek#f1",
+        "yemek#f2",
         "masraf#f1",
         "masraf#f0",
-        "egitim#f0",
         "referans#f0",
-        "egitim#f3",
-        "egitim#f2"
+        "egitim#f0",
+        "egitim#f1",
+        "egitim#f3"
       ]
     },
     {
@@ -1076,16 +1077,16 @@
       "method": "dense",
       "rank": 1,
       "top_ids": [
-        "yemek#f0",
         "yemek#f1",
+        "yemek#f0",
+        "yemek#f2",
         "masraf#f0",
-        "egitim#f0",
+        "egitim#f1",
         "masraf#f2",
-        "egitim#f3",
+        "egitim#f0",
         "masraf#f1",
         "fazla-mesai#f0",
-        "referans#f0",
-        "egitim#f2"
+        "egitim#f3"
       ]
     },
     {
@@ -1101,14 +1102,14 @@
       "top_ids": [
         "yemek#f0",
         "yemek#f1",
+        "yemek#f2",
         "masraf#f0",
-        "egitim#f0",
         "masraf#f1",
-        "egitim#f3",
+        "egitim#f1",
+        "egitim#f0",
         "referans#f0",
-        "egitim#f2",
-        "masraf#f2",
-        "fazla-mesai#f0"
+        "egitim#f3",
+        "masraf#f2"
       ]
     },
     {
@@ -1125,12 +1126,12 @@
         "bordro#f0",
         "hastalik#f1",
         "yan-hak-banka#f0",
-        "yemek#f1",
+        "yemek#f2",
         "bordro#f1",
         "ise-baslangic#f1",
         "kariyer#f0",
         "fazla-mesai#f1",
-        "yemek#f0"
+        "kariyer#f2"
       ]
     },
     {
@@ -1141,18 +1142,18 @@
         "ascii"
       ],
       "method": "dense",
-      "rank": 3,
+      "rank": 4,
       "top_ids": [
         "yan-hak-banka#f1",
         "yan-hak-banka#f0",
-        "bordro#f1",
-        "hastalik#f1",
-        "yemek#f1",
         "yemek#f0",
-        "izin#f2",
-        "masraf#f0",
+        "bordro#f1",
         "egitim#f0",
-        "izin#f0"
+        "yemek#f1",
+        "hastalik#f1",
+        "egitim#f1",
+        "yemek#f2",
+        "izin#f2"
       ]
     },
     {
@@ -1169,12 +1170,12 @@
         "yan-hak-banka#f0",
         "hastalik#f1",
         "bordro#f1",
-        "yemek#f1",
+        "yemek#f2",
         "bordro#f0",
-        "yemek#f0",
         "masraf#f0",
         "fazla-mesai#f1",
-        "izin#f0"
+        "izin#f0",
+        "fazla-mesai#f0"
       ]
     },
     {
@@ -1327,7 +1328,7 @@
         "drug-and-alcohol-policy#f2",
         "complaint-policy#f6",
         "budgeting#f0",
-        "communication-and-transparency#f3"
+        "salary-and-equity-compensation#f4"
       ]
     },
     {
@@ -1416,8 +1417,8 @@
         "working-remotely#f4",
         "working-remotely#f20",
         "acknowledgment-of-receipt#f11",
-        "complaint-policy#f4",
-        "referral-bonuses#f6"
+        "referral-bonuses#f6",
+        "clef-offer-letter#f10"
       ]
     },
     {
@@ -1488,7 +1489,7 @@
         "complaint-policy#f1",
         "new-parent-leave#f1",
         "working-remotely#f11",
-        "acknowledgment-of-receipt#f10"
+        "complaint-policy#f4"
       ]
     },
     {
@@ -1652,8 +1653,8 @@
       "rank": 1,
       "top_ids": [
         "vacation-and-sick-leave#f0",
-        "clef-offer-letter#f5",
         "new-parent-leave#f2",
+        "clef-offer-letter#f5",
         "sabbatical#f4",
         "new-parent-leave#f0",
         "other-protected-absences#f2",
@@ -1696,8 +1697,8 @@
       "rank": 1,
       "top_ids": [
         "vacation-and-sick-leave#f0",
-        "other-protected-absences#f2",
         "new-parent-leave#f2",
+        "other-protected-absences#f2",
         "other-protected-absences#f1",
         "clef-offer-letter#f5",
         "sabbatical#f4",

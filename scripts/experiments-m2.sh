@@ -86,8 +86,8 @@ done
 # ---------------------------------------------------------------------------------------
 # export EMBED_MODEL=$BGE CANDIDATE_DEPTH=20
 # cli ingest --lang en --chunker clause
-# cli eval retrieval --split dev --lang tr --index-lang en --chunker clause --depth 10 #   --out "$OUT/m2-dev-xling.json"
+# cli eval retrieval --split dev --lang tr --index-lang en --chunker clause --depth 10 \n#   --out "$OUT/m2-dev-xling.json"
 # cli eval report --in "$OUT/m2-dev-xling.json" > "$OUT/m2-dev-xling.md"
 # # Test split: needs --final and appends a line to eval/TEST_RUNS.md.
-# cli eval retrieval --split test --final --lang tr --index-lang en --chunker clause --depth 10 #   --out "$OUT/m2-test-xling.json"
+# cli eval retrieval --split test --final --lang tr --index-lang en --chunker clause --depth 10 \n#   --out "$OUT/m2-test-xling.json"
 # cli eval report --in "$OUT/m2-test-xling.json" > "$OUT/m2-test-xling.md"

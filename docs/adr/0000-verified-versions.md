@@ -43,8 +43,8 @@ resolved release from `api/uv.lock`.
 
 | Role | Tag | Size | Licence | Source |
 |---|---|---|---|---|
-| Embeddings (M0 to M2 default; ablation) | `bge-m3:567m` (same image as `bge-m3:latest`, digest prefix 790764642607) | 1.2 GB, 8K context | MIT | ollama.com/library/bge-m3/tags and the licence blob of the model |
-| Embeddings (default since ADR 0005) | `embeddinggemma:300m` (digest prefix 85462619ee72) | 621 MB, BF16, 307.58M parameters, 2048-token context, dimension 768 | Gemma Terms of Use (last modified 2025-03-24) | `ollama show embeddinggemma:300m` (licence and template) after `ollama pull` on 2026-12-04 |
+| Embeddings (default, ADR 0005) | `bge-m3:567m` (same image as `bge-m3:latest`, digest prefix 790764642607) | 1.2 GB, 8K context | MIT | ollama.com/library/bge-m3/tags and the licence blob of the model |
+| Embeddings (M2 ablation, ADR 0005) | `embeddinggemma:300m` (digest prefix 85462619ee72) | 621 MB, BF16, 307.58M parameters, 2048-token context, dimension 768 | Gemma Terms of Use (last modified 2025-03-24) | `ollama show embeddinggemma:300m` (licence and template) after `ollama pull` on 2026-12-04 |
 | Generation | `gemma4:12b` (registry digest prefix 312246b09fab) | 7.7 GB to 8.0 GB, 256K context | Apache 2.0 | ollama.com/library/gemma4/tags and the licence blob of the model |
 
 The `gemma4:12b` image on the owner's disk has digest prefix 4eb23ef187e2 and is older
