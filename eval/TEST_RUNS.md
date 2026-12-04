@@ -5,3 +5,6 @@ No result is a pass or fail criterion.
 
 | date | commit | kind | results file |
 | --- | --- | --- | --- |
+| 2026-12-04 | e96695e466269092b4d26c79c62e22014f7ee83d | retrieval | docs/results/data/m2-test-gemma-clause.json |
+| 2026-12-04 | e96695e466269092b4d26c79c62e22014f7ee83d | retrieval | docs/results/data/m2-test-gemma-fixed.json |
+| 2026-12-04 | e96695e466269092b4d26c79c62e22014f7ee83d | retrieval | docs/results/data/m2-test-bge-clause.json |
