@@ -1,0 +1,55 @@
+# Paragraph ranges of the six reviewed English documents; clause IDs are shared with the
+# Turkish translations. `file` is relative to en/. Paragraphs are blocks separated by blank
+# lines, counted from 0 after the H1 line, headings included. A heading that stands alone is
+# in no clause: the loader gives the clause the last heading before it. Every other
+# paragraph of the six documents belongs to exactly one clause.
+- file: Benefits and Perks/Vacation and Sick Leave.md
+  clauses:
+    vacation-sick/vacation: {paragraphs: [0, 0]}
+    vacation-sick/sick-leave: {paragraphs: [1, 1]}
+    vacation-sick/reporting: {paragraphs: [2, 2]}
+    vacation-sick/chronic-illness: {paragraphs: [3, 3]}
+- file: Benefits and Perks/New Parent Leave.md
+  clauses:
+    new-parent-leave/entitlement: {paragraphs: [0, 0]}
+    new-parent-leave/notice: {paragraphs: [1, 1]}
+    new-parent-leave/accrual: {paragraphs: [2, 2]}
+    new-parent-leave/california: {paragraphs: [3, 3]}
+- file: Employment Policies/Salary and Equity Compensation.md
+  clauses:
+    salary-equity/scope: {paragraphs: [0, 0]}
+    salary-equity/rationale: {paragraphs: [2, 3]}
+    salary-equity/rubric: {paragraphs: [4, 6]}
+    salary-equity/equity-trade: {paragraphs: [7, 7]}
+    salary-equity/annual-adjustment: {paragraphs: [8, 8]}
+    salary-equity/founders: {paragraphs: [9, 9]}
+    salary-equity/equity-grant: {paragraphs: [11, 11]}
+    salary-equity/vesting: {paragraphs: [12, 13]}
+    salary-equity/equity-guide: {paragraphs: [14, 14]}
+- file: Benefits and Perks/Referral Bonuses.md
+  clauses:
+    referral-bonuses/rationale: {paragraphs: [0, 0]}
+    referral-bonuses/process: {paragraphs: [1, 1]}
+    referral-bonuses/bonus: {paragraphs: [2, 2]}
+- file: Benefits and Perks/Continuing Education.md
+  clauses:
+    continuing-education/values: {paragraphs: [0, 0]}
+    continuing-education/learning-budget: {paragraphs: [2, 2]}
+    continuing-education/learning-hours: {paragraphs: [3, 3]}
+    continuing-education/mentorship: {paragraphs: [5, 5]}
+    continuing-education/speaker-support: {paragraphs: [7, 8]}
+- file: Employment Policies/Working Remotely.md
+  clauses:
+    working-remotely/scope: {paragraphs: [1, 3]}
+    working-remotely/approach: {paragraphs: [5, 6]}
+    working-remotely/responsibilities: {paragraphs: [7, 9]}
+    working-remotely/office-accommodation: {paragraphs: [10, 11]}
+    working-remotely/policy-documents: {paragraphs: [13, 14]}
+    working-remotely/extended-definition: {paragraphs: [17, 18]}
+    working-remotely/extended-approval: {paragraphs: [19, 20]}
+    working-remotely/extended-notice: {paragraphs: [22, 24]}
+    working-remotely/extended-preparation: {paragraphs: [26, 28]}
+    working-remotely/coworking-subsidy: {paragraphs: [30, 30]}
+    working-remotely/regular-one-on-ones: {paragraphs: [33, 34]}
+    working-remotely/retrospectives: {paragraphs: [36, 37]}
+    working-remotely/loss-of-privilege: {paragraphs: [39, 39]}

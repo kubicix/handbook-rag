@@ -1,0 +1,10 @@
+id: clef
+name: Clef archive
+kind: archive
+license: CC0-1.0
+languages: [tr, en]
+sample_questions:
+  - "Ücretli yıllık izin politikası nedir?"
+  - "İzinler nasıl birikiyor?"
+  - "Önümüzdeki ay bir ay boyunca tatilde olacağım. Ekibe ne zaman haber vermeliyim?"
+  - "Bugün kaç gün iznim kaldı?"

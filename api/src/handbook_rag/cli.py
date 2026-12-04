@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Literal, cast
 
 from handbook_rag.config import Settings, get_settings
+from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import chunk, collection_ids, corpus_stats, load_collection
 from handbook_rag.corpus.model import Clause
 from handbook_rag.corpus.validate import validate_collection
@@ -79,6 +80,9 @@ def main(argv: list[str] | None = None) -> int:
     stats_cmd = corpus_commands.add_parser("stats", help="Count documents, clauses, characters.")
     stats_cmd.add_argument("--format", choices=("md",), default="md")
     stats_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
+    import_cmd = corpus_commands.add_parser("import-clef", help="Download the Clef handbook.")
+    import_cmd.add_argument("--commit", required=True, help="Commit of github.com/clef/handbook.")
+    import_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:
@@ -95,6 +99,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "corpus":
         if args.corpus_command == "validate":
             return corpus_validate(settings.data_dir)
+        if args.corpus_command == "import-clef":
+            count = asyncio.run(import_clef(settings.data_dir, args.commit))
+            print(f"imported {count} files")
+            return 0
         print(corpus_stats_md(settings.data_dir))
         return 0
     count = asyncio.run(ingest(settings, lang=args.lang, chunker=args.chunker))
