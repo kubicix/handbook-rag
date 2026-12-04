@@ -72,10 +72,22 @@ One more live request with the same question returned:
 | `fallback`, `attempts` | false, 1 |
 | `timings_ms` | retrieve 11, generate 9924 |
 
+## Re-run after the configuration fix
+
+Commit `3e49acb` changed the `api` environment in `compose.yaml` and the ingest
+command's error handling, so both smoke runs were repeated at that commit with a
+rebuilt image, the live one after one warm-up request:
+
+```
+SMOKE OK: kind=answer cited=bordro/erisim model=stub
+SMOKE OK: kind=answer cited=bordro/erisim model=gemma4:12b
+```
+
 ## Tests
 
 `uv run pytest` in `api/` (default markers, so live tests are excluded and the
-Elasticsearch integration tests run in testcontainers): 39 passed, 1 expected failure.
+Elasticsearch integration tests run in testcontainers): 40 passed, 1 expected failure
+(at `3e49acb`).
 The expected failure is the strict `xfail` for the Turkish stemmer (`izin` becomes
 `iz`, while `izinlerim` becomes `izin`), recorded in `docs/progress.md` for ADR 0002.
 `ruff check`, `ruff format --check` and `mypy src` are clean.
