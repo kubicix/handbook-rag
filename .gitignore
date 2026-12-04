@@ -26,3 +26,4 @@ node_modules/
 .superpowers/
 eval/runs/
 docs/plans/HANDOFF.md
+.remember/
