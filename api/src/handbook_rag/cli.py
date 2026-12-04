@@ -8,8 +8,15 @@ from handbook_rag.config import get_settings
 from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import collection_ids, corpus_stats
 from handbook_rag.corpus.validate import validate_collection
+from handbook_rag.eval.dataset import load_questions
 from handbook_rag.eval.freeze import check_frozen, freeze
+from handbook_rag.eval.report import render_retrieval_markdown
+from handbook_rag.eval.retrieval_eval import RetrievalReport, run_retrieval_eval
+from handbook_rag.eval.runinfo import collect_run_info
+from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import CHUNKERS, ingest
+from handbook_rag.llm.factory import make_clients
+from handbook_rag.retrieval.service import SearchService, SearchUnavailable
 
 
 def corpus_validate(data_dir: Path) -> int:
@@ -54,8 +61,69 @@ def find_repo_root() -> Path | None:
     return None
 
 
+TEST_RUNS = "eval/TEST_RUNS.md"
+METHODS = ("bm25", "dense", "hybrid")
+
+
+async def _retrieval_report(args: argparse.Namespace, repo: Path) -> RetrievalReport:
+    settings = get_settings()
+    if "data_dir" not in settings.model_fields_set:
+        settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
+    questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
+    scored = [q for q in questions if q.gold_clause_ids]
+    es = make_es(settings)
+    try:
+        search = SearchService(es, make_clients(settings)[1], settings)
+        info = await collect_run_info(settings, args.split, repo=repo)
+        rows = await run_retrieval_eval(
+            search, scored, methods=METHODS, lang=args.lang, chunker=args.chunker, depth=args.depth
+        )
+    finally:
+        await es.close()
+    config = {
+        "lang": args.lang,
+        "chunker": args.chunker,
+        "depth": args.depth,
+        "candidate_depth": settings.candidate_depth,
+        "methods": list(METHODS),
+        "questions in split": len(questions),
+        "questions scored (with gold clauses)": len(scored),
+    }
+    return RetrievalReport(info=info, config=config, rows=rows)
+
+
+def retrieval_command(args: argparse.Namespace) -> int:
+    """Run `eval retrieval`; a test-split run needs --final and is logged in TEST_RUNS.md."""
+    if args.split == "test" and not args.final:
+        print("test split needs --final and a line in eval/TEST_RUNS.md", file=sys.stderr)
+        return 2
+    repo = args.repo if args.repo is not None else find_repo_root()
+    if repo is None:
+        raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
+    try:
+        report = asyncio.run(_retrieval_report(args, repo))
+    except SearchUnavailable as error:
+        raise SystemExit(str(error)) from error
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(report.model_dump_json(indent=2), encoding="utf-8", newline="\n")
+    if args.final:
+        info = report.info
+        commit = f"{info.commit} (dirty)" if info.dirty else info.commit
+        line = f"| {info.date} | {commit} | retrieval | {args.out.as_posix()} |"
+        with (repo / TEST_RUNS).open("a", encoding="utf-8", newline="\n") as log:
+            log.write(line + "\n")
+    print(f"wrote {args.out}")
+    return 0
+
+
 def eval_command(args: argparse.Namespace) -> int:
-    """Run `eval freeze` or `eval check-frozen` against the repository."""
+    """Run an `eval` subcommand: freeze, check-frozen, retrieval or report."""
+    if args.eval_command == "retrieval":
+        return retrieval_command(args)
+    if args.eval_command == "report":
+        report = RetrievalReport.model_validate_json(args.input.read_text(encoding="utf-8"))
+        print(render_retrieval_markdown(report), end="")
+        return 0
     repo = args.repo if args.repo is not None else find_repo_root()
     if repo is None:
         raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
@@ -99,6 +167,16 @@ def main(argv: list[str] | None = None) -> int:
     freeze_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
     check_cmd = eval_commands.add_parser("check-frozen", help="Compare with the last entry.")
     check_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
+    retrieval_cmd = eval_commands.add_parser("retrieval", help="Score bm25, dense and hybrid.")
+    retrieval_cmd.add_argument("--split", choices=("dev", "test"), required=True)
+    retrieval_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
+    retrieval_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
+    retrieval_cmd.add_argument("--chunker", choices=CHUNKERS, default="clause")
+    retrieval_cmd.add_argument("--depth", type=int, default=10, help="Hits kept per method.")
+    retrieval_cmd.add_argument("--out", type=Path, required=True, help="JSON results file.")
+    retrieval_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
+    report_cmd = eval_commands.add_parser("report", help="Render a results file as Markdown.")
+    report_cmd.add_argument("--in", dest="input", type=Path, required=True)
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:
