@@ -9,6 +9,14 @@ title and heading prepended) or fixed windows (`fixed`: 400 characters with 80 o
 over the document body)? Both are scored against the same clause-level gold: a window
 counts as a hit when any clause it overlaps by at least 50 characters is gold.
 
+Windows never cross a version boundary. A passage carries one validity interval, so the
+`fixed` chunker first splits each document into runs of consecutive clauses that share one
+interval (unversioned clauses form their own runs) and windows each run separately; passage
+IDs `{doc_id}#f{n}` keep counting across the runs of a document. This narrows design §7's
+"over the document body". Before this rule, a window could hold the 2025 and 2026 clauses
+of one family and carry only the 2025 interval, which hid the 2026 clause from `as_of`
+filtering.
+
 ## Rule (fixed before any run, plan M2 Task 6)
 
 Compare configurations by hybrid Hit@3 on dev. A difference counts only when the paired
