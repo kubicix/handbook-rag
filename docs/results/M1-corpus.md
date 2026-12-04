@@ -74,6 +74,22 @@ questions to point at without relying on machine-translated text.
 }
 ```
 
+`eval/MANIFEST.json`, entry version 2, verbatim:
+
+```json
+{
+  "version": 2,
+  "date": "2026-12-04",
+  "test_sha256": "db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6",
+  "dev_sha256": "837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe",
+  "corpus_tree_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+  "reason": "v2: neutral wording in three notes fields and the REVIEW.md header; owner approved the final question text",
+  "approved_by": "Kubilay Birer (approved v2 in chat)"
+}
+```
+
+Version 2 exists because the owner approved neutral wording in three `notes` fields and the `REVIEW.md` header after the first freeze; no question, gold clause or expected answer changed, and version 1 is superseded.
+
 The two question files are hashed as stored, and the corpus hash covers the sorted
 relative paths and bytes of every file under `data/collections/`, so any change to a
 question, a clause or a file name changes a hash. To verify, run

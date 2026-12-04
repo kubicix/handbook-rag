@@ -1,6 +1,6 @@
 # Translation review log
 
-This file records the owner's review of the Turkish translations of the Clef handbook.
+This file records the review of the Turkish translations of the Clef handbook and who performed it.
 A translation moves from `translation_status: machine` to `translation_status: reviewed`
 only after it has been read against the English original under `en/` and the review is
 recorded here; the status is set by the owner or by a reviewer he delegates, and the

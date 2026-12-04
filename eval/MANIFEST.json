@@ -8,6 +8,15 @@
       "corpus_tree_sha256": "75577e1ec696e9ded2992b1a5d4918f61d32f835ffd83d651b6e2042b1b9c2b4",
       "reason": "initial freeze after owner review (O3) and an independent pre-freeze audit",
       "approved_by": "Kubilay Birer (read both sets; pre-freeze audit delegated to Claude)"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-04",
+      "test_sha256": "db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6",
+      "dev_sha256": "837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe",
+      "corpus_tree_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+      "reason": "v2: neutral wording in three notes fields and the REVIEW.md header; owner approved the final question text",
+      "approved_by": "Kubilay Birer (approved v2 in chat)"
     }
   ]
 }
