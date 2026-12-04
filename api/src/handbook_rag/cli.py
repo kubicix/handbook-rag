@@ -3,40 +3,13 @@ import asyncio
 import json
 import sys
 from pathlib import Path
-from typing import Literal, cast
 
-from handbook_rag.config import Settings, get_settings
-from handbook_rag.corpus.chunking import chunk
+from handbook_rag.config import get_settings
 from handbook_rag.corpus.clef_import import import_clef
-from handbook_rag.corpus.loader import collection_ids, corpus_stats, load_collection
-from handbook_rag.corpus.model import Clause
+from handbook_rag.corpus.loader import collection_ids, corpus_stats
 from handbook_rag.corpus.validate import validate_collection
 from handbook_rag.eval.freeze import check_frozen, freeze
-from handbook_rag.index.es import make_es
-from handbook_rag.index.indexer import build_index
-from handbook_rag.index.mappings import index_name
-from handbook_rag.llm.factory import make_clients
-
-CHUNKERS = ("clause", "fixed")
-
-
-def _load_all(data_dir: Path, lang: str) -> list[Clause]:
-    """Load every collection under data_dir that has a directory for the language."""
-    collections = sorted(p.name for p in data_dir.iterdir() if (p / lang).is_dir())
-    return [c for cid in collections for c in load_collection(data_dir, cid, lang)]
-
-
-async def ingest(settings: Settings, *, lang: str = "tr", chunker: str = "clause") -> int:
-    """Index every collection of one language into one index; return the passage count."""
-    if chunker not in CHUNKERS:
-        raise ValueError(f"unknown chunker {chunker!r}")
-    _, embedder = make_clients(settings)
-    passages = chunk(_load_all(settings.data_dir, lang), cast(Literal["clause", "fixed"], chunker))
-    es = make_es(settings)
-    try:
-        return await build_index(es, embedder, passages, index_name(lang, chunker, embedder.slug))
-    finally:
-        await es.close()
+from handbook_rag.index.indexer import CHUNKERS, ingest
 
 
 def corpus_validate(data_dir: Path) -> int:

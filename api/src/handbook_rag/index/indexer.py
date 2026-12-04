@@ -1,14 +1,19 @@
-from typing import Any
+from typing import Any, Literal, cast
 
 from elasticsearch import AsyncElasticsearch
 from elasticsearch.helpers import async_bulk
 
+from handbook_rag.config import Settings
+from handbook_rag.corpus.chunking import chunk
+from handbook_rag.corpus.loader import list_collections, load_collection
 from handbook_rag.corpus.model import Passage
-from handbook_rag.index.es import ensure_index
-from handbook_rag.index.mappings import build_mapping
+from handbook_rag.index.es import ensure_index, make_es
+from handbook_rag.index.mappings import build_mapping, index_name
 from handbook_rag.llm.client import Embedder
+from handbook_rag.llm.factory import make_clients
 
 EMBED_BATCH = 32
+CHUNKERS = ("clause", "fixed")
 
 
 def _document(p: Passage, embedding: list[float]) -> dict[str, Any]:
@@ -66,3 +71,41 @@ async def build_index(
     count, _ = await async_bulk(es, actions)
     await es.indices.refresh(index=name)
     return count
+
+
+async def ingest(
+    settings: Settings,
+    *,
+    lang: str = "tr",
+    chunker: str = "clause",
+    embedder: Embedder | None = None,
+) -> int:
+    """Index every collection that has `lang` into one index; return the passage count.
+
+    Passage IDs are the document IDs, so they must be unique across collections; a clash
+    raises ValueError naming the passage and both collections.
+    """
+    if chunker not in CHUNKERS:
+        raise ValueError(f"unknown chunker {chunker!r}")
+    if embedder is None:
+        _, embedder = make_clients(settings)
+    root = settings.data_dir
+    passages: list[Passage] = []
+    owner: dict[str, str] = {}
+    for info in list_collections(root):
+        if not (root / info.id / lang).is_dir():
+            continue
+        clauses = load_collection(root, info.id, lang)
+        for passage in chunk(clauses, cast(Literal["clause", "fixed"], chunker)):
+            other = owner.setdefault(passage.passage_id, info.id)
+            if other != info.id:
+                raise ValueError(
+                    f"passage ID {passage.passage_id!r} occurs in collections "
+                    f"{other!r} and {info.id!r}"
+                )
+            passages.append(passage)
+    es = make_es(settings)
+    try:
+        return await build_index(es, embedder, passages, index_name(lang, chunker, embedder.slug))
+    finally:
+        await es.close()

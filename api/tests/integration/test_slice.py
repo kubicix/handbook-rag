@@ -9,6 +9,7 @@ from handbook_rag.api.app import create_app
 from handbook_rag.cli import ingest
 from handbook_rag.config import Settings
 
+DATA = Path(__file__).parents[3] / "data" / "collections"
 FIXTURES = Path(__file__).parents[1] / "fixtures"
 
 
@@ -18,16 +19,17 @@ def stub_settings(es_url: str) -> Settings:
         es_url=es_url,
         llm_provider="stub",
         k_context=400,
-        data_dir=FIXTURES / "mini",
+        data_dir=DATA,
         stub_script=FIXTURES / "mini" / "stub_script.json",
     )
 
 
 @pytest.fixture
-async def client(es_url: str) -> AsyncIterator[AsyncClient]:
-    """The app in stub mode over the fixture corpus."""
+async def client(
+    es_url: str, indexed: tuple[AsyncElasticsearch, Settings]
+) -> AsyncIterator[AsyncClient]:
+    """The app in stub mode over the real corpus index that `indexed` built."""
     settings = stub_settings(es_url)
-    await ingest(settings, lang="tr", chunker="clause")
     async with AsyncClient(transport=ASGITransport(create_app(settings)), base_url="http://t") as c:
         yield c
 
@@ -41,7 +43,8 @@ async def test_ask_returns_cited_answer(client: AsyncClient) -> None:
     body = r.json()
     assert r.status_code == 200 and body["kind"] == "answer"
     assert [c["clause_id"] for c in body["citations"]] == ["bordro/erisim"]
-    assert body["passages"][0]["clause_ids"] == ["bordro/erisim"]
+    # Real corpus, stub ranking: not a retrieval claim; only checks the passage is wired in.
+    assert ["bordro/erisim"] in [p["clause_ids"] for p in body["passages"]]
     assert (
         body["model"] == "stub"
         and body["prompt_version"] == "p0"
@@ -70,11 +73,19 @@ async def test_empty_question_is_422_problem(client: AsyncClient) -> None:
 
 
 @pytest.mark.integration
-async def test_missing_index_is_503_search_unavailable(es_url: str, es: AsyncElasticsearch) -> None:
+async def test_missing_index_is_503_search_unavailable(
+    es_url: str, indexed: tuple[AsyncElasticsearch, Settings]
+) -> None:
+    es, _ = indexed
+    settings = stub_settings(es_url)
     await es.indices.delete(index="hb-tr-clause-stub64", ignore_unavailable=True)
-    app = create_app(stub_settings(es_url))
-    async with AsyncClient(transport=ASGITransport(app), base_url="http://t") as c:
-        r = await c.post("/api/ask", json={"collection_id": "ornek-sirket", "question": "x"})
+    try:
+        async with AsyncClient(
+            transport=ASGITransport(create_app(settings)), base_url="http://t"
+        ) as c:
+            r = await c.post("/api/ask", json={"collection_id": "ornek-sirket", "question": "x"})
+    finally:
+        await ingest(settings, lang="tr", chunker="clause")  # restore the shared index
     assert r.status_code == 503 and r.json()["code"] == "search_unavailable"
     assert "retry-after" in r.headers
 
