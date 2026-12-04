@@ -87,3 +87,19 @@ foreach ($other in "gemma-fixed", "gemma-clause-cd10", "gemma-clause-cd50") {
 # Invoke-TestRun "gemma-clause" $Gemma "clause"
 # Invoke-TestRun "gemma-fixed"  $Gemma "fixed"
 # Invoke-TestRun "bge-clause"   $Bge   "clause"
+
+# ---------------------------------------------------------------------------------------
+# Cross-lingual runs: Turkish questions against the English index (bge-m3, clause chunker).
+# Commented out: the controller runs these by hand. Only Clef questions whose gold clauses
+# all exist in the English clause set are scored; the report records how many were skipped.
+# ---------------------------------------------------------------------------------------
+# $env:EMBED_MODEL = $Bge
+# $env:CANDIDATE_DEPTH = "20"
+# Invoke-Cli ingest --lang en --chunker clause
+# Invoke-Cli eval retrieval --split dev --lang tr --index-lang en --chunker clause --depth 10 --out "$Out/m2-dev-xling.json"
+# $markdown = (Invoke-Cli eval report --in "$Out/m2-dev-xling.json") -join "`n"
+# [System.IO.File]::WriteAllText((Join-Path (Get-Location) "$Out/m2-dev-xling.md"), $markdown + "`n", [System.Text.UTF8Encoding]::new($false))
+# # Test split: needs --final and appends a line to eval/TEST_RUNS.md.
+# Invoke-Cli eval retrieval --split test --final --lang tr --index-lang en --chunker clause --depth 10 --out "$Out/m2-test-xling.json"
+# $markdown = (Invoke-Cli eval report --in "$Out/m2-test-xling.json") -join "`n"
+# [System.IO.File]::WriteAllText((Join-Path (Get-Location) "$Out/m2-test-xling.md"), $markdown + "`n", [System.Text.UTF8Encoding]::new($false))

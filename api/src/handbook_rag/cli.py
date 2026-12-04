@@ -6,13 +6,18 @@ from pathlib import Path
 
 from handbook_rag.config import Settings, get_settings
 from handbook_rag.corpus.clef_import import import_clef
-from handbook_rag.corpus.loader import collection_ids, corpus_stats
+from handbook_rag.corpus.loader import collection_ids, corpus_stats, load_collection
 from handbook_rag.corpus.validate import validate_collection
 from handbook_rag.eval.compare import CompareResult, compare_runs
 from handbook_rag.eval.dataset import load_questions
 from handbook_rag.eval.freeze import check_frozen, freeze
 from handbook_rag.eval.report import render_retrieval_markdown
-from handbook_rag.eval.retrieval_eval import RetrievalReport, load_report, run_retrieval_eval
+from handbook_rag.eval.retrieval_eval import (
+    RetrievalReport,
+    load_report,
+    run_retrieval_eval,
+    select_cross_lingual,
+)
 from handbook_rag.eval.runinfo import collect_run_info, git_state
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import CHUNKERS, ingest
@@ -71,23 +76,34 @@ async def _retrieval_report(
 ) -> RetrievalReport:
     questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
     scored = [q for q in questions if q.gold_clause_ids]
+    skipped = 0
+    if args.index_lang != args.lang:
+        english = {c.clause_id for c in load_collection(settings.data_dir, "clef", args.index_lang)}
+        scored, skipped = select_cross_lingual(scored, english)
     es = make_es(settings)
     try:
         search = SearchService(es, make_clients(settings)[1], settings)
         info = await collect_run_info(settings, args.split, repo=repo)
         rows = await run_retrieval_eval(
-            search, scored, methods=METHODS, lang=args.lang, chunker=args.chunker, depth=args.depth
+            search,
+            scored,
+            methods=METHODS,
+            lang=args.index_lang,
+            chunker=args.chunker,
+            depth=args.depth,
         )
     finally:
         await es.close()
     config = {
         "lang": args.lang,
+        "index_lang": args.index_lang,
         "chunker": args.chunker,
         "depth": args.depth,
         "candidate_depth": settings.candidate_depth,
         "methods": list(METHODS),
         "questions in split": len(questions),
         "questions scored (with gold clauses)": len(scored),
+        "questions skipped (gold not in the English set)": skipped,
     }
     return RetrievalReport(info=info, config=config, rows=rows)
 
@@ -131,6 +147,7 @@ def retrieval_command(args: argparse.Namespace) -> int:
     if "data_dir" not in settings.model_fields_set:
         settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
     args.chunker = args.chunker or settings.chunker
+    args.index_lang = args.index_lang or args.lang
     try:
         report = asyncio.run(_retrieval_report(args, repo, settings))
     except SearchUnavailable as error:
@@ -251,6 +268,13 @@ def main(argv: list[str] | None = None) -> int:
     retrieval_cmd.add_argument("--split", choices=("dev", "test"), required=True)
     retrieval_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
     retrieval_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
+    retrieval_cmd.add_argument(
+        "--index-lang",
+        choices=("tr", "en"),
+        default=None,
+        help="Language of the index searched (default: --lang). With en, Turkish questions "
+        "run on the English index and only Clef questions with English gold are scored.",
+    )
     retrieval_cmd.add_argument(
         "--chunker", choices=CHUNKERS, default=None, help="Default: the CHUNKER setting."
     )

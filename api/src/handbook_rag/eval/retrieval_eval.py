@@ -11,6 +11,8 @@ from handbook_rag.eval.metrics import first_relevant_rank
 from handbook_rag.eval.runinfo import RunInfo
 from handbook_rag.retrieval.service import SearchService
 
+CROSS_LINGUAL_COLLECTION = "clef"
+
 
 class RetrievalRow(BaseModel):
     question_id: str
@@ -30,6 +32,25 @@ class RetrievalReport(BaseModel):
 
 def load_report(path: Path) -> RetrievalReport:
     return RetrievalReport.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def select_cross_lingual(
+    questions: Sequence[Question], english_clause_ids: set[str]
+) -> tuple[list[Question], int]:
+    """Questions that can be scored against the English index, and how many were skipped.
+
+    Only Clef questions qualify (Örnek Şirket has no English original), and only when every
+    gold clause exists in the English clause set. Questions without gold are never scored, so
+    they are not counted as skipped.
+    """
+    scored = [
+        q
+        for q in questions
+        if q.gold_clause_ids
+        and q.collection == CROSS_LINGUAL_COLLECTION
+        and set(q.gold_clause_ids) <= english_clause_ids
+    ]
+    return scored, sum(1 for q in questions if q.gold_clause_ids) - len(scored)
 
 
 async def run_retrieval_eval(

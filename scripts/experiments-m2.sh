@@ -78,3 +78,16 @@ done
 # test_run gemma-clause "$GEMMA" clause
 # test_run gemma-fixed  "$GEMMA" fixed
 # test_run bge-clause   "$BGE"   clause
+
+# ---------------------------------------------------------------------------------------
+# Cross-lingual runs: Turkish questions against the English index (bge-m3, clause chunker).
+# Commented out: the controller runs these by hand. Only Clef questions whose gold clauses
+# all exist in the English clause set are scored; the report records how many were skipped.
+# ---------------------------------------------------------------------------------------
+# export EMBED_MODEL=$BGE CANDIDATE_DEPTH=20
+# cli ingest --lang en --chunker clause
+# cli eval retrieval --split dev --lang tr --index-lang en --chunker clause --depth 10 #   --out "$OUT/m2-dev-xling.json"
+# cli eval report --in "$OUT/m2-dev-xling.json" > "$OUT/m2-dev-xling.md"
+# # Test split: needs --final and appends a line to eval/TEST_RUNS.md.
+# cli eval retrieval --split test --final --lang tr --index-lang en --chunker clause --depth 10 #   --out "$OUT/m2-test-xling.json"
+# cli eval report --in "$OUT/m2-test-xling.json" > "$OUT/m2-test-xling.md"
