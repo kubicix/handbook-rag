@@ -4,7 +4,7 @@ doc_id: working-remotely
 title: Uzaktan Çalışma
 lang: tr
 license: CC0-1.0
-translation_status: machine
+translation_status: reviewed
 translation_of: "Employment Policies/Working Remotely.md"
 ---
 ## Kapsam {#working-remotely/scope}
@@ -15,17 +15,17 @@ Bu politika, her çalışanın iş haftasının büyük bölümünde aynı ofist
 * Ayda 1 hafta ofisten çalışan veya zamanının çoğunda uzaktan çalışan bir çalışan
 * Dağıtık bir ekip
 
-Mevcut şirket yapısı değişirse ve değiştiğinde, yukarıdaki durumları ele almalıyız. Bu belgenin amacı doğrultusunda uzaktan çalışmayı, Clef'in aynı yerde çalışan bir çalışanının evden veya alışılmadık bir yerden çalışması olarak yorumluyoruz.
+Mevcut şirket yapısı ileride değişirse, yukarıdaki durumları o zaman ele almalıyız. Bu belgenin amacı doğrultusunda uzaktan çalışmayı, ekibiyle aynı yerde çalışan bir Clef çalışanının evden veya her zamankinden farklı bir yerden çalışması olarak yorumluyoruz.
 
 ## Yaklaşım {#working-remotely/approach}
 
 Uzaktan çalışmayı hem faydaları hem de maliyetleri olan bir ayrıcalık olarak görürüz.
 
-Faydalar öncelikle esneklikle ilgilidir: bireyler olarak istediğimiz zaman ve istediğimiz yerde çalışabiliriz. Bu, daha tatmin edici hayatlar sürmemizi sağlayan, bize özel olarak oluşturulmuş bir çerçevede en iyi işimizi çıkarmamıza ve ekibimize katkıda bulunmamıza olanak tanır. Maliyetler ise öncelikle iletişimle ilgilidir: ofis dışında olmak, tüm çalışanlar için daha fazla temel iş ve beraberinde gelen ek karmaşıklık anlamına gelir. Uyum içinde kalmak, iş birliği yapmak ve yaptığımız işi görünür bir şekilde sahiplenmek için hem uzaktan çalışandan hem de ofisteki çalışanlardan daha fazlası gerekir.
+Faydalar öncelikle esneklikle ilgilidir: bireyler olarak istediğimiz zaman ve istediğimiz yerde çalışabiliriz. Bu, daha tatmin edici hayatlar sürmemizi sağlayan, bize özel olarak oluşturulmuş bir çerçevede en iyi performansımızı göstermemize ve ekibimize katkıda bulunmamıza olanak tanır. Maliyetler ise öncelikle iletişimle ilgilidir: ofis dışında olmak, tüm çalışanlar için daha fazla temel iş yükü ve beraberinde gelen ek karmaşıklık anlamına gelir. Uyum içinde kalmak, iş birliği yapmak ve yaptığımız işi görünür bir şekilde sahiplenmek için hem uzaktan çalışandan hem de ofisteki çalışanlardan daha fazlası gerekir.
 
 ## Uzaktan çalışanın sorumlulukları {#working-remotely/responsibilities}
 
-Uzaktan çalıştığımızda, faydaları minnetle kabul etmek ve maliyetlerin kendi işimizi ya da ekip arkadaşlarımızın işini etkilemesine izin vermemek için fazlasıyla çaba göstermek bizim sorumluluğumuzdur. Uzaktan geçen bir iş günü:
+Uzaktan çalıştığımızda, faydaları minnetle kabul etmek ve maliyetlerin kendi işimizi ya da ekip arkadaşlarımızın işini etkilemesine izin vermemek için beklenenin ötesinde çaba göstermek bizim sorumluluğumuzdur. Uzaktan geçen bir iş günü:
 
 * ofiste geçen bir günden daha kısa değildir
 * daha az verimli değildir
@@ -48,9 +48,9 @@ Clef'te uzaktan çalışmayı destekleyen politikaların çoğu yalnızca uzakta
 
 ## Uzun süreli uzaktan çalışmanın tanımı {#working-remotely/extended-definition}
 
-***Uzun süreli uzaktan çalışma dönemi, 2 günden uzun süren her şeyi veya alışılmadık bir yerden çalıştığımız her dönemi kapsar.***
+***Uzun süreli uzaktan çalışma dönemi, 2 günden uzun süren her uzaktan çalışmayı veya her zamankinden farklı bir yerden çalıştığımız her dönemi kapsar.***
 
-İki ardışık günden fazla uzaktan çalışmayı ya da evinizden farklı bir yerden (yani başka bir şehirdeki partnerinizin evinden) uzaktan çalışmayı planlıyorsanız, bu ek yönergelere uymanız gerekir. Standart uzaktan çalışmadan da öte, uzun süreli uzaktan çalışma bir ayrıcalıktır — siz uzaktan çalışırken ekibin etkili olmasını sağlamak için sizden büyük miktarda ek çaba **gerektirecektir**.
+İki ardışık günden fazla uzaktan çalışmayı ya da evinizden farklı bir yerden (yani partnerinizin başka bir şehirdeki evinden) uzaktan çalışmayı planlıyorsanız, bu ek yönergelere uymanız gerekir. Uzun süreli uzaktan çalışma, standart uzaktan çalışmadan da fazla bir ayrıcalıktır — siz uzaktan çalışırken ekibin etkili olmasını sağlamak için sizden büyük miktarda ek çaba **gerektirecektir**.
 
 ## Yönetici onayı {#working-remotely/extended-approval}
 
@@ -72,7 +72,7 @@ Ekibi bilgilendirmek için her zaman aşağıdaki adımları izleyin:
 
 Nereden çalışırsanız çalışın, hem etkili olduğunuzdan hem de ekip arkadaşlarınızı yarı yolda bırakmadığınızdan emin olmak sizin sorumluluğunuzdur. Bu da, uzaktan çalışmak üzere ayrılmadan önce boş zamanınızda plan ve hazırlık yapmalısınız demektir.
 
-Hazır olduğundan emin olunması gerekenlerin kapsamlı olmayan bir listesi:
+Hazır olduğundan emin olmanız gerekenlerin eksiksiz olmayan bir listesi:
 
 * Hızlı ve kesintisiz bir kablosuz internet bağlantınız olacak
 * Dikkat dağıtıcı unsurlardan uzak bir çalışma ortamınız olacak
@@ -87,7 +87,7 @@ Uzaktan çalışmak bireye mali bir yük getirebilir. Aynı zamanda bu bir ayrı
 
 Bir çalışan uzaktan çalışıyorsa, uzaktan çalışma konusunu haftalık birebir görüşmelerin düzenli bir parçası hâline getirmelidir.
 
-Bu, çalışanların etkili çalışma becerilerini sınırlayan kısıtlamalarla ilgili endişelerini dile getirebilecekleri bir zamandır: bunlar Clef içindeki esnekliklerini sınırlayan yapılarla ilgili endişeler, diğer ekip arkadaşlarının çalışma biçimine dair endişeler veya çalışma şekillerini etkileyebilecek başka herhangi bir şey olabilir. Yöneticiler de bu zamanda, çalışanın uzaktan çalışırken sorumluluklarını yerine getirip getirmediği konusunda somut geri bildirim vermelidir.
+Bu, çalışanların etkili çalışabilmelerini sınırlayan kısıtlamalarla ilgili endişelerini dile getirebilecekleri bir zamandır: bunlar Clef içindeki esnekliklerini sınırlayan yapılarla ilgili endişeler, diğer ekip arkadaşlarının çalışma biçimine dair endişeler veya çalışma şekillerini etkileyebilecek başka herhangi bir şey olabilir. Yöneticiler de bu görüşmelerde, çalışanın uzaktan çalışırken sorumluluklarını yerine getirip getirmediği konusunda somut geri bildirim vermelidir.
 
 ## Uzaktan çalışma sonrası retrospektif {#working-remotely/retrospectives}
 

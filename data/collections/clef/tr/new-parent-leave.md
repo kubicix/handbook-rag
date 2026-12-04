@@ -4,7 +4,7 @@ doc_id: new-parent-leave
 title: Yeni Ebeveyn İzni
 lang: tr
 license: CC0-1.0
-translation_status: machine
+translation_status: reviewed
 translation_of: "Benefits and Perks/New Parent Leave.md"
 ---
 ## İzin hakkı {#new-parent-leave/entitlement}
@@ -21,4 +21,4 @@ Yeni Ebeveyn İzni dahil hiçbir türdeki ücretli izin, yıllık izin günü, h
 
 ## Kaliforniya {#new-parent-leave/california}
 
-Kaliforniya'da, Eyalet Engellilik Sigortası (State Disability Insurance) ve Ücretli Aile İzni (Paid Family Leave) programları, hamilelik ve doğum nedeniyle çalışamayan çalışanların maaşının bir kısmını öder. Bir işverenin bu programlardan yararlanan bir çalışana fazla ödeme yapması yasa dışıdır; bu nedenle Clef, bu ödemelerin üzerine tam maaşı ödemek yerine, çalışanın maaşını korumak için bu programların ödemelerini tamamlayacaktır.
+Kaliforniya'da, Eyalet Engellilik Sigortası (State Disability Insurance) ve Ücretli Aile İzni (Paid Family Leave) programları, hamilelik ve doğum nedeniyle çalışamayan çalışanların maaşının bir kısmını öder. Bir işverenin bu programlardan yararlanan bir çalışana fazla ödeme yapması yasa dışıdır; bu nedenle Clef, bu ödemelerin üzerine tam maaşı ödemek yerine, çalışanın maaşı aynı düzeyde kalacak şekilde bu programların ödemelerini tamamlayacaktır.
