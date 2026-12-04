@@ -80,7 +80,7 @@ records them as ADR 0000 and re-verifies before pinning.
 | Angular | 22.3 | Node `^24.15`; the machine has 24.22.1 |
 | Playwright | 1.65.x | end-to-end tests and scripted screenshots |
 | Ollama | 0.40.x server | the installed client is 0.31.1 and must be updated |
-| Embedding model | `bge-m3:567m` | 1.2 GB; multilingual; dimension read from a probe call, not hard-coded |
+| Embedding model | `embeddinggemma:300m` (ADR 0005; `bge-m3:567m` until M2) | 621 MB; multilingual; dimension read from a probe call, not hard-coded |
 | Generation model | `gemma4:12b` | already on the owner's disk; fits the 12 GB RTX 4070 SUPER |
 
 Hardware for all published measurements: AMD Ryzen 5 7500F, 32 GB RAM,

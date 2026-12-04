@@ -425,23 +425,23 @@ the real models. Set `HANDBOOK_HARDWARE="Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12
   reason from design section 7, the analyzer chain, and any `xfail` noted in
   `docs/progress.md` during M0 Task 3. Change the defaults in `config.py` when a
   decision differs from them.
-- [ ] **Step 4: Run the test set once for the chosen configuration,** then once each
+- [x] **Step 4: Run the test set once for the chosen configuration,** then once each
   for the rejected chunker and the rejected embedder so the ablation table can be
   published:
   `handbook-rag eval retrieval --split test --final --out docs/results/data/m2-test-<name>.json`.
   Expected: three lines added to `eval/TEST_RUNS.md`.
-- [ ] **Step 5: Write `docs/results/M2-retrieval.md`.** Run header; the main table
+- [x] **Step 5: Write `docs/results/M2-retrieval.md`.** Run header; the main table
   (three methods on test); slices by collection, family and tag; paired counts; the
   ablation table (chunker, embedder) on test; the dev numbers the decisions used;
   the list of questions every method missed with one line each on why. State the
   corpus size and that intervals are wide. Report what did not go as expected.
-- [ ] **Step 6: Pick the failing example for the README.** From the dev misses, choose
+- [x] **Step 6: Pick the failing example for the README.** From the dev misses, choose
   one question where a method retrieved a plausible but wrong clause (a wrong
   version or a lexical trap). Save its three top-3 lists under the heading
   "Example: why <method> missed" in the results file. M3 adds the after state if a
   later change fixes it.
-- [ ] **Step 7: Update the README** Status row for M2 with a link to the results file.
-- [ ] **Step 8: Commit.** `git commit -m "docs: record retrieval experiments, decisions and test results"`
+- [x] **Step 7: Update the README** Status row for M2 with a link to the results file.
+- [x] **Step 8: Commit.** `git commit -m "docs: record retrieval experiments, decisions and test results"`
 
 ---
 
