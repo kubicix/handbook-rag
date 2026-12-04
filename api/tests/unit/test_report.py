@@ -166,3 +166,85 @@ def test_git_state_reports_commit_and_dirty(tmp_path: Path) -> None:
     (tmp_path / "a.txt").write_text("b")
     assert git_state(tmp_path)[1] is True
     assert git_state(tmp_path / "nowhere") == ("unknown", True)
+
+
+def test_markdown_report_labels_follow_the_depth() -> None:
+    report = make_report([row("q1", "bm25", 4), row("q2", "bm25", 2)])
+    report.config["depth"] = 5
+    md = render_retrieval_markdown(report)
+    assert "| method | n | Hit@1 | Hit@3 | MRR@5 | Hit@5 |" in md
+    assert (
+        "| bm25 | 2 | 0/2 (0.0%) [0.0%, 65.8%] | 1/2 (50.0%) [9.5%, 90.5%] | 0.375 | 2/2 (100.0%)"
+        in md
+    )
+    report.config["depth"] = 20
+    assert "MRR@10 | Hit@20 |" in render_retrieval_markdown(report)
+
+
+def test_cli_refuses_stub_mode(
+    run_cli,
+    monkeypatch: pytest.MonkeyPatch,  # type: ignore[no-untyped-def]
+) -> None:
+    from handbook_rag.config import get_settings
+
+    monkeypatch.setenv("LLM_PROVIDER", "stub")
+    get_settings.cache_clear()
+    try:
+        code, out = run_cli("eval", "retrieval", "--split", "dev", "--out", "x.json")
+    finally:
+        get_settings.cache_clear()
+    assert code == 2 and "stub mode cannot measure retrieval" in out
+
+
+def _commit_all(repo: Path) -> None:
+    import subprocess
+
+    for args in (["add", "."], ["commit", "-q", "-m", "c"]):
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            cwd=repo,
+            check=True,
+            capture_output=True,
+        )
+
+
+def test_dirty_ignores_untracked_and_result_files_but_not_other_changes(tmp_path: Path) -> None:
+    import subprocess
+
+    from handbook_rag.cli import _final_refusals
+
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / "eval").mkdir()
+    (tmp_path / "docs" / "results").mkdir(parents=True)
+    for name in ("eval/TEST_RUNS.md", "docs/results/r.md", "code.py"):
+        (tmp_path / name).write_text("a")
+    _commit_all(tmp_path)
+    (tmp_path / "untracked.txt").write_text("u")
+    (tmp_path / "eval/TEST_RUNS.md").write_text("b")
+    (tmp_path / "docs/results/r.md").write_text("b")
+    assert git_state(tmp_path)[1] is False
+    assert not any("uncommitted" in m for m in _final_refusals(tmp_path))
+    (tmp_path / "code.py").write_text("b")
+    assert git_state(tmp_path)[1] is True
+    assert any("uncommitted" in m for m in _final_refusals(tmp_path))
+
+
+def test_final_refuses_unfrozen_repository(tmp_path: Path, run_cli) -> None:  # type: ignore[no-untyped-def]
+    code, out = run_cli(
+        "eval",
+        "retrieval",
+        "--split",
+        "test",
+        "--final",
+        "--out",
+        "x.json",
+        "--repo",
+        str(tmp_path),
+    )
+    assert code == 2 and "MANIFEST.json is missing" in out
+
+
+def test_test_runs_line_uses_the_repo_relative_path(tmp_path: Path) -> None:
+    from handbook_rag.cli import _out_label
+
+    assert _out_label(tmp_path / "eval" / "runs" / "a.json", tmp_path) == "eval/runs/a.json"

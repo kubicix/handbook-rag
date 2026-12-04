@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from handbook_rag.config import get_settings
+from handbook_rag.config import Settings, get_settings
 from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import collection_ids, corpus_stats
 from handbook_rag.corpus.validate import validate_collection
@@ -12,7 +12,7 @@ from handbook_rag.eval.dataset import load_questions
 from handbook_rag.eval.freeze import check_frozen, freeze
 from handbook_rag.eval.report import render_retrieval_markdown
 from handbook_rag.eval.retrieval_eval import RetrievalReport, run_retrieval_eval
-from handbook_rag.eval.runinfo import collect_run_info
+from handbook_rag.eval.runinfo import collect_run_info, git_state
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import CHUNKERS, ingest
 from handbook_rag.llm.factory import make_clients
@@ -65,10 +65,9 @@ TEST_RUNS = "eval/TEST_RUNS.md"
 METHODS = ("bm25", "dense", "hybrid")
 
 
-async def _retrieval_report(args: argparse.Namespace, repo: Path) -> RetrievalReport:
-    settings = get_settings()
-    if "data_dir" not in settings.model_fields_set:
-        settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
+async def _retrieval_report(
+    args: argparse.Namespace, repo: Path, settings: Settings
+) -> RetrievalReport:
     questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
     scored = [q for q in questions if q.gold_clause_ids]
     es = make_es(settings)
@@ -92,24 +91,51 @@ async def _retrieval_report(args: argparse.Namespace, repo: Path) -> RetrievalRe
     return RetrievalReport(info=info, config=config, rows=rows)
 
 
+def _final_refusals(repo: Path) -> list[str]:
+    """Reasons a --final run may not start: unfrozen sets or corpus, or a dirty tree."""
+    messages = check_frozen(repo)
+    if git_state(repo)[1]:
+        messages.append("working tree has uncommitted changes to tracked files; commit them first")
+    return messages
+
+
+def _out_label(out: Path, repo: Path) -> str:
+    """Results path for TEST_RUNS.md: relative to the repository root when inside it."""
+    resolved = out.resolve()
+    try:
+        return resolved.relative_to(repo.resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
 def retrieval_command(args: argparse.Namespace) -> int:
     """Run `eval retrieval`; a test-split run needs --final and is logged in TEST_RUNS.md."""
     if args.split == "test" and not args.final:
         print("test split needs --final and a line in eval/TEST_RUNS.md", file=sys.stderr)
         return 2
+    settings = get_settings()
+    if settings.llm_provider == "stub":
+        print("stub mode cannot measure retrieval; unset LLM_PROVIDER=stub", file=sys.stderr)
+        return 2
     repo = args.repo if args.repo is not None else find_repo_root()
     if repo is None:
         raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
+    refusals = _final_refusals(repo) if args.final else []
+    if refusals:
+        print(*refusals, sep="\n", file=sys.stderr)
+        return 2
+    if "data_dir" not in settings.model_fields_set:
+        settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
     try:
-        report = asyncio.run(_retrieval_report(args, repo))
+        report = asyncio.run(_retrieval_report(args, repo, settings))
     except SearchUnavailable as error:
         raise SystemExit(str(error)) from error
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     if args.final:
         info = report.info
-        commit = f"{info.commit} (dirty)" if info.dirty else info.commit
-        line = f"| {info.date} | {commit} | retrieval | {args.out.as_posix()} |"
+        out = _out_label(args.out, repo)
+        line = f"| {info.date} | {info.commit} | retrieval | {out} |"
         with (repo / TEST_RUNS).open("a", encoding="utf-8", newline="\n") as log:
             log.write(line + "\n")
     print(f"wrote {args.out}")

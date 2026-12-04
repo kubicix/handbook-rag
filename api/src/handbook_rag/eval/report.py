@@ -42,22 +42,27 @@ def _proportion(rows: list[RetrievalRow], k: int) -> str:
     return f"{hits}/{len(rows)} ({share:.1%}) [{low:.1%}, {high:.1%}]"
 
 
-def _metrics_table(rows: list[RetrievalRow]) -> list[str]:
+def _metrics_table(rows: list[RetrievalRow], depth: int) -> list[str]:
+    cutoff = min(10, depth)
     lines = [
-        "| method | n | Hit@1 | Hit@3 | MRR@10 |",
-        "| --- | ---: | --- | --- | ---: |",
+        f"| method | n | Hit@1 | Hit@3 | MRR@{cutoff} | Hit@{depth} |",
+        "| --- | ---: | --- | --- | ---: | --- |",
     ]
     for method, method_rows in _by_method(rows).items():
-        mrr = sum(reciprocal_rank(r.rank) for r in method_rows) / len(method_rows)
+        mrr = sum(reciprocal_rank(r.rank, cutoff) for r in method_rows) / len(method_rows)
         lines.append(
             f"| {method} | {len(method_rows)} | {_proportion(method_rows, 1)} "
-            f"| {_proportion(method_rows, 3)} | {mrr:.3f} |"
+            f"| {_proportion(method_rows, 3)} | {mrr:.3f} "
+            f"| {_proportion(method_rows, depth)} |"
         )
     return lines
 
 
 def _slices(
-    title: str, rows: list[RetrievalRow], keys: Callable[[RetrievalRow], Iterable[str]]
+    title: str,
+    rows: list[RetrievalRow],
+    keys: Callable[[RetrievalRow], Iterable[str]],
+    depth: int,
 ) -> list[str]:
     groups: dict[str, list[RetrievalRow]] = defaultdict(list)
     for r in rows:
@@ -67,7 +72,7 @@ def _slices(
     if not groups:
         return [*lines, "No questions carry a value.", ""]
     for key in sorted(groups):
-        lines += [f"### {key}", "", *_metrics_table(groups[key]), ""]
+        lines += [f"### {key}", "", *_metrics_table(groups[key], depth), ""]
     return lines
 
 
@@ -98,12 +103,13 @@ def _missed(rows: list[RetrievalRow]) -> list[str]:
 
 def render_retrieval_markdown(report: RetrievalReport) -> str:
     rows = report.rows
+    depth = int(report.config.get("depth", 10))
     sections = [
         _header(report),
-        ["", "## All questions", "", *_metrics_table(rows), ""],
-        _slices("By collection", rows, lambda r: [r.collection]),
-        _slices("By family", rows, lambda r: [r.family]),
-        _slices("By tag", rows, lambda r: r.tags),
+        ["", "## All questions", "", *_metrics_table(rows, depth), ""],
+        _slices("By collection", rows, lambda r: [r.collection], depth),
+        _slices("By family", rows, lambda r: [r.family], depth),
+        _slices("By tag", rows, lambda r: r.tags, depth),
         _paired(rows),
         _missed(rows),
     ]

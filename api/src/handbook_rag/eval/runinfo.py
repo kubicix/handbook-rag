@@ -41,13 +41,26 @@ def _git(repo: Path, *args: str) -> str | None:
     return done.stdout
 
 
+# Files a published-run workflow rewrites between runs; they do not make a tree dirty.
+_IGNORED_CHANGES = ("eval/TEST_RUNS.md", "docs/results/")
+
+
+def _is_tracked_change(line: str) -> bool:
+    path = line[3:].split(" -> ")[-1].strip().strip('"')
+    return not path.startswith(_IGNORED_CHANGES)
+
+
 def git_state(repo: Path) -> tuple[str, bool]:
-    """(HEAD commit, dirty). When git cannot answer, the commit is "unknown" and dirty is True."""
+    """(HEAD commit, dirty). Dirty means tracked files changed, ignoring `_IGNORED_CHANGES`.
+
+    Untracked files do not count. When git cannot answer, the commit is "unknown" and dirty
+    is True.
+    """
     head = _git(repo, "rev-parse", "HEAD")
-    status = _git(repo, "status", "--porcelain")
+    status = _git(repo, "status", "--porcelain", "--untracked-files=no")
     if head is None or status is None:
         return (UNKNOWN, True)
-    return (head.strip(), bool(status.strip()))
+    return (head.strip(), any(_is_tracked_change(line) for line in status.splitlines()))
 
 
 def _ollama_root(base_url: str) -> str:
