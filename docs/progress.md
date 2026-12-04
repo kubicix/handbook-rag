@@ -30,7 +30,8 @@
   answer-kind rules and a test of the fallback path arrive with validation.
 - M3: the model clients own `httpx` clients without `aclose()`, and the 60-second timeout
   applies per phase, not as a total deadline.
-- M2: the English mapping has not been created against Elasticsearch yet.
+- Done in M2: the English mapping is created against Elasticsearch (the `indexed`
+  integration fixture builds en/clause).
 
 ## Deferred from M1
 
@@ -44,6 +45,16 @@
 - [M2 or later] Required front-matter keys accept empty strings.
 - [M2 or later] `.gitattributes` rules have no test (a fresh clone with autocrlf reproduced the corpus hash on 2026-12-04).
 - [M5] README and claims must state that the six reviewed Clef translations were reviewed by Claude on the owner's delegation, not by the owner; `docs/design.md` §5.1 and `docs/plans/M5-showcase.md` still say "reviewed by the owner".
+
+## Deferred from M2
+
+- M2 Task 7 is pending the owner's decision.
+- `search_all` runs kNN with `num_candidates` max(100, 5 × candidate depth), while
+  `search(method="dense")` uses max(100, 5 × top_n); their dense lists can diverge once
+  `CANDIDATE_DEPTH` is above 20.
+- Duplicate `timings_ms` keys must be resolved before M4.
+- `restrict_clause_ids=[]` gives zero hits.
+- The index does not record the corpus hash it was built from.
 
 ## Notes for ADR 0002
 

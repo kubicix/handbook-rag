@@ -204,11 +204,13 @@ Hit@8 24, so `K_CONTEXT` is 5. With `bge-m3:567m` the same rule gives 8 (20, 23,
 
 ## Questions every method missed (test, chosen configuration)
 
-- `os-test-034` (ornek-sirket, versioned): "12 Aralık'ta parasını ödediğim yazılım
-  kursunun ne kadarını şirket öder?" Gold: both training-limit versions. The question says
-  "yazılım kursu" and "ödedim", the clauses "eğitim desteği" and "üst sınır"; all three
-  methods returned expense and payment clauses instead (`masraf/onay-limitleri`,
-  `referans/odeme-kosulu`, `bordro/odeme-gunu`).
+- `os-test-034` (ornek-sirket, ambiguous; tag versioned): "12 Aralık'ta parasını ödediğim
+  yazılım kursunun ne kadarını şirket öder?" The question gives a day without a year, so
+  `as_of` is empty and the expected kind is `clarify`. Gold: both training-limit versions.
+  The question says "yazılım kursu" and "ödedim", the clauses "eğitim desteği" and "üst
+  sınır". BM25 and hybrid ranked expense and payment clauses first
+  (`masraf/onay-limitleri`, `referans/odeme-kosulu`); dense ranked `bordro/odeme-gunu`
+  first and `egitim/uygun-harcamalar`, a clause of the gold document, at 2.
 - `clef-test-013` (clef, colloquial): renting a desk in a shared office. Gold
   `working-remotely/coworking-subsidy`; every method put `working-remotely/scope` first,
   the right document but not the clause.
@@ -241,8 +243,10 @@ the after state here if a later change fixes it.
 ## What did not go as expected
 
 - **Hybrid did not beat dense.** On test, dense has the higher Hit@3 (72/84 against
-  67/84; paired dense only 6, hybrid only 1). The same held on dev. Hybrid is still the
-  method the answer pipeline is planned around; M3 measures answers, not only retrieval.
+  67/84; paired dense only 6, hybrid only 1). On dev it held for `bge-m3:567m` (dense 22/28,
+  hybrid 20/28; paired 5 / 3 / 20), while for `embeddinggemma:300m` dense and hybrid tie on
+  dev (20/28 each; paired 3 / 3 / 22). Hybrid is still the method the answer pipeline is
+  planned around; M3 measures answers, not only retrieval.
 - **On test, `fixed` beat `clause` by 3 net wins** at hybrid Hit@3, which would count as
   separated under the dev rule. On dev the chunkers were not separated in either
   direction. The decision was made on dev and stands; the test result is published as it

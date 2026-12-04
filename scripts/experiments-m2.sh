@@ -45,9 +45,36 @@ run bge-clause-k5   "$BGE"   clause 5  20 no
 run bge-clause-k8   "$BGE"   clause 8  20 no
 run bge-clause-cd10 "$BGE"   clause 10 10 no
 run bge-clause-cd50 "$BGE"   clause 10 50 no
+# Confirmation runs on the chosen embedder: chunker and candidate depth with embeddinggemma.
+run gemma-fixed      "$GEMMA" fixed  10 20 yes
+run gemma-clause-cd10 "$GEMMA" clause 10 10 no
+run gemma-clause-cd50 "$GEMMA" clause 10 50 no
 
 for other in bge-fixed gemma-clause bge-clause-cd10 bge-clause-cd50; do
   echo
   echo "### bge-clause (a) vs $other (b)"
   cli eval compare --a "$OUT/m2-dev-bge-clause.json" --b "$OUT/m2-dev-$other.json"
 done
+
+for other in gemma-fixed gemma-clause-cd10 gemma-clause-cd50; do
+  echo
+  echo "### gemma-clause (a) vs $other (b)"
+  cli eval compare --a "$OUT/m2-dev-gemma-clause.json" --b "$OUT/m2-dev-$other.json"
+done
+
+# ---------------------------------------------------------------------------------------
+# Test split, run once after the dev decisions. Commented out: the test set is frozen and a
+# test run appends a line to eval/TEST_RUNS.md. These are the three runs exactly as run;
+# they reuse the indexes built above. Uncomment only for a deliberate final run.
+# ---------------------------------------------------------------------------------------
+# test_run() {
+#   local name=$1 embed=$2 chunker=$3
+#   echo "== test $name: embed=$embed chunker=$chunker depth=10 candidate_depth=20"
+#   export EMBED_MODEL=$embed CANDIDATE_DEPTH=20
+#   cli eval retrieval --split test --final --lang tr --chunker "$chunker" --depth 10 \
+#     --out "$OUT/m2-test-$name.json"
+#   cli eval report --in "$OUT/m2-test-$name.json" > "$OUT/m2-test-$name.md"
+# }
+# test_run gemma-clause "$GEMMA" clause
+# test_run gemma-fixed  "$GEMMA" fixed
+# test_run bge-clause   "$BGE"   clause

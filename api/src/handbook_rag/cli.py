@@ -114,6 +114,9 @@ def retrieval_command(args: argparse.Namespace) -> int:
     if args.split == "test" and not args.final:
         print("test split needs --final and a line in eval/TEST_RUNS.md", file=sys.stderr)
         return 2
+    if args.final and args.split != "test":
+        print("--final is only for --split test; a dev run is not logged", file=sys.stderr)
+        return 2
     settings = get_settings()
     if settings.llm_provider == "stub":
         print("stub mode cannot measure retrieval; unset LLM_PROVIDER=stub", file=sys.stderr)
@@ -246,7 +249,9 @@ def main(argv: list[str] | None = None) -> int:
     retrieval_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
     retrieval_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
     retrieval_cmd.add_argument("--chunker", choices=CHUNKERS, default="clause")
-    retrieval_cmd.add_argument("--depth", type=int, default=10, help="Hits kept per method.")
+    retrieval_cmd.add_argument(
+        "--depth", type=_positive_int, default=10, help="Hits kept per method."
+    )
     retrieval_cmd.add_argument("--out", type=Path, required=True, help="JSON results file.")
     retrieval_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
     report_cmd = eval_commands.add_parser("report", help="Render a results file as Markdown.")

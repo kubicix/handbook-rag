@@ -18,6 +18,8 @@ async def test_filters_hold_for_every_method(search, method):
         collection_id="ornek-sirket", query="yıllık izin", method=method, top_n=10
     )
     assert hits and {h.clause_ids[0] for h in hits} <= OS_IDS
+    clef = await search.search(collection_id="clef", query="yıllık izin", method=method, top_n=10)
+    assert clef and not {cid for h in clef for cid in h.clause_ids} & OS_IDS
     dated = await search.search(
         collection_id="ornek-sirket",
         query="eğitim desteği üst sınır",

@@ -35,6 +35,7 @@ services:
       DATA_DIR: /data
       STUB_SCRIPT: /stub/script.json
       K_CONTEXT: ${K_CONTEXT:-5}
+      CANDIDATE_DEPTH: ${CANDIDATE_DEPTH:-20}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

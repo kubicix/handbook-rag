@@ -47,7 +47,8 @@ safety net. M2's dev runs do not isolate this case; it stays a known limitation.
 ## Observed in M2
 
 On the dev set, hybrid did not beat dense alone at Hit@3 (`bge-m3:567m`, clause chunker:
-dense 22/28, hybrid 20/28; paired 5 / 3 / 20, not separated). The fusion design stays,
+dense 22/28, hybrid 20/28; paired 5 / 3 / 20, not separated). With `embeddinggemma:300m`
+they tie on dev (dense 20/28, hybrid 20/28; paired 3 / 3 / 22). The fusion design stays,
 because the decision above rests on the side-by-side demo, not on a measured gain; the
 results file reports the numbers as they are.
 

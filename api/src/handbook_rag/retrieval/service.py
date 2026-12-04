@@ -143,6 +143,8 @@ class SearchService:
 
 def _fuse(bm25: list[Hit], dense: list[Hit], top_n: int) -> list[Hit]:
     by_id = {h.passage_id: h for h in [*dense, *bm25]}
+    # With restrict_clause_ids set, the BM25 list also holds restricted passages without a
+    # lexical match (zero score, see _bm25); their ranks still earn RRF credit here.
     fused = rrf_fuse([[h.passage_id for h in bm25], [h.passage_id for h in dense]])[:top_n]
     return [
         by_id[pid].model_copy(update={"rank": rank, "score": score})

@@ -53,9 +53,37 @@ Invoke-Run "bge-clause-k5"   $Bge   "clause" 5  20 $false
 Invoke-Run "bge-clause-k8"   $Bge   "clause" 8  20 $false
 Invoke-Run "bge-clause-cd10" $Bge   "clause" 10 10 $false
 Invoke-Run "bge-clause-cd50" $Bge   "clause" 10 50 $false
+# Confirmation runs on the chosen embedder: chunker and candidate depth with embeddinggemma.
+Invoke-Run "gemma-fixed"       $Gemma "fixed"  10 20 $true
+Invoke-Run "gemma-clause-cd10" $Gemma "clause" 10 10 $false
+Invoke-Run "gemma-clause-cd50" $Gemma "clause" 10 50 $false
 
 foreach ($other in "bge-fixed", "gemma-clause", "bge-clause-cd10", "bge-clause-cd50") {
     Write-Host ""
     Write-Host "### bge-clause (a) vs $other (b)"
     Invoke-Cli eval compare --a "$Out/m2-dev-bge-clause.json" --b "$Out/m2-dev-$other.json"
 }
+
+foreach ($other in "gemma-fixed", "gemma-clause-cd10", "gemma-clause-cd50") {
+    Write-Host ""
+    Write-Host "### gemma-clause (a) vs $other (b)"
+    Invoke-Cli eval compare --a "$Out/m2-dev-gemma-clause.json" --b "$Out/m2-dev-$other.json"
+}
+
+# ---------------------------------------------------------------------------------------
+# Test split, run once after the dev decisions. Commented out: the test set is frozen and a
+# test run appends a line to eval/TEST_RUNS.md. These are the three runs exactly as run;
+# they reuse the indexes built above. Uncomment only for a deliberate final run.
+# ---------------------------------------------------------------------------------------
+# function Invoke-TestRun([string]$Name, [string]$Embed, [string]$Chunker) {
+#     Write-Host "== test ${Name}: embed=$Embed chunker=$Chunker depth=10 candidate_depth=20"
+#     $env:EMBED_MODEL = $Embed
+#     $env:CANDIDATE_DEPTH = "20"
+#     Invoke-Cli eval retrieval --split test --final --lang tr --chunker $Chunker --depth 10 --out "$Out/m2-test-$Name.json"
+#     $markdown = (Invoke-Cli eval report --in "$Out/m2-test-$Name.json") -join "`n"
+#     $target = Join-Path (Get-Location) "$Out/m2-test-$Name.md"
+#     [System.IO.File]::WriteAllText($target, $markdown + "`n", [System.Text.UTF8Encoding]::new($false))
+# }
+# Invoke-TestRun "gemma-clause" $Gemma "clause"
+# Invoke-TestRun "gemma-fixed"  $Gemma "fixed"
+# Invoke-TestRun "bge-clause"   $Bge   "clause"

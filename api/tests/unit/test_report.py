@@ -118,6 +118,21 @@ def test_cli_refuses_test_split_without_final(run_cli) -> None:  # type: ignore[
     assert "eval/TEST_RUNS.md" in out
 
 
+def test_cli_refuses_final_on_the_dev_split(tmp_path: Path, run_cli) -> None:  # type: ignore[no-untyped-def]
+    runs = tmp_path / "eval" / "TEST_RUNS.md"
+    code, out = run_cli(
+        "eval", "retrieval", "--split", "dev", "--final", "--out", "x.json", "--repo", str(tmp_path)
+    )
+    assert code == 2 and "--final is only for --split test" in out
+    assert not runs.exists()
+
+
+@pytest.mark.parametrize("depth", ["0", "-3"])
+def test_cli_refuses_a_depth_below_one(run_cli, depth: str) -> None:  # type: ignore[no-untyped-def]
+    code, out = run_cli("eval", "retrieval", "--split", "dev", "--depth", depth, "--out", "x.json")
+    assert code == 2 and "must be at least 1" in out
+
+
 def test_ollama_digest_matches_by_model_name() -> None:
     tags = {"models": [{"name": "bge-m3:567m", "digest": "aa"}, {"name": "x:1", "digest": "bb"}]}
     client = httpx.AsyncClient(

@@ -34,8 +34,11 @@ async def test_question_without_diacritics(search):
 @pytest.mark.integration
 @pytest.mark.parametrize("query", ["yıllık izin", "referans primi", "uzaktan çalışma ekipman"])
 async def test_only_the_selected_collection_is_returned(search, query):
-    assert set(await top(search, query, n=10)) <= OS_IDS
-    assert not set(await top(search, query, n=10, c="clef")) & OS_IDS
+    own = set(await top(search, query, n=10))
+    clef = set(await top(search, query, n=10, c="clef"))
+    assert own and clef
+    assert own <= OS_IDS
+    assert not clef & OS_IDS
 
 
 @pytest.mark.integration
