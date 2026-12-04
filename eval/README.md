@@ -77,6 +77,17 @@ the clarification should offer: the option groups, or both versions of a version
 | `cross_collection_trap` | The other collection covers the same topic with different figures; `must_not_match` holds those figures |
 | `lexical_trap` | A shared word points to the wrong clause, as with `egitim` and `egitim-izni`, or "rapor" for a sick note and an expense report |
 
+## Matching conventions
+
+The scorer compares an answer with the expectations of its question as follows.
+
+- `must_include` strings are matched as substrings, case-insensitively, with Turkish case
+  folding (`I` to `ı`, `İ` to `i`) and with thousand separators ignored, so "9000" matches
+  "9.000".
+- `must_not_match` patterns are Python regular expressions applied to the raw answer text,
+  without folding. Write Turkish letters as they appear, cover both cases where a sentence may
+  start with the word, and bound figures with lookarounds such as `(?<![\d.,])`.
+
 ## Authoring rules
 
 - Write the question as an employee would ask it, not as the policy states it.
