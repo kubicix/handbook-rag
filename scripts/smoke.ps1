@@ -29,7 +29,7 @@ docker compose exec -T api handbook-rag ingest --lang tr --chunker clause
 if ($LASTEXITCODE -ne 0) { Stop-Smoke "ingest returned exit code $LASTEXITCODE" }
 
 Write-Host "Asking the sample question"
-$payload = @{ collection_id = "ornek-sirket"; question = "Maaş bordromu nereden indirebilirim?" } |
+$payload = @{ collection_id = "ornek-sirket"; question = "Maa$([char]0x015F) bordromu nereden indirebilirim?" } |
     ConvertTo-Json -Compress
 $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
 try {
@@ -39,11 +39,9 @@ try {
     Stop-Smoke "POST /api/ask failed: $($_.Exception.Message)"
 }
 
-$model = (docker compose exec -T api sh -c 'if [ "$LLM_PROVIDER" = stub ]; then echo stub; else echo "$LLM_MODEL"; fi' | Out-String).Trim()
-
 $first = $null
 if ($response.citations -and @($response.citations).Count -gt 0) { $first = @($response.citations)[0].clause_id }
 if ($response.kind -ne "answer" -or $first -ne "bordro/erisim") {
     Stop-Smoke "expected kind=answer and first citation bordro/erisim, got kind=$($response.kind) first citation=$first"
 }
-Write-Host "SMOKE OK: kind=answer cited=bordro/erisim model=$model"
+Write-Host "SMOKE OK: kind=answer cited=bordro/erisim model=$($response.model)"

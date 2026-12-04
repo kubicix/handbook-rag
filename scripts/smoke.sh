@@ -28,13 +28,10 @@ response="$(printf '%s' "$body" | curl -fsS --max-time "$ASK_TIMEOUT_S" \
   -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
   "$BASE_URL/api/ask")" || fail "POST /api/ask failed"
 
-model="$(docker compose exec -T api sh -c \
-  'if [ "$LLM_PROVIDER" = stub ]; then echo stub; else echo "$LLM_MODEL"; fi' | tr -d '\r')"
-
 printf '%s' "$response" | "$PY" -c '
 import json, sys
-model = sys.argv[1]
-data = json.load(sys.stdin)
+data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+model = data.get("model")
 kind = data.get("kind")
 citations = data.get("citations") or []
 first = citations[0].get("clause_id") if citations else None
@@ -43,4 +40,4 @@ if kind != "answer" or first != "bordro/erisim":
           f"got kind={kind} first citation={first}", file=sys.stderr)
     sys.exit(1)
 print(f"SMOKE OK: kind=answer cited=bordro/erisim model={model}")
-' "$model"
+'
