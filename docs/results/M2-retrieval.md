@@ -6,8 +6,8 @@ run and the ablation runs are logged in `eval/TEST_RUNS.md`. Raw files, one per 
 in `docs/results/data/` (`.json` from `eval retrieval`, `.md` from `eval report`).
 
 **Read the intervals.** The corpus is small and so are the sets: 84 scored test
-questions and 28 scored dev questions (questions that expect `personal_record` or
-`no_basis` have no gold clause and are not scored here). Every count carries a 95% Wilson
+questions and 28 scored dev questions (questions that expect only `no_basis` have no
+gold clause and are not scored here: 4 on dev, 12 on test). Every count carries a 95% Wilson
 interval, and most differences below sit well inside them. No result here is a pass or
 fail criterion.
 
@@ -227,8 +227,8 @@ Test (`m2-test-xling.json`, 40 questions):
 For reference, the same 40 Clef test questions against the Turkish index in the published
 configuration (`fixed` chunker, so not a like-for-like chunker comparison): bm25 Hit@3
 25/40, dense 34/40, hybrid 32/40. BM25 finds almost nothing across languages, as
-expected; dense retrieval carries the cross-lingual case, and fusion with an empty BM25
-list costs it little.
+expected; dense retrieval carries the cross-lingual case, and fusing it with BM25's mostly
+wrong lists costs it little (hybrid Hit@3 32/40 against dense 33/40).
 
 ## Questions every method missed (test, published configuration)
 
