@@ -463,7 +463,7 @@ as "not run" with the reason and remove the rerank row from the README plan.
   CLI flag `--rerank` that retrieves hybrid at `candidate_depth`, reranks, and reports
   the method as `hybrid+rerank` next to the other three, with added latency p50 and p95.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test** _(not run: rerank dropped, ADR 0012)_
 
 ```python
 def test_rerank_reorders_and_renumbers():
@@ -473,20 +473,20 @@ def test_rerank_reorders_and_renumbers():
     assert [(h.passage_id, h.rank) for h in out] == [("b", 1), ("c", 2)]
 ```
 
-- [ ] **Step 2: Run, implement `rerank`, run again.** Expected: 1 passed.
-- [ ] **Step 3: Run the cross-lingual experiment.** `handbook-rag ingest --lang en --chunker clause`,
+- [x] **Step 2: Run, implement `rerank`, run again.** _(not run: rerank dropped, ADR 0012)_ Expected: 1 passed.
+- [x] **Step 3: Run the cross-lingual experiment.** `handbook-rag ingest --lang en --chunker clause`,
   then evaluate the Clef questions of dev and test against it with a new CLI option
   `--index-lang en` (Turkish questions, English passages; gold IDs are shared for the
   reviewed set). BM25 is expected to find almost nothing; publish the number as it is.
-- [ ] **Step 4: Run the rerank ablation.** Verify the model ID and licence on
+- [x] **Step 4: Run the rerank ablation.** _(not run: rerank dropped, ADR 0012)_ Verify the model ID and licence on
   Hugging Face and add them to ADR 0000. `uv sync --group rerank`, then
   `handbook-rag eval retrieval --split dev --rerank --out docs/results/data/m2-dev-rerank.json`.
   If the install fails on Python 3.13 or the model does not fit beside the other
   models in 12 GB, stop here and record that in ADR 0012.
-- [ ] **Step 5: Decide by the rule and write ADR 0012.** Reranking enters the serving
+- [x] **Step 5: Decide by the rule and write ADR 0012.** Reranking enters the serving
   path only with at least 3 net wins at Hit@1 on dev and at most 300 ms added p95.
   Otherwise it stays an evaluation-only result. When it is adopted, open a follow-up
   task; this plan does not wire it into the API.
-- [ ] **Step 6: Add both result sections** to `docs/results/M2-retrieval.md` (test-set
+- [x] **Step 6: Add both result sections** to `docs/results/M2-retrieval.md` (test-set
   runs with `--final` for the published rows).
-- [ ] **Step 7: Commit.** `git commit -m "docs: add cross-lingual and rerank experiments"`
+- [x] **Step 7: Commit.** `git commit -m "docs: add cross-lingual and rerank experiments"`
