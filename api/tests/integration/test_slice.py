@@ -17,6 +17,7 @@ def stub_settings(es_url: str) -> Settings:
         _env_file=None,
         es_url=es_url,
         llm_provider="stub",
+        k_context=400,
         data_dir=FIXTURES / "mini",
         stub_script=FIXTURES / "mini" / "stub_script.json",
     )

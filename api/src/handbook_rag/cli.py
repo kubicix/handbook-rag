@@ -45,6 +45,11 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     if args.data_dir is not None:
         settings = settings.model_copy(update={"data_dir": args.data_dir})
+    if not settings.data_dir.is_dir():
+        raise SystemExit(
+            f"Data directory not found: {settings.data_dir.resolve()}. "
+            "DATA_DIR is relative to the working directory; set DATA_DIR or pass --data-dir."
+        )
     count = asyncio.run(ingest(settings, lang=args.lang, chunker=args.chunker))
     print(f"Indexed {count} passages.")
     return 0
