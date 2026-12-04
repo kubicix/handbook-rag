@@ -1,0 +1,1837 @@
+{
+  "info": {
+    "date": "2026-12-04",
+    "commit": "71b43b547907cdf09a53cd3c015a7f18c072a6fe",
+    "dirty": false,
+    "corpus_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+    "questions_sha256": "837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe",
+    "split": "dev",
+    "embed_model": "embeddinggemma:300m",
+    "embed_digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "llm_model": "gemma4:12b",
+    "llm_digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "prompt_version": "p0",
+    "hardware": "Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2",
+    "repeats": 1
+  },
+  "config": {
+    "lang": "tr",
+    "chunker": "clause",
+    "depth": 10,
+    "candidate_depth": 50,
+    "methods": [
+      "bm25",
+      "dense",
+      "hybrid"
+    ],
+    "questions in split": 32,
+    "questions scored (with gold clauses)": 28
+  },
+  "rows": [
+    {
+      "question_id": "os-dev-001",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "bordro/odeme-gunu",
+        "bordro/erisim",
+        "bordro/itiraz",
+        "yan-hak/banka-degisikligi",
+        "hastalik/ucret",
+        "yan-hak/banka-promosyonu",
+        "referans/odeme-kosulu",
+        "fazla-mesai/karsilik",
+        "ise-baslangic/evraklar"
+      ]
+    },
+    {
+      "question_id": "os-dev-001",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "bordro/erisim",
+        "bordro/odeme-gunu",
+        "bordro/itiraz",
+        "masraf/beyan-suresi",
+        "masraf/belgeler",
+        "egitim-izni/sinav-izni",
+        "egitim/basvuru",
+        "hastalik/rapor-bildirimi",
+        "izin/bildirim",
+        "egitim/uygun-harcamalar"
+      ]
+    },
+    {
+      "question_id": "os-dev-001",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "bordro/odeme-gunu",
+        "bordro/erisim",
+        "bordro/itiraz",
+        "yan-hak/banka-degisikligi",
+        "fazla-mesai/karsilik",
+        "ise-baslangic/evraklar",
+        "yan-hak/banka-promosyonu",
+        "referans/odeme-kosulu",
+        "hastalik/ucret",
+        "masraf/beyan-suresi"
+      ]
+    },
+    {
+      "question_id": "os-dev-002",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "bordro/itiraz",
+        "yan-hak/banka-degisikligi",
+        "bordro/odeme-gunu",
+        "fazla-mesai/karsilik",
+        "referans/odeme-kosulu",
+        "hastalik/ucret",
+        "bordro/erisim",
+        "yemek/kullanim",
+        "yan-hak/banka-promosyonu",
+        "izin/yillik-hak"
+      ]
+    },
+    {
+      "question_id": "os-dev-002",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "hastalik/ucret",
+        "yan-hak/banka-degisikligi",
+        "bordro/odeme-gunu",
+        "bordro/itiraz",
+        "fazla-mesai/karsilik",
+        "yan-hak/banka-promosyonu",
+        "referans/tutar",
+        "fazla-mesai/onay",
+        "masraf/beyan-suresi",
+        "izin/yillik-hak"
+      ]
+    },
+    {
+      "question_id": "os-dev-002",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "yan-hak/banka-degisikligi",
+        "bordro/itiraz",
+        "bordro/odeme-gunu",
+        "hastalik/ucret",
+        "fazla-mesai/karsilik",
+        "yan-hak/banka-promosyonu",
+        "referans/odeme-kosulu",
+        "izin/yillik-hak",
+        "kariyer/terfi",
+        "fazla-mesai/onay"
+      ]
+    },
+    {
+      "question_id": "os-dev-003",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yan-hak/banka-promosyonu",
+        "fazla-mesai/karsilik"
+      ]
+    },
+    {
+      "question_id": "os-dev-003",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yan-hak/banka-promosyonu",
+        "bordro/odeme-gunu",
+        "izin/devir",
+        "masraf/beyan-suresi",
+        "yemek/2025/gunluk-tutar",
+        "ise-baslangic/deneme-suresi",
+        "referans/odeme-kosulu",
+        "yemek/2026/gunluk-tutar",
+        "kariyer/terfi",
+        "referans/tutar"
+      ]
+    },
+    {
+      "question_id": "os-dev-003",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yan-hak/banka-promosyonu",
+        "fazla-mesai/karsilik",
+        "bordro/odeme-gunu",
+        "izin/devir",
+        "masraf/beyan-suresi",
+        "yemek/2025/gunluk-tutar",
+        "ise-baslangic/deneme-suresi",
+        "referans/odeme-kosulu",
+        "yemek/2026/gunluk-tutar",
+        "kariyer/terfi"
+      ]
+    },
+    {
+      "question_id": "os-dev-004",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "egitim/2026/limit",
+        "yemek/2026/gunluk-tutar",
+        "egitim/2025/limit",
+        "egitim/uygun-harcamalar",
+        "egitim/basvuru",
+        "yemek/2025/gunluk-tutar",
+        "masraf/onay-limitleri",
+        "egitim-izni/sinav-izni",
+        "kariyer/ic-ilan",
+        "egitim-izni/konferans"
+      ]
+    },
+    {
+      "question_id": "os-dev-004",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "egitim/2026/limit",
+        "egitim/2025/limit",
+        "egitim/basvuru",
+        "yemek/2026/gunluk-tutar",
+        "yemek/2025/gunluk-tutar",
+        "uzaktan/yurtdisi",
+        "izin/devir",
+        "kariyer/terfi",
+        "izin/bildirim",
+        "masraf/beyan-suresi"
+      ]
+    },
+    {
+      "question_id": "os-dev-004",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "egitim/2026/limit",
+        "egitim/2025/limit",
+        "yemek/2026/gunluk-tutar",
+        "egitim/basvuru",
+        "yemek/2025/gunluk-tutar",
+        "egitim-izni/sinav-izni",
+        "masraf/onay-limitleri",
+        "egitim/uygun-harcamalar",
+        "kariyer/ic-ilan",
+        "referans/tutar"
+      ]
+    },
+    {
+      "question_id": "clef-dev-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "sabbatical/p3",
+        "new-parent-leave/accrual",
+        "vacation-sick/vacation",
+        "vacation-sick/reporting",
+        "clef-offer-letter/p1-2",
+        "new-parent-leave/entitlement",
+        "vacation-sick/sick-leave",
+        "one-on-ones/p1",
+        "vacation-sick/chronic-illness",
+        "one-on-ones/p3"
+      ]
+    },
+    {
+      "question_id": "clef-dev-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "new-parent-leave/accrual",
+        "vacation-sick/reporting",
+        "salary-equity/scope",
+        "policy-changes/p7-2",
+        "policy-changes/p1",
+        "sabbatical/p2",
+        "sabbatical/p1",
+        "at-will-employment/p1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "sabbatical/p3",
+        "vacation-sick/vacation",
+        "new-parent-leave/accrual",
+        "vacation-sick/reporting",
+        "clef-offer-letter/p1-2",
+        "vacation-sick/sick-leave",
+        "new-parent-leave/entitlement",
+        "sabbatical/p2",
+        "at-will-employment/p1",
+        "vacation-sick/chronic-illness"
+      ]
+    },
+    {
+      "question_id": "clef-dev-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 6,
+      "top_ids": [
+        "other-protected-absences/p4",
+        "policy-changes/p6",
+        "other-protected-absences/p1",
+        "other-protected-absences/p2",
+        "other-protected-absences/p3",
+        "vacation-sick/vacation"
+      ]
+    },
+    {
+      "question_id": "clef-dev-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "new-parent-leave/accrual",
+        "vacation-sick/sick-leave",
+        "sabbatical/p3",
+        "vacation-sick/reporting",
+        "vacation-sick/vacation",
+        "other-protected-absences/p3",
+        "employee-privacy/p8",
+        "other-protected-absences/p2",
+        "other-protected-absences/p4",
+        "interview-process/p5"
+      ]
+    },
+    {
+      "question_id": "clef-dev-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 3,
+      "top_ids": [
+        "other-protected-absences/p4",
+        "other-protected-absences/p3",
+        "vacation-sick/vacation",
+        "other-protected-absences/p2",
+        "other-protected-absences/p1",
+        "new-parent-leave/accrual",
+        "policy-changes/p6",
+        "vacation-sick/sick-leave",
+        "sabbatical/p3",
+        "vacation-sick/reporting"
+      ]
+    },
+    {
+      "question_id": "clef-dev-003",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely/extended-notice",
+        "vacation-sick/vacation",
+        "new-parent-leave/notice",
+        "onboarding/p9",
+        "holiday-list/p1",
+        "working-remotely/scope",
+        "welcome-to-clef/p2-2",
+        "objectives-and-key-results/p3",
+        "one-on-ones/p3",
+        "onboarding/p4"
+      ]
+    },
+    {
+      "question_id": "clef-dev-003",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 5,
+      "top_ids": [
+        "working-remotely/extended-notice",
+        "holiday-list/p2",
+        "vacation-sick/reporting",
+        "new-parent-leave/notice",
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "sabbatical/p2",
+        "holiday-list/p1",
+        "communication-and-transparency/p2-3",
+        "communication-and-transparency/p2-4"
+      ]
+    },
+    {
+      "question_id": "clef-dev-003",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely/extended-notice",
+        "vacation-sick/vacation",
+        "new-parent-leave/notice",
+        "holiday-list/p1",
+        "holiday-list/p2",
+        "new-parent-leave/accrual",
+        "onboarding/p9",
+        "onboarding/p6",
+        "welcome-to-clef/p2-2",
+        "working-remotely/regular-one-on-ones"
+      ]
+    },
+    {
+      "question_id": "clef-dev-004",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "objectives-and-key-results/p5-2",
+        "welcome-to-clef/p2-2",
+        "sabbatical/p3",
+        "new-parent-leave/accrual",
+        "welcome-to-clef/p2-1",
+        "new-parent-leave/notice",
+        "clef-values/p1",
+        "continuing-education/values",
+        "welcome-to-clef/p6",
+        "welcome-to-clef/p4-1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-004",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "holiday-list/p2",
+        "vacation-sick/sick-leave",
+        "other-protected-absences/p3",
+        "vacation-sick/reporting",
+        "sabbatical/p3",
+        "objectives-and-key-results/p5-2",
+        "communication-and-transparency/p2-4",
+        "other-protected-absences/p2",
+        "working-remotely/extended-notice",
+        "new-parent-leave/notice"
+      ]
+    },
+    {
+      "question_id": "clef-dev-004",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 4,
+      "top_ids": [
+        "objectives-and-key-results/p5-2",
+        "sabbatical/p3",
+        "holiday-list/p2",
+        "vacation-sick/reporting",
+        "new-parent-leave/notice",
+        "welcome-to-clef/p2-1",
+        "new-parent-leave/accrual",
+        "working-remotely/extended-notice",
+        "welcome-to-clef/p2-2",
+        "communication-and-transparency/p2-4"
+      ]
+    },
+    {
+      "question_id": "os-dev-005",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "izin/yillik-hak",
+        "izin/devir",
+        "hastalik/ucret",
+        "egitim-izni/sinav-izni",
+        "yemek/kullanim",
+        "izin/bildirim",
+        "izin/bakiye",
+        "egitim-izni/konferans",
+        "uzaktan/gun-sayisi",
+        "egitim/2025/limit"
+      ]
+    },
+    {
+      "question_id": "os-dev-005",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "izin/yillik-hak",
+        "izin/devir",
+        "izin/bildirim",
+        "hastalik/ucret",
+        "izin/bakiye",
+        "egitim-izni/konferans",
+        "egitim-izni/sinav-izni",
+        "uzaktan/yurtdisi",
+        "ise-baslangic/deneme-suresi",
+        "fazla-mesai/onay"
+      ]
+    },
+    {
+      "question_id": "os-dev-005",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "izin/yillik-hak",
+        "izin/devir",
+        "hastalik/ucret",
+        "izin/bildirim",
+        "egitim-izni/sinav-izni",
+        "izin/bakiye",
+        "egitim-izni/konferans",
+        "yemek/kullanim",
+        "uzaktan/gun-sayisi",
+        "ise-baslangic/deneme-suresi"
+      ]
+    },
+    {
+      "question_id": "os-dev-006",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yemek/2026/gunluk-tutar",
+        "egitim/2026/limit",
+        "yemek/kullanim",
+        "bordro/odeme-gunu",
+        "uzaktan/gun-sayisi",
+        "hastalik/rapor-bildirimi",
+        "izin/yillik-hak",
+        "izin/devir",
+        "ise-baslangic/deneme-suresi",
+        "yan-hak/banka-degisikligi"
+      ]
+    },
+    {
+      "question_id": "os-dev-006",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "egitim/2026/limit",
+        "izin/devir",
+        "hastalik/ucret",
+        "bordro/odeme-gunu",
+        "izin/yillik-hak",
+        "izin/bildirim",
+        "egitim/uygun-harcamalar",
+        "referans/tutar"
+      ]
+    },
+    {
+      "question_id": "os-dev-006",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek/2026/gunluk-tutar",
+        "egitim/2026/limit",
+        "yemek/kullanim",
+        "bordro/odeme-gunu",
+        "izin/devir",
+        "izin/yillik-hak",
+        "hastalik/ucret",
+        "egitim/uygun-harcamalar",
+        "uzaktan/yurtdisi",
+        "uzaktan/gun-sayisi"
+      ]
+    },
+    {
+      "question_id": "os-dev-007",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "egitim/2025/limit",
+        "egitim/uygun-harcamalar",
+        "egitim/basvuru",
+        "egitim-izni/konferans",
+        "hastalik/ucret",
+        "izin/devir",
+        "masraf/onay-limitleri",
+        "yemek/2025/gunluk-tutar",
+        "egitim-izni/sinav-izni",
+        "fazla-mesai/karsilik"
+      ]
+    },
+    {
+      "question_id": "os-dev-007",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "egitim/2025/limit",
+        "egitim/basvuru",
+        "egitim/uygun-harcamalar",
+        "yemek/2025/gunluk-tutar",
+        "masraf/onay-limitleri",
+        "egitim-izni/sinav-izni",
+        "masraf/beyan-suresi",
+        "egitim-izni/konferans",
+        "izin/devir",
+        "referans/tutar"
+      ]
+    },
+    {
+      "question_id": "os-dev-007",
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "egitim/2025/limit",
+        "egitim/uygun-harcamalar",
+        "egitim/basvuru",
+        "egitim-izni/konferans",
+        "yemek/2025/gunluk-tutar",
+        "masraf/onay-limitleri",
+        "izin/devir",
+        "egitim-izni/sinav-izni",
+        "hastalik/ucret",
+        "fazla-mesai/karsilik"
+      ]
+    },
+    {
+      "question_id": "os-dev-008",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "yan-hak/banka-degisikligi",
+        "uzaktan/gun-sayisi"
+      ]
+    },
+    {
+      "question_id": "os-dev-008",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "fazla-mesai/karsilik",
+        "yan-hak/banka-degisikligi",
+        "bordro/odeme-gunu",
+        "masraf/beyan-suresi",
+        "referans/tutar",
+        "fazla-mesai/onay",
+        "uzaktan/gun-sayisi",
+        "masraf/onay-limitleri",
+        "hastalik/ucret",
+        "yemek/2025/gunluk-tutar"
+      ]
+    },
+    {
+      "question_id": "os-dev-008",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 3,
+      "top_ids": [
+        "yan-hak/banka-degisikligi",
+        "uzaktan/gun-sayisi",
+        "fazla-mesai/karsilik",
+        "bordro/odeme-gunu",
+        "masraf/beyan-suresi",
+        "referans/tutar",
+        "fazla-mesai/onay",
+        "masraf/onay-limitleri",
+        "hastalik/ucret",
+        "yemek/2025/gunluk-tutar"
+      ]
+    },
+    {
+      "question_id": "os-dev-009",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "yan-hak/banka-degisikligi"
+      ]
+    },
+    {
+      "question_id": "os-dev-009",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 8,
+      "top_ids": [
+        "izin/devir",
+        "fazla-mesai/onay",
+        "uzaktan/gun-sayisi",
+        "ise-baslangic/deneme-suresi",
+        "masraf/beyan-suresi",
+        "izin/yillik-hak",
+        "yemek/kullanim",
+        "hastalik/rapor-bildirimi",
+        "fazla-mesai/karsilik",
+        "uzaktan/yurtdisi"
+      ]
+    },
+    {
+      "question_id": "os-dev-009",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 9,
+      "top_ids": [
+        "yan-hak/banka-degisikligi",
+        "izin/devir",
+        "fazla-mesai/onay",
+        "uzaktan/gun-sayisi",
+        "ise-baslangic/deneme-suresi",
+        "masraf/beyan-suresi",
+        "izin/yillik-hak",
+        "yemek/kullanim",
+        "hastalik/rapor-bildirimi",
+        "fazla-mesai/karsilik"
+      ]
+    },
+    {
+      "question_id": "os-dev-010",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "egitim/2025/limit",
+        "egitim/2026/limit",
+        "hastalik/ucret",
+        "uzaktan/ekipman",
+        "fazla-mesai/onay",
+        "masraf/onay-limitleri",
+        "egitim/basvuru",
+        "ise-baslangic/evraklar",
+        "ekipman/zimmet",
+        "izin/yillik-hak"
+      ]
+    },
+    {
+      "question_id": "os-dev-010",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "uzaktan/yurtdisi",
+        "uzaktan/gun-sayisi",
+        "fazla-mesai/onay",
+        "masraf/onay-limitleri",
+        "fazla-mesai/karsilik",
+        "uzaktan/ekipman",
+        "egitim/2026/limit",
+        "izin/yillik-hak",
+        "hastalik/ucret",
+        "izin/devir"
+      ]
+    },
+    {
+      "question_id": "os-dev-010",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "fazla-mesai/onay",
+        "egitim/2026/limit",
+        "uzaktan/ekipman",
+        "masraf/onay-limitleri",
+        "hastalik/ucret",
+        "egitim/2025/limit",
+        "izin/yillik-hak",
+        "uzaktan/yurtdisi",
+        "ise-baslangic/evraklar",
+        "izin/devir"
+      ]
+    },
+    {
+      "question_id": "os-dev-011",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": 7,
+      "top_ids": [
+        "uzaktan/gun-sayisi",
+        "izin/yillik-hak",
+        "bordro/odeme-gunu",
+        "hastalik/ucret",
+        "yemek/kullanim",
+        "izin/devir",
+        "egitim-izni/sinav-izni",
+        "hastalik/rapor-bildirimi",
+        "egitim/uygun-harcamalar",
+        "egitim-izni/konferans"
+      ]
+    },
+    {
+      "question_id": "os-dev-011",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "uzaktan/gun-sayisi",
+        "izin/yillik-hak",
+        "izin/devir",
+        "egitim-izni/sinav-izni",
+        "izin/bildirim",
+        "uzaktan/yurtdisi",
+        "fazla-mesai/onay",
+        "hastalik/ucret",
+        "ise-baslangic/deneme-suresi",
+        "egitim-izni/konferans"
+      ]
+    },
+    {
+      "question_id": "os-dev-011",
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 4,
+      "top_ids": [
+        "uzaktan/gun-sayisi",
+        "izin/yillik-hak",
+        "izin/devir",
+        "egitim-izni/sinav-izni",
+        "hastalik/ucret",
+        "bordro/odeme-gunu",
+        "hastalik/rapor-bildirimi",
+        "yemek/kullanim",
+        "egitim-izni/konferans",
+        "uzaktan/yurtdisi"
+      ]
+    },
+    {
+      "question_id": "os-dev-012",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "masraf/beyan-suresi",
+        "hastalik/rapor-bildirimi",
+        "ekipman/iade",
+        "yan-hak/banka-degisikligi",
+        "ekipman/zimmet",
+        "uzaktan/ekipman",
+        "ise-baslangic/evraklar",
+        "fazla-mesai/karsilik"
+      ]
+    },
+    {
+      "question_id": "os-dev-012",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "masraf/beyan-suresi",
+        "hastalik/rapor-bildirimi",
+        "ekipman/iade",
+        "ise-baslangic/deneme-suresi",
+        "kariyer/terfi",
+        "egitim/basvuru",
+        "izin/devir",
+        "hastalik/ucret",
+        "masraf/belgeler",
+        "fazla-mesai/onay"
+      ]
+    },
+    {
+      "question_id": "os-dev-012",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "masraf/beyan-suresi",
+        "hastalik/rapor-bildirimi",
+        "ekipman/iade",
+        "ise-baslangic/evraklar",
+        "fazla-mesai/karsilik",
+        "ekipman/zimmet",
+        "yan-hak/banka-degisikligi",
+        "uzaktan/ekipman",
+        "ise-baslangic/deneme-suresi",
+        "kariyer/terfi"
+      ]
+    },
+    {
+      "question_id": "os-dev-013",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "yemek/2025/gunluk-tutar",
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "masraf/onay-limitleri",
+        "referans/tutar",
+        "egitim/2025/limit",
+        "egitim/2026/limit",
+        "egitim/uygun-harcamalar"
+      ]
+    },
+    {
+      "question_id": "os-dev-013",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "yemek/2025/gunluk-tutar",
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "masraf/onay-limitleri",
+        "egitim/uygun-harcamalar",
+        "egitim/2026/limit",
+        "referans/tutar",
+        "egitim/2025/limit",
+        "fazla-mesai/karsilik",
+        "masraf/beyan-suresi"
+      ]
+    },
+    {
+      "question_id": "os-dev-013",
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "yemek/2025/gunluk-tutar",
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "masraf/onay-limitleri",
+        "referans/tutar",
+        "egitim/uygun-harcamalar",
+        "egitim/2026/limit",
+        "egitim/2025/limit",
+        "fazla-mesai/karsilik",
+        "masraf/beyan-suresi"
+      ]
+    },
+    {
+      "question_id": "os-dev-014",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 2,
+      "top_ids": [
+        "yan-hak/banka-degisikligi",
+        "bordro/odeme-gunu",
+        "hastalik/ucret",
+        "bordro/erisim",
+        "yemek/kullanim",
+        "ise-baslangic/evraklar",
+        "fazla-mesai/karsilik",
+        "bordro/itiraz",
+        "izin/yillik-hak",
+        "kariyer/terfi"
+      ]
+    },
+    {
+      "question_id": "os-dev-014",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "bordro/odeme-gunu",
+        "yan-hak/banka-degisikligi",
+        "yemek/2025/gunluk-tutar",
+        "yan-hak/banka-promosyonu",
+        "hastalik/ucret",
+        "yemek/2026/gunluk-tutar",
+        "izin/yillik-hak",
+        "egitim/2025/limit",
+        "izin/devir",
+        "masraf/beyan-suresi"
+      ]
+    },
+    {
+      "question_id": "os-dev-014",
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "yan-hak/banka-degisikligi",
+        "bordro/odeme-gunu",
+        "hastalik/ucret",
+        "izin/yillik-hak",
+        "yemek/kullanim",
+        "fazla-mesai/karsilik",
+        "masraf/beyan-suresi",
+        "kariyer/performans-gorusmesi",
+        "ise-baslangic/evraklar",
+        "kariyer/terfi"
+      ]
+    },
+    {
+      "question_id": "clef-dev-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "referral-bonuses/rationale",
+        "referral-bonuses/process",
+        "sourcing-candidates/p2-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "referral-bonuses/rationale",
+        "referral-bonuses/process",
+        "sourcing-candidates/p2-2",
+        "salary-equity/founders",
+        "salary-equity/scope",
+        "salary-equity/rubric",
+        "salary-equity/equity-trade",
+        "salary-equity/equity-grant",
+        "clef-offer-letter/p1-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "referral-bonuses/rationale",
+        "referral-bonuses/process",
+        "sourcing-candidates/p2-2",
+        "salary-equity/founders",
+        "salary-equity/scope",
+        "salary-equity/rubric",
+        "salary-equity/equity-trade",
+        "salary-equity/equity-grant",
+        "clef-offer-letter/p1-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/rubric",
+        "interview-process/p3",
+        "objectives-and-key-results/p3",
+        "policy-changes/p2-2",
+        "vacation-sick/sick-leave",
+        "interview-process/p4",
+        "sabbatical/p2",
+        "product-manifesto/p5",
+        "budgeting/p1",
+        "code-of-conduct-in-the-community/p2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/rubric",
+        "interview-process/p3",
+        "salary-equity/equity-trade",
+        "salary-equity/scope",
+        "salary-equity/founders",
+        "continuing-education/learning-hours",
+        "vacation-sick/sick-leave",
+        "salary-equity/rationale",
+        "objectives-and-key-results/p5-3",
+        "salary-equity/equity-grant"
+      ]
+    },
+    {
+      "question_id": "clef-dev-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/rubric",
+        "interview-process/p3",
+        "vacation-sick/sick-leave",
+        "salary-equity/equity-trade",
+        "interview-process/p4",
+        "interview-process/p2",
+        "sabbatical/p1",
+        "clef-offer-letter/p1-3",
+        "onboarding/p6",
+        "other-protected-absences/p3"
+      ]
+    },
+    {
+      "question_id": "clef-dev-007",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "welcome-to-clef/p4-2",
+        "other-protected-absences/p2",
+        "clef-offer-letter/p1-1",
+        "complaint-policy/p1",
+        "communication-and-transparency/p2-1",
+        "salary-equity/scope",
+        "drug-and-alcohol-policy/p2",
+        "salary-equity/rubric",
+        "salary-equity/rationale",
+        "welcome-to-clef/p1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-007",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave/entitlement",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual",
+        "other-protected-absences/p1",
+        "sabbatical/p3",
+        "vacation-sick/sick-leave",
+        "new-parent-leave/california",
+        "other-protected-absences/p2",
+        "other-protected-absences/p3",
+        "continuing-education/learning-hours"
+      ]
+    },
+    {
+      "question_id": "clef-dev-007",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "other-protected-absences/p2",
+        "new-parent-leave/california",
+        "salary-equity/scope",
+        "vacation-sick/reporting",
+        "complaint-policy/p1",
+        "salary-equity/equity-trade",
+        "drug-and-alcohol-policy/p2",
+        "sabbatical/p1",
+        "working-remotely/responsibilities",
+        "clef-offer-letter/p1-4"
+      ]
+    },
+    {
+      "question_id": "clef-dev-008",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "working-remotely/loss-of-privilege",
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p3",
+        "referral-bonuses/process",
+        "working-remotely/office-accommodation",
+        "sourcing-candidates/p2-1",
+        "sourcing-candidates/p1",
+        "policy-changes/p7-1",
+        "communication-and-transparency/p3-1",
+        "communication-and-transparency/p3-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-008",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": null,
+      "top_ids": [
+        "sabbatical/p3",
+        "continuing-education/learning-hours",
+        "salary-equity/equity-trade",
+        "working-remotely/responsibilities",
+        "working-remotely/loss-of-privilege",
+        "employee-privacy/p8",
+        "working-remotely/coworking-subsidy",
+        "working-remotely/retrospectives",
+        "onboarding/p7",
+        "interview-process/p5"
+      ]
+    },
+    {
+      "question_id": "clef-dev-008",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "working-remotely/loss-of-privilege",
+        "sabbatical/p3",
+        "working-remotely/retrospectives",
+        "interview-process/p5",
+        "handbook-introduction/p2",
+        "acknowledgment-of-receipt/p1-1",
+        "working-remotely/extended-approval",
+        "sourcing-candidates/p2-2",
+        "complaint-policy/p3",
+        "policy-changes/p2-1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-009",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "onboarding/p9",
+        "sourcing-candidates/p2-2",
+        "communication-and-transparency/p2-2",
+        "salary-equity/vesting",
+        "product-manifesto/p3",
+        "product-manifesto/p2",
+        "continuing-education/mentorship",
+        "welcome-to-clef/p5-2",
+        "working-remotely/scope",
+        "onboarding/p2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-009",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": null,
+      "top_ids": [
+        "sabbatical/p3",
+        "sourcing-candidates/p2-2",
+        "holiday-list/p2",
+        "interview-process/p5",
+        "other-protected-absences/p3",
+        "salary-equity/equity-trade",
+        "clef-offer-letter/p1-2",
+        "onboarding/p8",
+        "acknowledgment-of-receipt/p1-2",
+        "vacation-sick/sick-leave"
+      ]
+    },
+    {
+      "question_id": "clef-dev-009",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "sourcing-candidates/p2-2",
+        "holiday-list/p2",
+        "interview-process/p5",
+        "onboarding/p9",
+        "one-on-ones/p4",
+        "new-parent-leave/accrual",
+        "onboarding/p2",
+        "onboarding/p8",
+        "clef-offer-letter/p1-2",
+        "onboarding/p7"
+      ]
+    },
+    {
+      "question_id": "clef-dev-010",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "new-parent-leave/california",
+        "sabbatical/p2",
+        "employee-privacy/p1",
+        "healthcare-and-disability-insurance/p2",
+        "communication-and-transparency/p1",
+        "complaint-policy/p3",
+        "sourcing-candidates/p2-2",
+        "welcome-to-clef/p4-2",
+        "clef-values/p4",
+        "employee-privacy/p2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-010",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/speaker-support",
+        "clef-offer-letter/p1-3",
+        "clef-offer-letter/p1-2",
+        "interview-process/p5",
+        "other-protected-absences/p4",
+        "budgeting/p1",
+        "complaint-policy/p3",
+        "vacation-sick/vacation",
+        "clef-offer-letter/p1-4",
+        "working-remotely/responsibilities"
+      ]
+    },
+    {
+      "question_id": "clef-dev-010",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 8,
+      "top_ids": [
+        "complaint-policy/p3",
+        "healthcare-and-disability-insurance/p2",
+        "budgeting/p1",
+        "welcome-to-clef/p6",
+        "employee-privacy/p2",
+        "new-parent-leave/california",
+        "sourcing-candidates/p2-2",
+        "continuing-education/speaker-support",
+        "employee-privacy/p1",
+        "employee-privacy/p4"
+      ]
+    },
+    {
+      "question_id": "clef-dev-011",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-notice",
+        "effective-meetings/p2-1",
+        "vacation-sick/vacation",
+        "objectives-and-key-results/p5-2",
+        "new-parent-leave/notice",
+        "sabbatical/p2",
+        "onboarding/p6",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-approval",
+        "welcome-to-clef/p4-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-011",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave/notice",
+        "working-remotely/extended-notice",
+        "effective-meetings/p2-1",
+        "interview-process/p4",
+        "vacation-sick/reporting",
+        "other-protected-absences/p3",
+        "sabbatical/p3",
+        "working-remotely/extended-approval",
+        "sabbatical/p2",
+        "onboarding/p6"
+      ]
+    },
+    {
+      "question_id": "clef-dev-011",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-notice",
+        "effective-meetings/p2-1",
+        "new-parent-leave/notice",
+        "sabbatical/p2",
+        "onboarding/p6",
+        "working-remotely/extended-approval",
+        "interview-process/p4",
+        "other-protected-absences/p3",
+        "vacation-sick/vacation",
+        "working-remotely/extended-preparation"
+      ]
+    },
+    {
+      "question_id": "clef-dev-012",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/vacation",
+        "new-parent-leave/accrual",
+        "sabbatical/p3",
+        "new-parent-leave/entitlement",
+        "objectives-and-key-results/p5-2",
+        "vacation-sick/reporting",
+        "other-protected-absences/p3",
+        "clef-offer-letter/p1-2",
+        "sabbatical/p2",
+        "sabbatical/p1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-012",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "vacation-sick/sick-leave",
+        "new-parent-leave/entitlement",
+        "new-parent-leave/accrual",
+        "other-protected-absences/p3",
+        "other-protected-absences/p2",
+        "vacation-sick/reporting",
+        "other-protected-absences/p4",
+        "clef-offer-letter/p1-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-012",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "new-parent-leave/accrual",
+        "new-parent-leave/entitlement",
+        "other-protected-absences/p3",
+        "vacation-sick/reporting",
+        "clef-offer-letter/p1-2",
+        "sabbatical/p1",
+        "other-protected-absences/p2",
+        "sabbatical/p2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-013",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": 3,
+      "top_ids": [
+        "salary-equity/vesting",
+        "working-remotely/extended-definition",
+        "vacation-sick/sick-leave",
+        "working-remotely/extended-approval",
+        "vacation-sick/chronic-illness",
+        "new-parent-leave/accrual",
+        "sabbatical/p3",
+        "vacation-sick/reporting",
+        "working-remotely/retrospectives",
+        "welcome-to-clef/p6"
+      ]
+    },
+    {
+      "question_id": "clef-dev-013",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/chronic-illness",
+        "working-remotely/extended-definition",
+        "vacation-sick/sick-leave",
+        "working-remotely/extended-approval",
+        "vacation-sick/reporting",
+        "working-remotely/loss-of-privilege",
+        "sabbatical/p3",
+        "clef-offer-letter/p1-2",
+        "working-remotely/retrospectives",
+        "acknowledgment-of-receipt/p2-3"
+      ]
+    },
+    {
+      "question_id": "clef-dev-013",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "vacation-sick/chronic-illness",
+        "vacation-sick/sick-leave",
+        "working-remotely/extended-approval",
+        "salary-equity/vesting",
+        "vacation-sick/reporting",
+        "sabbatical/p3",
+        "working-remotely/retrospectives",
+        "clef-offer-letter/p1-2",
+        "welcome-to-clef/p6"
+      ]
+    },
+    {
+      "question_id": "clef-dev-014",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/reporting",
+        "sabbatical/p3",
+        "vacation-sick/sick-leave",
+        "new-parent-leave/accrual",
+        "vacation-sick/chronic-illness",
+        "vacation-sick/vacation",
+        "sabbatical/p1",
+        "other-protected-absences/p1",
+        "new-parent-leave/entitlement",
+        "acknowledgment-of-receipt/p2-3"
+      ]
+    },
+    {
+      "question_id": "clef-dev-014",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "vacation-sick/sick-leave",
+        "sabbatical/p3",
+        "vacation-sick/vacation",
+        "vacation-sick/reporting",
+        "new-parent-leave/accrual",
+        "vacation-sick/chronic-illness",
+        "other-protected-absences/p1",
+        "other-protected-absences/p3",
+        "new-parent-leave/entitlement",
+        "continuing-education/learning-hours"
+      ]
+    },
+    {
+      "question_id": "clef-dev-014",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 3,
+      "top_ids": [
+        "vacation-sick/sick-leave",
+        "sabbatical/p3",
+        "vacation-sick/reporting",
+        "vacation-sick/vacation",
+        "new-parent-leave/accrual",
+        "vacation-sick/chronic-illness",
+        "other-protected-absences/p1",
+        "new-parent-leave/entitlement",
+        "sabbatical/p1",
+        "acknowledgment-of-receipt/p2-3"
+      ]
+    }
+  ]
+}

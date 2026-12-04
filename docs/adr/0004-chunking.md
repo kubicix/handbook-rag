@@ -34,13 +34,21 @@ beside them). Intervals are 95% Wilson.
 Hybrid Hit@3, paired by question (`handbook-rag eval compare`): clause only 1, fixed only
 3, same 24. Net wins: fixed +2.
 
+After the embedding decision (ADR 0005), the chunker comparison was repeated with
+`embeddinggemma:300m` before the test set (`m2-dev-gemma-clause.json`,
+`m2-dev-gemma-fixed.json`): hybrid Hit@3 clause 20/28 [52.9%, 84.7%], fixed 18/28
+[45.8%, 79.3%]; paired clause only 3, fixed only 1, same 24; net wins clause +2. Not
+separated either way.
+
 ## Decision
 
-Not separated (net 2 < 3). The `clause` chunker stays the default.
+Not separated (net 2 < 3 with `bge-m3:567m`, and net 2 the other way with
+`embeddinggemma:300m`). The `clause` chunker stays the default.
 
 ## What was not separated
 
-- Hybrid Hit@3 favours `fixed` by two questions. That is inside the noise the rule allows
+- With `bge-m3:567m`, hybrid Hit@3 favours `fixed` by two questions; with
+  `embeddinggemma:300m`, `clause` by two. Both are inside the noise the rule allows
   for at n = 28.
 - Dense Hit@1 favours `fixed` more clearly (21/28 against 16/28). The rule is stated on
   hybrid Hit@3, so this does not change the decision; it is published in the results

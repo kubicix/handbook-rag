@@ -57,6 +57,16 @@ Candidate depth (`bge-m3:567m`, clause, depth 10; files `m2-dev-bge-clause-cd10.
 | 20 | 20/28 [52.9%, 84.7%] | 0.615 | 26/28 | — |
 | 50 | 20/28 [52.9%, 84.7%] | 0.598 | 23/28 | 0 / 0 / 28 |
 
+Candidate depth for the chosen model (`embeddinggemma:300m`, clause, depth 10; files
+`m2-dev-gemma-clause-cd10.json`, `m2-dev-gemma-clause.json`, `m2-dev-gemma-clause-cd50.json`),
+run after the model decision and before the test set:
+
+| candidate depth | hybrid Hit@3 | hybrid MRR@10 | hybrid Hit@10 | paired vs 20 (only 20 / only other / same) |
+|---:|---|---:|---|---|
+| 10 | 22/28 [60.5%, 89.8%] | 0.562 | 26/28 | 0 / 2 / 26 |
+| 20 | 20/28 [52.9%, 84.7%] | 0.554 | 25/28 | — |
+| 50 | 20/28 [52.9%, 84.7%] | 0.544 | 24/28 | 0 / 0 / 28 |
+
 Hybrid recall at context size, from the hybrid ranks of the depth-10 runs (fusion does
 not depend on how many fused hits are kept; the separate `--depth 3/5/8` runs for
 `bge-m3:567m` give the same counts: 20, 23, 25):
@@ -70,10 +80,11 @@ not depend on how many fused hits are kept; the separate `--depth 3/5/8` runs fo
 
 1. **Embedding model: `embeddinggemma:300m`.** Not separated from `bge-m3:567m` (net 0;
    identical hybrid Hit@3 on every question), so the rule keeps the smaller model. It
-   halves the download and the index vectors (768 against 1024 dimensions). The default
+   halves the download (621 MB against 1.2 GB) and uses 768-dimension vectors against
+   1024. The default
    `EMBED_MODEL` changes in `config.py`, `.env.example` and `compose.yaml`.
-2. **Candidate depth: 20.** Depth 10 wins two questions, depth 50 none; neither reaches
-   3 net wins, so the starting value stays.
+2. **Candidate depth: 20.** With either model, depth 10 wins two questions and depth 50
+   none; neither reaches 3 net wins, so the starting value stays.
 3. **`K_CONTEXT`: 5.** For the chosen model, recall rises by 3 questions from 3 to 5 and
    by 1 from 5 to 8, so 5 is where it stops improving by more than one question. For
    `bge-m3:567m` the same rule would give 8 (5 to 8 adds 2). The default was already 5.
