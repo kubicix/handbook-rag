@@ -130,6 +130,7 @@ def retrieval_command(args: argparse.Namespace) -> int:
         return 2
     if "data_dir" not in settings.model_fields_set:
         settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
+    args.chunker = args.chunker or settings.chunker
     try:
         report = asyncio.run(_retrieval_report(args, repo, settings))
     except SearchUnavailable as error:
@@ -224,7 +225,9 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_cmd = commands.add_parser("ingest", help="Build the passage index for one language.")
     ingest_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
-    ingest_cmd.add_argument("--chunker", choices=CHUNKERS, default="clause")
+    ingest_cmd.add_argument(
+        "--chunker", choices=CHUNKERS, default=None, help="Default: the CHUNKER setting."
+    )
     ingest_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
     corpus_cmd = commands.add_parser("corpus", help="Check and describe the corpus.")
     corpus_commands = corpus_cmd.add_subparsers(dest="corpus_command", required=True)
@@ -248,7 +251,9 @@ def main(argv: list[str] | None = None) -> int:
     retrieval_cmd.add_argument("--split", choices=("dev", "test"), required=True)
     retrieval_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
     retrieval_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
-    retrieval_cmd.add_argument("--chunker", choices=CHUNKERS, default="clause")
+    retrieval_cmd.add_argument(
+        "--chunker", choices=CHUNKERS, default=None, help="Default: the CHUNKER setting."
+    )
     retrieval_cmd.add_argument(
         "--depth", type=_positive_int, default=10, help="Hits kept per method."
     )
@@ -294,7 +299,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         print(corpus_stats_md(settings.data_dir))
         return 0
-    count = asyncio.run(ingest(settings, lang=args.lang, chunker=args.chunker))
+    chunker = args.chunker or settings.chunker
+    count = asyncio.run(ingest(settings, lang=args.lang, chunker=chunker))
     print(f"Indexed {count} passages.")
     return 0
 

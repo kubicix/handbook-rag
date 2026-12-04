@@ -19,7 +19,7 @@ until curl -fsS -o /dev/null "$BASE_URL/api/health/ready" 2>/dev/null; do
 done
 
 echo "Ingesting the sample collection"
-docker compose exec -T api handbook-rag ingest --lang tr --chunker clause \
+docker compose exec -T api handbook-rag ingest --lang tr --chunker fixed \
   || fail "ingest returned a non-zero exit code"
 
 echo "Asking the sample question"

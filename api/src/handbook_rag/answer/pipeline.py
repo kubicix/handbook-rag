@@ -39,6 +39,7 @@ class AnswerPipeline:
             query=req.question,
             method="bm25",
             top_n=self._settings.k_context,
+            chunker=self._settings.chunker,
         )
         timings["retrieve"] = _elapsed_ms(start)
 

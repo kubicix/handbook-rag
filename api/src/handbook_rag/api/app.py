@@ -120,6 +120,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             query=req.question,
             top_n=req.top_n,
             as_of=req.as_of,
+            chunker=settings.chunker,
         )
         total = (time.perf_counter() - started) * 1000
         # The three rankings come from one embedding call and two concurrent engine queries,

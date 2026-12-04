@@ -44,7 +44,8 @@ async def test_ask_returns_cited_answer(client: AsyncClient) -> None:
     assert r.status_code == 200 and body["kind"] == "answer"
     assert [c["clause_id"] for c in body["citations"]] == ["bordro/erisim"]
     # Real corpus, stub ranking: not a retrieval claim; only checks the passage is wired in.
-    assert ["bordro/erisim"] in [p["clause_ids"] for p in body["passages"]]
+    # A fixed window can span several clauses, so the clause is looked for inside each passage.
+    assert "bordro/erisim" in {c for p in body["passages"] for c in p["clause_ids"]}
     assert (
         body["model"] == "stub"
         and body["prompt_version"] == "p0"
@@ -78,14 +79,14 @@ async def test_missing_index_is_503_search_unavailable(
 ) -> None:
     es, _ = indexed
     settings = stub_settings(es_url)
-    await es.indices.delete(index="hb-tr-clause-stub64", ignore_unavailable=True)
+    await es.indices.delete(index="hb-tr-fixed-stub64", ignore_unavailable=True)
     try:
         async with AsyncClient(
             transport=ASGITransport(create_app(settings)), base_url="http://t"
         ) as c:
             r = await c.post("/api/ask", json={"collection_id": "ornek-sirket", "question": "x"})
     finally:
-        await ingest(settings, lang="tr", chunker="clause")  # restore the shared index
+        await ingest(settings, lang="tr", chunker="fixed")  # restore the shared index
     assert r.status_code == 503 and r.json()["code"] == "search_unavailable"
     assert "retry-after" in r.headers
 

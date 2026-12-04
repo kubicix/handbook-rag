@@ -12,7 +12,7 @@ CLI and an evaluation CLI over the same search and answer services. Elasticsearc
 holds BM25 and dense-vector indices; rank fusion and all answer validation run in
 application code. An Angular page is the demo client.
 
-**Tech stack:** Python 3.13, FastAPI, Elasticsearch 9.5, Ollama (`embeddinggemma`,
+**Tech stack:** Python 3.13, FastAPI, Elasticsearch 9.5, Ollama (`bge-m3`,
 `gemma4:12b`), Angular 22, Playwright, Docker Compose, GitHub Actions, OpenTelemetry.
 
 **Spec:** [docs/design.md](design.md). Read it before any milestone; section 9 holds
