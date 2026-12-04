@@ -10,7 +10,7 @@ translation_status: original
 
 ## Deneme süresi {#ise-baslangic/deneme-suresi}
 
-Yeni çalışanlar için deneme süresi 45 takvim günüdür. Bu süre içinde yönetici, çalışanla 15. gün ve 40. gün birer ara görüşme yapar. Deneme süresinin sonunda değerlendirme sonucu çalışana yazılı olarak bildirilir.
+Yeni çalışanlar için deneme süresi 45 takvim günüdür. Bu süre içinde yönetici, çalışanla 15. ve 40. günlerde birer ara görüşme yapar. Deneme süresinin sonunda değerlendirme sonucu çalışana yazılı olarak bildirilir.
 
 ## İşe giriş evrakları {#ise-baslangic/evraklar}
 

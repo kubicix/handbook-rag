@@ -12,13 +12,13 @@ clauses:
     valid_from: 2025-01-01
     valid_to: 2025-12-31
     validity_basis: çalışılan gün
-    basis_question: Yemek kartı tutarını sorduğunuz gün hangi tarihte çalışıldı?
+    basis_question: Hangi tarihte çalıştığınız gün için soruyorsunuz?
   yemek/2026/gunluk-tutar:
     family: yemek/gunluk-tutar
     version: "2026"
     valid_from: 2026-01-01
     validity_basis: çalışılan gün
-    basis_question: Yemek kartı tutarını sorduğunuz gün hangi tarihte çalışıldı?
+    basis_question: Hangi tarihte çalıştığınız gün için soruyorsunuz?
 ---
 Örnek Şirket · kurgusal politika
 

@@ -32,7 +32,7 @@ clauses:
 
 ## Başvuru {#egitim/basvuru}
 
-Eğitim desteği başvurusu Çalışan Portalı → Taleplerim → Eğitim Desteği yolundan, harcama belgesi eklenerek yapılır. Başvuru, harcama tarihinden itibaren 60 gün içinde açılmalıdır; bu süre yıl sonunu aşabilir. Hangi yılın üst sınırının uygulanacağını başvuru tarihi değil harcama tarihi belirler. Başvuruyu önce yönetici, sonra İK onaylar.
+Eğitim desteği başvurusu Çalışan Portalı → Taleplerim → Eğitim Desteği yolundan, harcama belgesi eklenerek yapılır. Başvuru, harcama tarihinden itibaren 60 gün içinde açılmalıdır; bu süre yıl sonunu aşabilir. Hangi yılın üst sınırının uygulanacağını başvuru tarihi değil harcama tarihi belirler. Başvuruyu önce yönetici, sonra İK onaylar. Eğitim desteği masraf beyanından ayrı bir taleptir; masraf onay basamakları uygulanmaz.
 
 ## Uygun harcamalar {#egitim/uygun-harcamalar}
 
