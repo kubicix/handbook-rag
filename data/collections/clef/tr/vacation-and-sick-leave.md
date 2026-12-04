@@ -9,7 +9,7 @@ translation_of: "Benefits and Perks/Vacation and Sick Leave.md"
 ---
 ## Yıllık izin {#vacation-sick/vacation}
 
-İzin kullanmak ve dinlenmek, Clef'te en iyi işinizi çıkarabilmeniz için çok önemlidir. Bu nedenle Clef, kabul edilen [Resmî Tatil Listesi](https://github.com/clef/handbook/blob/master/Benefits%20and%20Perks/Holiday%20List.md) dışında her yıl 3 hafta (15 gün) ücretli yıllık izin verir; bu izin her çalışma ayı için 1,25 gün olarak birikir. Çalışanlar izinlerini planlamalı, ekibin geri kalanına haber vermeli ve izni en az bir hafta önceden ortak iş takvimine eklemelidir.
+İzin kullanmak ve dinlenmek, Clef'te en iyi işinizi çıkarabilmeniz için çok önemlidir. Bu nedenle Clef, kabul edilen [Tatil Listesi](https://github.com/clef/handbook/blob/master/Benefits%20and%20Perks/Holiday%20List.md)'ne ek olarak her yıl 3 hafta (15 gün) ücretli yıllık izin verir; bu izin her çalışma ayı için 1,25 gün olarak birikir. Çalışanlar izinlerini en az bir hafta önceden planlamalı, ekibin geri kalanına haber vermeli ve ortak iş takvimine eklemelidir.
 
 ## Hastalık izni {#vacation-sick/sick-leave}
 
