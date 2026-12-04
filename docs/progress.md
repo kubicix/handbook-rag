@@ -2,6 +2,9 @@
 
 - M0 Task 1: scaffold, settings and ADR 0000 (api package, `Settings`, verified versions).
 - M0 Task 3: Elasticsearch mappings, Turkish `tr_policy` and `tr_folded` analyzers, integration fixtures.
+- M0 Task 4: walking skeleton from the fixture corpus through the ingest CLI, BM25 search and the
+  answer pipeline to `POST /api/ask` (stub mode); readiness checks Elasticsearch and, with
+  `openai_compat`, the model endpoint, but not the index.
 
 ## Notes for ADR 0002
 
