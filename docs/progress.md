@@ -11,6 +11,12 @@
 - M0 Task 5: Dockerfile, Compose stack, smoke scripts and CI; stub and live smoke runs passed
   ([results](results/M0-skeleton.md)).
 
+- M1: corpus loader, validator and `corpus stats`; Clef handbook imported, 6 translations reviewed.
+- M1: Örnek Şirket documents and catalogue, 14 documents with 38 clauses.
+- M1: dev and test question sets (32 and 96) with validators, and `eval/README.md` matching rules.
+- M1 Task 7: test set frozen by hash (manifest version 1), guard test in CI, ADR 0008
+  ([results](results/M1-corpus.md)).
+
 ## Deferred from M0
 
 - Readiness does not check the index yet (design section 9 names it). When M3 adds the
@@ -24,12 +30,14 @@
   answer-kind rules and a test of the fallback path arrive with validation.
 - M3: the model clients own `httpx` clients without `aclose()`, and the 60-second timeout
   applies per phase, not as a total deadline.
-- M1 Task 1: add `*.sh text eol=lf` and `*.ps1 text eol=lf` to `.gitattributes`; on a
-  Windows clone with `core.autocrlf=true`, `scripts/smoke.sh` would otherwise check out
-  with CRLF and fail in bash.
-- M1 Task 1: the loader does not yet check `translation_status` or that the front-matter
-  `lang` matches the directory.
 - M2: the English mapping has not been created against Elasticsearch yet.
+
+## Deferred from M1
+
+- M3: `must_include` applies to `answer` responses for questions whose `expected_kinds` are
+  `answer` and `clarify`.
+- M3: numeric grounding must accept numbers that the answer echoes from the question.
+- M3: the matching conventions in `eval/README.md` are a spec the scorer must implement.
 
 ## Notes for ADR 0002
 

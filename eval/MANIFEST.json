@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "version": 1,
+      "date": "2026-12-04",
+      "test_sha256": "83dfde531cb9d78a1637a9fc8faeed47d32cb400ba5e35b1875a40b7b2051558",
+      "dev_sha256": "21df50be3e9e9446c9c486118f17ae667b47208ff30dc06ebf35a0eff21ba19d",
+      "corpus_tree_sha256": "75577e1ec696e9ded2992b1a5d4918f61d32f835ffd83d651b6e2042b1b9c2b4",
+      "reason": "initial freeze after owner review (O3) and an independent pre-freeze audit",
+      "approved_by": "Kubilay Birer (read both sets; pre-freeze audit delegated to Claude)"
+    }
+  ]
+}

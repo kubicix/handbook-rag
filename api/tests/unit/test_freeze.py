@@ -12,6 +12,8 @@ from handbook_rag.eval.freeze import (
     freeze,
 )
 
+REPO = Path(__file__).resolve().parents[3]
+
 
 @pytest.fixture
 def tmp_repo(tmp_path: Path) -> Path:
@@ -136,3 +138,7 @@ def test_cli_freeze_then_check_frozen(tmp_repo: Path, capsys: pytest.CaptureFixt
     assert json.loads(capsys.readouterr().out)["version"] == 1
     assert main(["eval", "check-frozen", *repo]) == 0
     assert capsys.readouterr().out.strip() == "OK"
+
+
+def test_repository_is_frozen() -> None:
+    assert check_frozen(REPO) == []
