@@ -6,7 +6,7 @@ from typing import Any, Literal, cast
 
 import yaml
 
-from handbook_rag.corpus.model import Clause, CollectionInfo, Passage
+from handbook_rag.corpus.model import Clause, CollectionInfo
 
 CLAUSE_HEADING = re.compile(r"^## (?P<heading>.+?) \{#(?P<id>[a-z0-9/_-]+)\}\s*$")
 FRONT_MATTER_FENCE = "---\n"
@@ -406,21 +406,3 @@ def corpus_stats(root: Path) -> list[dict[str, Any]]:
                         }
                     )
     return rows
-
-
-def chunk(clauses: list[Clause], chunker: Literal["clause", "fixed"]) -> list[Passage]:
-    """Turn clauses into passages. Only the clause chunker exists in M0."""
-    if chunker != "clause":
-        raise NotImplementedError(f"chunker {chunker!r} is not implemented yet")
-    return [
-        Passage(
-            passage_id=c.clause_id,
-            clause_ids=(c.clause_id,),
-            chunker="clause",
-            indexed_text=f"{c.doc_title}\n{c.heading}\n{c.text}",
-            clause=c,
-            start=c.start,
-            end=c.end,
-        )
-        for c in clauses
-    ]

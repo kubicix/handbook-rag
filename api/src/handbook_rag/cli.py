@@ -5,8 +5,9 @@ from pathlib import Path
 from typing import Literal, cast
 
 from handbook_rag.config import Settings, get_settings
+from handbook_rag.corpus.chunking import chunk
 from handbook_rag.corpus.clef_import import import_clef
-from handbook_rag.corpus.loader import chunk, collection_ids, corpus_stats, load_collection
+from handbook_rag.corpus.loader import collection_ids, corpus_stats, load_collection
 from handbook_rag.corpus.model import Clause
 from handbook_rag.corpus.validate import validate_collection
 from handbook_rag.index.es import make_es

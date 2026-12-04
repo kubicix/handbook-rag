@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from handbook_rag.corpus.loader import chunk, load_collection
+from handbook_rag.corpus.chunking import chunk
+from handbook_rag.corpus.loader import load_collection
 
 FIXTURES = Path(__file__).parents[1] / "fixtures"
 
