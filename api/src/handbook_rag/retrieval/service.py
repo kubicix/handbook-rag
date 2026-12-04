@@ -1,3 +1,4 @@
+import asyncio
 from datetime import date
 from typing import Any, Literal
 
@@ -7,6 +8,8 @@ from pydantic import BaseModel
 from handbook_rag.config import Settings
 from handbook_rag.index.mappings import index_name
 from handbook_rag.llm.client import Embedder
+from handbook_rag.retrieval.filters import build_filters
+from handbook_rag.retrieval.fusion import rrf_fuse
 
 Method = Literal["bm25", "dense", "hybrid"]
 
@@ -49,26 +52,104 @@ class SearchService:
         lang: str = "tr",
         chunker: str = "clause",
     ) -> list[Hit]:
-        if method != "bm25":
-            raise NotImplementedError(f"search method {method!r} is not implemented yet")
-        if as_of is not None or restrict_clause_ids is not None:
-            raise NotImplementedError("as_of and restrict_clause_ids filters are not implemented")
-        es_query: dict[str, Any] = {
-            "bool": {
-                "filter": [{"term": {"collection_id": collection_id}}],
-                "must": [{"multi_match": {"query": query, "fields": ["text", "text.folded"]}}],
+        filters = build_filters(collection_id, as_of, restrict_clause_ids)
+        name = index_name(lang, chunker, self._embedder.slug)
+        depth = self._settings.candidate_depth
+        if method == "bm25":
+            return await self._bm25(name, filters, query, top_n, restrict_clause_ids)
+        vector = (await self._embedder.embed([query]))[0]
+        if method == "dense":
+            return await self._dense(name, filters, vector, top_n)
+        bm25, dense = await asyncio.gather(
+            self._bm25(name, filters, query, depth, restrict_clause_ids),
+            self._dense(name, filters, vector, depth),
+        )
+        return _fuse(bm25, dense, top_n)
+
+    async def search_all(
+        self,
+        *,
+        collection_id: str,
+        query: str,
+        top_n: int = 3,
+        as_of: date | None = None,
+        restrict_clause_ids: list[str] | None = None,
+        lang: str = "tr",
+        chunker: str = "clause",
+    ) -> dict[Method, list[Hit]]:
+        """All three methods for one query: embeds once, runs both engine queries concurrently."""
+        filters = build_filters(collection_id, as_of, restrict_clause_ids)
+        name = index_name(lang, chunker, self._embedder.slug)
+        depth = max(top_n, self._settings.candidate_depth)
+        vector = (await self._embedder.embed([query]))[0]
+        bm25, dense = await asyncio.gather(
+            self._bm25(name, filters, query, depth, restrict_clause_ids),
+            self._dense(name, filters, vector, depth),
+        )
+        hybrid_bm25, hybrid_dense = (
+            bm25[: self._settings.candidate_depth],
+            dense[: self._settings.candidate_depth],
+        )
+        return {
+            "bm25": bm25[:top_n],
+            "dense": dense[:top_n],
+            "hybrid": _fuse(hybrid_bm25, hybrid_dense, top_n),
+        }
+
+    async def _bm25(
+        self,
+        index: str,
+        filters: list[dict[str, Any]],
+        query: str,
+        size: int,
+        restrict_clause_ids: list[str] | None,
+    ) -> list[Hit]:
+        match = {
+            "multi_match": {
+                "query": query,
+                "fields": ["text", "text.folded"],
+                "type": "most_fields",
             }
         }
-        name = index_name(lang, chunker, self._embedder.slug)
+        # Restricted passages are chosen by the user, so they are returned even without a
+        # lexical match; matching ones rank first.
+        clause = "should" if restrict_clause_ids is not None else "must"
+        es_query: dict[str, Any] = {"bool": {"filter": filters, clause: [match]}}
+        return await self._run(index, size, query=es_query)
+
+    async def _dense(
+        self, index: str, filters: list[dict[str, Any]], vector: list[float], size: int
+    ) -> list[Hit]:
+        knn = {
+            "field": "embedding",
+            "query_vector": vector,
+            "k": size,
+            "num_candidates": max(100, 5 * size),
+            "filter": filters,
+        }
+        return await self._run(index, size, knn=knn)
+
+    async def _run(self, index: str, size: int, **body: Any) -> list[Hit]:
         try:
             resp = await self._es.search(
-                index=name, query=es_query, size=top_n, source_excludes=["embedding"]
+                index=index, size=size, source_excludes=["embedding"], **body
             )
         except NotFoundError as exc:
-            raise SearchUnavailable(f"index {name} does not exist; run ingest") from exc
+            raise SearchUnavailable(f"index {index} does not exist; run ingest") from exc
         except TransportError as exc:
             raise SearchUnavailable(f"Elasticsearch is unreachable: {exc}") from exc
         return [_hit(rank, raw) for rank, raw in enumerate(resp["hits"]["hits"], start=1)]
+
+
+def _fuse(bm25: list[Hit], dense: list[Hit], top_n: int) -> list[Hit]:
+    by_id = {h.passage_id: h for h in [*dense, *bm25]}
+    # With restrict_clause_ids set, the BM25 list also holds restricted passages without a
+    # lexical match (zero score, see _bm25); their ranks still earn RRF credit here.
+    fused = rrf_fuse([[h.passage_id for h in bm25], [h.passage_id for h in dense]])[:top_n]
+    return [
+        by_id[pid].model_copy(update={"rank": rank, "score": score})
+        for rank, (pid, score) in enumerate(fused, start=1)
+    ]
 
 
 def _hit(rank: int, raw: dict[str, Any]) -> Hit:

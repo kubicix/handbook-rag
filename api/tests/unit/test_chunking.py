@@ -87,3 +87,30 @@ def test_window_clause_ids_follow_the_fifty_character_rule():
     # Clause 3 (60 chars) is cut by windows 200-300 (36) and 300-324 (24): reachable by none.
     assert all("d/3" not in p.clause_ids for p in passages)
     assert [p.passage_id for p in passages] == ["d#f0", "d#f1", "d#f2"]
+
+
+def _interval(c: Clause) -> tuple[object, object, object]:
+    return (c.version, c.valid_from, c.valid_to)
+
+
+def test_fixed_windows_never_mix_validity_intervals():
+    clauses = load_collection(
+        Path(__file__).parents[1] / "fixtures" / "versions", "ornek-sirket", "tr"
+    )
+    by_id = {c.clause_id: c for c in clauses}
+    passages = chunk(clauses, "fixed")
+    for p in passages:
+        assert {_interval(by_id[cid]) for cid in p.clause_ids} == {_interval(p.clause)}
+    # The 2026 clause is reachable through a window stamped with the 2026 interval.
+    assert any("egitim/2026/limit" in p.clause_ids and p.clause.version == "2026" for p in passages)
+    ids = [p.passage_id for p in passages]
+    assert len(set(ids)) == len(ids)
+    assert all(pid.startswith("egitim#f") for pid in ids)
+
+
+def test_fixed_windows_never_mix_validity_intervals_in_the_real_corpus():
+    for cid in ("clef", "ornek-sirket"):
+        clauses = load_collection(DATA, cid, "tr")
+        by_id = {c.clause_id: c for c in clauses}
+        for p in chunk(clauses, "fixed"):
+            assert {_interval(by_id[c]) for c in p.clause_ids} == {_interval(p.clause)}

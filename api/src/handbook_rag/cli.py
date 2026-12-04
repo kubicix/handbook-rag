@@ -3,40 +3,26 @@ import asyncio
 import json
 import sys
 from pathlib import Path
-from typing import Literal, cast
 
 from handbook_rag.config import Settings, get_settings
-from handbook_rag.corpus.chunking import chunk
 from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import collection_ids, corpus_stats, load_collection
-from handbook_rag.corpus.model import Clause
 from handbook_rag.corpus.validate import validate_collection
+from handbook_rag.eval.compare import CompareResult, compare_runs
+from handbook_rag.eval.dataset import load_questions
 from handbook_rag.eval.freeze import check_frozen, freeze
+from handbook_rag.eval.report import render_retrieval_markdown
+from handbook_rag.eval.retrieval_eval import (
+    RetrievalReport,
+    load_report,
+    run_retrieval_eval,
+    select_cross_lingual,
+)
+from handbook_rag.eval.runinfo import collect_run_info, git_state
 from handbook_rag.index.es import make_es
-from handbook_rag.index.indexer import build_index
-from handbook_rag.index.mappings import index_name
+from handbook_rag.index.indexer import CHUNKERS, ingest
 from handbook_rag.llm.factory import make_clients
-
-CHUNKERS = ("clause", "fixed")
-
-
-def _load_all(data_dir: Path, lang: str) -> list[Clause]:
-    """Load every collection under data_dir that has a directory for the language."""
-    collections = sorted(p.name for p in data_dir.iterdir() if (p / lang).is_dir())
-    return [c for cid in collections for c in load_collection(data_dir, cid, lang)]
-
-
-async def ingest(settings: Settings, *, lang: str = "tr", chunker: str = "clause") -> int:
-    """Index every collection of one language into one index; return the passage count."""
-    if chunker not in CHUNKERS:
-        raise ValueError(f"unknown chunker {chunker!r}")
-    _, embedder = make_clients(settings)
-    passages = chunk(_load_all(settings.data_dir, lang), cast(Literal["clause", "fixed"], chunker))
-    es = make_es(settings)
-    try:
-        return await build_index(es, embedder, passages, index_name(lang, chunker, embedder.slug))
-    finally:
-        await es.close()
+from handbook_rag.retrieval.service import SearchService, SearchUnavailable
 
 
 def corpus_validate(data_dir: Path) -> int:
@@ -81,8 +67,158 @@ def find_repo_root() -> Path | None:
     return None
 
 
+TEST_RUNS = "eval/TEST_RUNS.md"
+METHODS = ("bm25", "dense", "hybrid")
+
+
+async def _retrieval_report(
+    args: argparse.Namespace, repo: Path, settings: Settings
+) -> RetrievalReport:
+    questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
+    scored = [q for q in questions if q.gold_clause_ids]
+    skipped = 0
+    if args.index_lang != args.lang:
+        english = {c.clause_id for c in load_collection(settings.data_dir, "clef", args.index_lang)}
+        scored, skipped = select_cross_lingual(scored, english)
+    es = make_es(settings)
+    try:
+        search = SearchService(es, make_clients(settings)[1], settings)
+        info = await collect_run_info(settings, args.split, repo=repo)
+        rows = await run_retrieval_eval(
+            search,
+            scored,
+            methods=METHODS,
+            lang=args.index_lang,
+            chunker=args.chunker,
+            depth=args.depth,
+        )
+    finally:
+        await es.close()
+    config = {
+        "lang": args.lang,
+        "index_lang": args.index_lang,
+        "chunker": args.chunker,
+        "depth": args.depth,
+        "candidate_depth": settings.candidate_depth,
+        "methods": list(METHODS),
+        "questions in split": len(questions),
+        "questions scored (with gold clauses)": len(scored),
+        "questions skipped (gold not in the English set)": skipped,
+    }
+    return RetrievalReport(info=info, config=config, rows=rows)
+
+
+def _final_refusals(repo: Path) -> list[str]:
+    """Reasons a --final run may not start: unfrozen sets or corpus, or a dirty tree."""
+    messages = check_frozen(repo)
+    if git_state(repo)[1]:
+        messages.append("working tree has uncommitted changes to tracked files; commit them first")
+    return messages
+
+
+def _out_label(out: Path, repo: Path) -> str:
+    """Results path for TEST_RUNS.md: relative to the repository root when inside it."""
+    resolved = out.resolve()
+    try:
+        return resolved.relative_to(repo.resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
+def retrieval_command(args: argparse.Namespace) -> int:
+    """Run `eval retrieval`; a test-split run needs --final and is logged in TEST_RUNS.md."""
+    if args.split == "test" and not args.final:
+        print("test split needs --final and a line in eval/TEST_RUNS.md", file=sys.stderr)
+        return 2
+    if args.final and args.split != "test":
+        print("--final is only for --split test; a dev run is not logged", file=sys.stderr)
+        return 2
+    settings = get_settings()
+    if settings.llm_provider == "stub":
+        print("stub mode cannot measure retrieval; unset LLM_PROVIDER=stub", file=sys.stderr)
+        return 2
+    repo = args.repo if args.repo is not None else find_repo_root()
+    if repo is None:
+        raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
+    refusals = _final_refusals(repo) if args.final else []
+    if refusals:
+        print(*refusals, sep="\n", file=sys.stderr)
+        return 2
+    if "data_dir" not in settings.model_fields_set:
+        settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
+    args.chunker = args.chunker or settings.chunker
+    args.index_lang = args.index_lang or args.lang
+    try:
+        report = asyncio.run(_retrieval_report(args, repo, settings))
+    except SearchUnavailable as error:
+        raise SystemExit(str(error)) from error
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(report.model_dump_json(indent=2), encoding="utf-8", newline="\n")
+    if args.final:
+        info = report.info
+        out = _out_label(args.out, repo)
+        line = f"| {info.date} | {info.commit} | retrieval | {out} |"
+        with (repo / TEST_RUNS).open("a", encoding="utf-8", newline="\n") as log:
+            log.write(line + "\n")
+    print(f"wrote {args.out}")
+    return 0
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"must be at least 1, got {value}")
+    return value
+
+
+def _run_line(label: str, path: Path, report: RetrievalReport) -> str:
+    config = report.config
+    parts = [f"{key}: {config[key]}" for key in ("lang", "chunker", "depth", "candidate_depth")]
+    parts.append(f"embedding: {report.info.embed_model}")
+    return f"- {label}: {path.name} ({', '.join(parts)})"
+
+
+def _compare_markdown(
+    args: argparse.Namespace, a: RetrievalReport, b: RetrievalReport, result: CompareResult
+) -> str:
+    net = (
+        f"a +{result.net}" if result.net > 0 else f"b +{-result.net}" if result.net < 0 else "none"
+    )
+    lines = [
+        f"## Comparison: {result.method}, Hit@{result.k}",
+        "",
+        _run_line("a", args.a, a),
+        _run_line("b", args.b, b),
+        "",
+        f"Hit@{result.k} a: {result.hits_a}/{result.n}, b: {result.hits_b}/{result.n}",
+        f"paired (only a / only b / same): {result.only_a} / {result.only_b} / {result.same}",
+        f"net wins: {net}",
+        f"separated: {'yes' if result.separated else 'no'}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def compare_command(args: argparse.Namespace) -> int:
+    """Run `eval compare`: paired Hit@k counts of two result files; exit 2 when they cannot pair."""
+    try:  # pydantic's ValidationError is a ValueError
+        a, b = load_report(args.a), load_report(args.b)
+        result = compare_runs(a, b, method=args.method, k=args.k)
+    except (OSError, ValueError) as error:
+        print(f"cannot compare: {error}", file=sys.stderr)
+        return 2
+    print(_compare_markdown(args, a, b, result), end="")
+    return 0
+
+
 def eval_command(args: argparse.Namespace) -> int:
-    """Run `eval freeze` or `eval check-frozen` against the repository."""
+    """Run an `eval` subcommand: freeze, check-frozen, retrieval or report."""
+    if args.eval_command == "retrieval":
+        return retrieval_command(args)
+    if args.eval_command == "report":
+        print(render_retrieval_markdown(load_report(args.input)), end="")
+        return 0
+    if args.eval_command == "compare":
+        return compare_command(args)
     repo = args.repo if args.repo is not None else find_repo_root()
     if repo is None:
         raise SystemExit("Repository not found: no directory with eval/ and data/collections/.")
@@ -106,7 +242,9 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_cmd = commands.add_parser("ingest", help="Build the passage index for one language.")
     ingest_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
-    ingest_cmd.add_argument("--chunker", choices=CHUNKERS, default="clause")
+    ingest_cmd.add_argument(
+        "--chunker", choices=CHUNKERS, default=None, help="Default: the CHUNKER setting."
+    )
     ingest_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
     corpus_cmd = commands.add_parser("corpus", help="Check and describe the corpus.")
     corpus_commands = corpus_cmd.add_subparsers(dest="corpus_command", required=True)
@@ -126,6 +264,32 @@ def main(argv: list[str] | None = None) -> int:
     freeze_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
     check_cmd = eval_commands.add_parser("check-frozen", help="Compare with the last entry.")
     check_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
+    retrieval_cmd = eval_commands.add_parser("retrieval", help="Score bm25, dense and hybrid.")
+    retrieval_cmd.add_argument("--split", choices=("dev", "test"), required=True)
+    retrieval_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
+    retrieval_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
+    retrieval_cmd.add_argument(
+        "--index-lang",
+        choices=("tr", "en"),
+        default=None,
+        help="Language of the index searched (default: --lang). With en, Turkish questions "
+        "run on the English index and only Clef questions with English gold are scored.",
+    )
+    retrieval_cmd.add_argument(
+        "--chunker", choices=CHUNKERS, default=None, help="Default: the CHUNKER setting."
+    )
+    retrieval_cmd.add_argument(
+        "--depth", type=_positive_int, default=10, help="Hits kept per method."
+    )
+    retrieval_cmd.add_argument("--out", type=Path, required=True, help="JSON results file.")
+    retrieval_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
+    report_cmd = eval_commands.add_parser("report", help="Render a results file as Markdown.")
+    report_cmd.add_argument("--in", dest="input", type=Path, required=True)
+    compare_cmd = eval_commands.add_parser("compare", help="Pair two results files on Hit@k.")
+    compare_cmd.add_argument("--a", type=Path, required=True, help="First JSON results file.")
+    compare_cmd.add_argument("--b", type=Path, required=True, help="Second JSON results file.")
+    compare_cmd.add_argument("--method", choices=METHODS, default="hybrid")
+    compare_cmd.add_argument("--k", type=_positive_int, default=3)
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:
@@ -159,7 +323,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         print(corpus_stats_md(settings.data_dir))
         return 0
-    count = asyncio.run(ingest(settings, lang=args.lang, chunker=args.chunker))
+    chunker = args.chunker or settings.chunker
+    count = asyncio.run(ingest(settings, lang=args.lang, chunker=chunker))
     print(f"Indexed {count} passages.")
     return 0
 

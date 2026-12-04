@@ -18,7 +18,9 @@ class Settings(BaseSettings):
     embed_model: str = "bge-m3:567m"
     llm_provider: Literal["openai_compat", "stub"] = "openai_compat"
     stub_script: Path | None = None
-    k_context: int = 5
+    k_context: int = 3
+    chunker: Literal["clause", "fixed"] = "fixed"
+    candidate_depth: int = 20
     version_trigger_rank: int = 2
     data_dir: Path = Path("data/collections")
     otel_exporter_otlp_endpoint: str | None = None

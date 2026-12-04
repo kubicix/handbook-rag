@@ -46,7 +46,7 @@ home in the design or is an explicit non-goal.
 | Prompt and context engineering | Versioned prompts, structured output, dev-set iteration log |
 | Docker, CI/CD | Compose as the one command, GitHub Actions |
 | Angular | The demo UI (section 13) |
-| Rerank | Evaluation-only ablation in M2; enters the serving path only if it wins on the dev set (ADR 0012) |
+| Rerank | Planned as an evaluation-only ablation in M2; not run (ADR 0012) |
 | MCP, tool use | M6 (optional): the search service exposed as an MCP server with two tools |
 | Agents, LangChain, LangGraph, LlamaIndex | Non-goal. The pipeline is single-pass and hand-written; ADR 0001 and ADR 0011 give the reasons |
 | Fine-tuning, Kubernetes, cloud deployment | Non-goal for this project |
@@ -80,7 +80,7 @@ records them as ADR 0000 and re-verifies before pinning.
 | Angular | 22.3 | Node `^24.15`; the machine has 24.22.1 |
 | Playwright | 1.65.x | end-to-end tests and scripted screenshots |
 | Ollama | 0.40.x server | the installed client is 0.31.1 and must be updated |
-| Embedding model | `bge-m3:567m` | 1.2 GB; multilingual; dimension read from a probe call, not hard-coded |
+| Embedding model | `bge-m3:567m` (ADR 0005) | 1.2 GB; multilingual; dimension read from a probe call, not hard-coded |
 | Generation model | `gemma4:12b` | already on the owner's disk; fits the 12 GB RTX 4070 SUPER |
 
 Hardware for all published measurements: AMD Ryzen 5 7500F, 32 GB RAM,
@@ -243,14 +243,14 @@ Decisions recorded as ADRs:
 | 0009 | Generation model (result of the M3 comparison) |
 | 0010 | Observability: OpenTelemetry spans, optional Grafana profile |
 | 0011 | Single-pass pipeline, no agent loop; MCP as the integration surface |
-| 0012 | Rerank ablation result |
+| 0012 | Rerank ablation (not run in M2) |
 
 ## 7. Indexing and retrieval
 
 **Passages.** Two chunkers produce passages from clauses. `clause` emits one passage
 per clause, with the document title and heading prepended to the indexed text.
-`fixed` emits windows of 400 characters with 80 overlap over the document body and
-exists for the ablation. Every passage keeps character offsets and the list of
+`fixed` emits windows of 400 characters with 80 overlap over the document body, cut
+so that no window crosses a version boundary, and is the default since ADR 0004 (`CHUNKER`). Every passage keeps character offsets and the list of
 clause IDs it overlaps by at least 50 characters, so both chunkers are scored
 against the same clause-level gold.
 
@@ -287,9 +287,9 @@ and because it keeps the comparison independent of search-engine licence tiers.
 drops versioned passages whose validity interval does not contain the date. With
 `restrict_clause_ids` it keeps only passages of those clauses.
 
-**Measured parameters.** Candidate depth (20), context size (`K_CONTEXT`, start 5,
-candidates 3, 5, 8), chunker and embedding model are chosen on the dev set in M2 and
-recorded in ADRs 0004 and 0005. Until then the starting values above apply.
+**Measured parameters.** Candidate depth (20), context size (`K_CONTEXT`, 3),
+chunker (`fixed`) and embedding model (`bge-m3:567m`) were chosen on the dev set in M2
+and are recorded in ADRs 0004 and 0005.
 
 ## 8. Answer pipeline
 
@@ -442,7 +442,7 @@ Errors use `application/problem+json`. Codes: 422 `invalid_request`, 404
 Configuration (environment, loaded by `pydantic-settings`): `ES_URL`,
 `LLM_BASE_URL` (default `http://ollama:11434/v1`), `LLM_API_KEY`, `LLM_MODEL`,
 `EMBED_BASE_URL`, `EMBED_MODEL`, `LLM_PROVIDER` (`openai_compat` or `stub`),
-`STUB_SCRIPT`, `LLM_TIMEOUT_S`, `K_CONTEXT`, `CANDIDATE_DEPTH`,
+`STUB_SCRIPT`, `LLM_TIMEOUT_S`, `K_CONTEXT`, `CHUNKER`, `CANDIDATE_DEPTH`,
 `VERSION_TRIGGER_RANK`, `DATA_DIR`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
 **Stub mode.** `LLM_PROVIDER=stub` replaces both clients. The stub embedder hashes
@@ -502,7 +502,7 @@ rubric, as supported, partly supported or unsupported.
 
 Experiments: chunker ablation, embedding-model comparison, context size,
 cross-lingual retrieval (Turkish questions against the English originals),
-rerank ablation, generation-model comparison.
+rerank ablation (not run in M2, ADR 0012), generation-model comparison.
 
 ### Rules for published results
 
@@ -594,5 +594,5 @@ README says so.
 | 20 dev and 40 test questions | 32 and 96 | Tighter intervals; still small, and reported as such |
 | Unspecified chunking, embedding and model choices | Decided by dev-set experiments and recorded in ADRs | Choices become evidence |
 | No tracing | OpenTelemetry spans and stage timings | A pipeline that cannot be traced cannot be debugged or measured per stage |
-| No rerank, no MCP | Rerank ablation in M2; optional MCP server in M6 | Rerank is a standard RAG stage worth measuring; MCP lets an agent use the search |
+| No rerank, no MCP | Rerank ablation planned in M2 (not run, ADR 0012); optional MCP server in M6 | Rerank is a standard RAG stage worth measuring; MCP lets an agent use the search |
 | Turkish repository texts | English repository, Turkish corpus and answers | Owner's instruction |

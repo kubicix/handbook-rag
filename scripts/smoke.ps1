@@ -25,7 +25,7 @@ while (-not $ready) {
 }
 
 Write-Host "Ingesting the sample collection"
-docker compose exec -T api handbook-rag ingest --lang tr --chunker clause
+docker compose exec -T api handbook-rag ingest --lang tr --chunker fixed
 if ($LASTEXITCODE -ne 0) { Stop-Smoke "ingest returned exit code $LASTEXITCODE" }
 
 Write-Host "Asking the sample question"

@@ -4,19 +4,21 @@ from handbook_rag.config import Settings
 
 
 def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("ES_URL", "LLM_PROVIDER", "K_CONTEXT", "EMBED_BASE_URL"):
+    for name in ("ES_URL", "LLM_PROVIDER", "K_CONTEXT", "EMBED_BASE_URL", "EMBED_MODEL", "CHUNKER"):
         monkeypatch.delenv(name, raising=False)
     s = Settings(_env_file=None)
     assert s.llm_model == "gemma4:12b" and s.embed_model == "bge-m3:567m"
-    assert s.k_context == 5 and s.version_trigger_rank == 2
+    assert s.k_context == 3 and s.version_trigger_rank == 2
+    assert s.chunker == "fixed" and s.candidate_depth == 20
     assert s.effective_embed_base_url == s.llm_base_url
 
 
 def test_env_override(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "stub")
     monkeypatch.setenv("K_CONTEXT", "8")
+    monkeypatch.setenv("CHUNKER", "clause")
     s = Settings(_env_file=None)
-    assert s.llm_provider == "stub" and s.k_context == 8
+    assert s.llm_provider == "stub" and s.k_context == 8 and s.chunker == "clause"
 
 
 def test_empty_optional_values_are_none(monkeypatch: pytest.MonkeyPatch) -> None:

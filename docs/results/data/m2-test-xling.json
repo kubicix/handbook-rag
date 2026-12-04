@@ -1,0 +1,2187 @@
+{
+  "info": {
+    "date": "2026-12-04",
+    "commit": "2bfb2f59a909f36ad8483238a5778aed23c8a4d3",
+    "dirty": false,
+    "corpus_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+    "questions_sha256": "db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6",
+    "split": "test",
+    "embed_model": "bge-m3:567m",
+    "embed_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "llm_model": "gemma4:12b",
+    "llm_digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "prompt_version": "p0",
+    "hardware": "Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2",
+    "repeats": 1
+  },
+  "config": {
+    "lang": "tr",
+    "index_lang": "en",
+    "chunker": "clause",
+    "depth": 10,
+    "candidate_depth": 20,
+    "methods": [
+      "bm25",
+      "dense",
+      "hybrid"
+    ],
+    "questions in split": 96,
+    "questions scored (with gold clauses)": 40,
+    "questions skipped (gold not in the English set)": 44
+  },
+  "rows": [
+    {
+      "question_id": "clef-test-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-definition",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/extended-notice",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/retrospectives",
+        "vacation-sick/chronic-illness",
+        "working-remotely/responsibilities",
+        "working-remotely/office-accommodation"
+      ]
+    },
+    {
+      "question_id": "clef-test-001",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-definition",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/extended-notice",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/retrospectives",
+        "vacation-sick/chronic-illness",
+        "working-remotely/responsibilities",
+        "working-remotely/office-accommodation"
+      ]
+    },
+    {
+      "question_id": "clef-test-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/founders",
+        "salary-equity/rubric",
+        "budgeting/p1",
+        "salary-equity/scope",
+        "guide-to-your-equity/p4",
+        "continuing-education/learning-budget",
+        "referral-bonuses/bonus",
+        "vacation-sick/reporting",
+        "sourcing-candidates/p2",
+        "continuing-education/speaker-support"
+      ]
+    },
+    {
+      "question_id": "clef-test-002",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/founders",
+        "salary-equity/rubric",
+        "budgeting/p1",
+        "salary-equity/scope",
+        "guide-to-your-equity/p4",
+        "continuing-education/learning-budget",
+        "referral-bonuses/bonus",
+        "vacation-sick/reporting",
+        "sourcing-candidates/p2",
+        "continuing-education/speaker-support"
+      ]
+    },
+    {
+      "question_id": "clef-test-003",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-003",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 3,
+      "top_ids": [
+        "sourcing-candidates/p4",
+        "sourcing-candidates/p2",
+        "referral-bonuses/process",
+        "salary-equity/equity-guide",
+        "sourcing-candidates/p3",
+        "acknowledgment-of-receipt/p2",
+        "clef-offer-letter/p1",
+        "interview-process/p2",
+        "onboarding/p1",
+        "employee-privacy/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-003",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 3,
+      "top_ids": [
+        "sourcing-candidates/p4",
+        "sourcing-candidates/p2",
+        "referral-bonuses/process",
+        "salary-equity/equity-guide",
+        "sourcing-candidates/p3",
+        "acknowledgment-of-receipt/p2",
+        "clef-offer-letter/p1",
+        "interview-process/p2",
+        "onboarding/p1",
+        "employee-privacy/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-004",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-004",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2",
+        "referral-bonuses/process",
+        "referral-bonuses/rationale",
+        "salary-equity/rubric",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1",
+        "salary-equity/scope",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "direct-reports/p1",
+        "guide-to-your-equity/p8"
+      ]
+    },
+    {
+      "question_id": "clef-test-004",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2",
+        "referral-bonuses/process",
+        "referral-bonuses/rationale",
+        "salary-equity/rubric",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1",
+        "salary-equity/scope",
+        "working-remotely/loss-of-privilege",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "direct-reports/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 5,
+      "top_ids": [
+        "guide-to-your-equity/p5",
+        "guide-to-your-equity/p7",
+        "guide-to-your-equity/p6",
+        "guide-to-your-equity/p2",
+        "salary-equity/equity-guide",
+        "guide-to-your-equity/p1",
+        "clef-offer-letter/p1",
+        "salary-equity/equity-grant",
+        "guide-to-your-equity/p3",
+        "guide-to-your-equity/p8"
+      ]
+    },
+    {
+      "question_id": "clef-test-005",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 5,
+      "top_ids": [
+        "guide-to-your-equity/p5",
+        "guide-to-your-equity/p7",
+        "guide-to-your-equity/p6",
+        "guide-to-your-equity/p2",
+        "salary-equity/equity-guide",
+        "guide-to-your-equity/p1",
+        "clef-offer-letter/p1",
+        "salary-equity/equity-grant",
+        "guide-to-your-equity/p3",
+        "guide-to-your-equity/p8"
+      ]
+    },
+    {
+      "question_id": "clef-test-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "salary-equity/rubric",
+        "salary-equity/scope",
+        "working-remotely/scope",
+        "policy-changes/p7",
+        "at-will-employment/p1",
+        "salary-equity/rationale",
+        "budgeting/p1",
+        "welcome-to-clef/p5",
+        "equal-opportunity-employment/p1",
+        "employee-privacy/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-006",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "salary-equity/rubric",
+        "salary-equity/scope",
+        "working-remotely/scope",
+        "policy-changes/p7",
+        "at-will-employment/p1",
+        "salary-equity/rationale",
+        "budgeting/p1",
+        "welcome-to-clef/p5",
+        "equal-opportunity-employment/p1",
+        "employee-privacy/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-007",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-007",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/extended-notice",
+        "working-remotely/responsibilities",
+        "working-remotely/scope",
+        "working-remotely/regular-one-on-ones",
+        "vacation-sick/vacation",
+        "working-remotely/retrospectives",
+        "vacation-sick/sick-leave",
+        "sabbatical/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-007",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/extended-notice",
+        "working-remotely/responsibilities",
+        "working-remotely/scope",
+        "working-remotely/regular-one-on-ones",
+        "vacation-sick/vacation",
+        "working-remotely/retrospectives",
+        "vacation-sick/sick-leave",
+        "sabbatical/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-008",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-008",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/reporting",
+        "vacation-sick/vacation",
+        "vacation-sick/chronic-illness",
+        "working-remotely/extended-notice",
+        "vacation-sick/sick-leave",
+        "sabbatical/p2",
+        "other-protected-absences/p2",
+        "new-parent-leave/notice",
+        "sabbatical/p1",
+        "healthcare-and-disability-insurance/p3"
+      ]
+    },
+    {
+      "question_id": "clef-test-008",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/reporting",
+        "vacation-sick/vacation",
+        "vacation-sick/chronic-illness",
+        "working-remotely/extended-notice",
+        "vacation-sick/sick-leave",
+        "sabbatical/p2",
+        "other-protected-absences/p2",
+        "new-parent-leave/notice",
+        "sabbatical/p1",
+        "healthcare-and-disability-insurance/p3"
+      ]
+    },
+    {
+      "question_id": "clef-test-009",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-009",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "referral-bonuses/process",
+        "salary-equity/annual-adjustment",
+        "referral-bonuses/rationale",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "sourcing-candidates/p2",
+        "salary-equity/scope",
+        "salary-equity/rubric",
+        "policy-changes/p7",
+        "objectives-and-key-results/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-009",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "referral-bonuses/process",
+        "salary-equity/annual-adjustment",
+        "referral-bonuses/rationale",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "sourcing-candidates/p2",
+        "salary-equity/scope",
+        "salary-equity/rubric",
+        "policy-changes/p7",
+        "objectives-and-key-results/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-010",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": 4,
+      "top_ids": [
+        "sabbatical/p1",
+        "sabbatical/p3",
+        "sabbatical/p2",
+        "new-parent-leave/accrual",
+        "acknowledgment-of-receipt/p2",
+        "clef-offer-letter/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-010",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave/accrual",
+        "sabbatical/p3",
+        "sabbatical/p2",
+        "new-parent-leave/entitlement",
+        "sabbatical/p1",
+        "new-parent-leave/california",
+        "other-protected-absences/p1",
+        "new-parent-leave/notice",
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave"
+      ]
+    },
+    {
+      "question_id": "clef-test-010",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "sabbatical/p3",
+        "new-parent-leave/accrual",
+        "sabbatical/p1",
+        "sabbatical/p2",
+        "new-parent-leave/entitlement",
+        "acknowledgment-of-receipt/p2",
+        "clef-offer-letter/p1",
+        "new-parent-leave/california",
+        "other-protected-absences/p1",
+        "new-parent-leave/notice"
+      ]
+    },
+    {
+      "question_id": "clef-test-011",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-011",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave/california",
+        "other-protected-absences/p1",
+        "new-parent-leave/accrual",
+        "new-parent-leave/entitlement",
+        "vacation-sick/reporting",
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "other-protected-absences/p2",
+        "sabbatical/p1",
+        "vacation-sick/sick-leave"
+      ]
+    },
+    {
+      "question_id": "clef-test-011",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "new-parent-leave/california",
+        "other-protected-absences/p1",
+        "new-parent-leave/accrual",
+        "new-parent-leave/entitlement",
+        "vacation-sick/reporting",
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "other-protected-absences/p2",
+        "sabbatical/p1",
+        "vacation-sick/sick-leave"
+      ]
+    },
+    {
+      "question_id": "clef-test-012",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-012",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/rubric",
+        "referral-bonuses/rationale",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "acknowledgment-of-receipt/p2",
+        "continuing-education/learning-budget",
+        "sourcing-candidates/p2",
+        "policy-changes/p7",
+        "guide-to-your-equity/p5",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1",
+        "clef-offer-letter/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-012",
+      "collection": "clef",
+      "family": "direct",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/rubric",
+        "referral-bonuses/rationale",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "acknowledgment-of-receipt/p2",
+        "continuing-education/learning-budget",
+        "sourcing-candidates/p2",
+        "policy-changes/p7",
+        "guide-to-your-equity/p5",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1",
+        "clef-offer-letter/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-013",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-013",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/coworking-subsidy",
+        "vacation-sick/vacation",
+        "working-remotely/responsibilities",
+        "working-remotely/scope",
+        "working-remotely/approach",
+        "welcome-to-clef/p5",
+        "working-remotely/loss-of-privilege",
+        "other-protected-absences/p3",
+        "clef-offer-letter/p1",
+        "other-protected-absences/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-013",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/coworking-subsidy",
+        "vacation-sick/vacation",
+        "working-remotely/responsibilities",
+        "working-remotely/scope",
+        "working-remotely/approach",
+        "welcome-to-clef/p5",
+        "working-remotely/loss-of-privilege",
+        "other-protected-absences/p3",
+        "clef-offer-letter/p1",
+        "other-protected-absences/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-014",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-014",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/learning-hours",
+        "hack-weeks/p1",
+        "sabbatical/p1",
+        "working-remotely/extended-definition",
+        "interview-process/p3",
+        "working-remotely/coworking-subsidy",
+        "policy-changes/p3",
+        "working-remotely/regular-one-on-ones",
+        "hack-weeks/p2",
+        "interview-process/p4"
+      ]
+    },
+    {
+      "question_id": "clef-test-014",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/learning-hours",
+        "hack-weeks/p1",
+        "sabbatical/p1",
+        "working-remotely/extended-definition",
+        "interview-process/p3",
+        "working-remotely/coworking-subsidy",
+        "policy-changes/p3",
+        "working-remotely/regular-one-on-ones",
+        "hack-weeks/p2",
+        "interview-process/p4"
+      ]
+    },
+    {
+      "question_id": "clef-test-015",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-015",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/learning-budget",
+        "continuing-education/speaker-support",
+        "working-remotely/coworking-subsidy",
+        "continuing-education/learning-hours",
+        "onboarding/p4",
+        "salary-equity/rubric",
+        "onboarding/p8",
+        "salary-equity/equity-trade",
+        "onboarding/p7",
+        "salary-equity/annual-adjustment"
+      ]
+    },
+    {
+      "question_id": "clef-test-015",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/learning-budget",
+        "continuing-education/speaker-support",
+        "working-remotely/coworking-subsidy",
+        "continuing-education/learning-hours",
+        "onboarding/p4",
+        "salary-equity/rubric",
+        "onboarding/p8",
+        "salary-equity/equity-trade",
+        "onboarding/p7",
+        "salary-equity/annual-adjustment"
+      ]
+    },
+    {
+      "question_id": "clef-test-016",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-016",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2",
+        "salary-equity/rubric",
+        "referral-bonuses/process",
+        "working-remotely/coworking-subsidy",
+        "referral-bonuses/rationale",
+        "clef-offer-letter/p1",
+        "salary-equity/equity-trade",
+        "guide-to-your-equity/p4",
+        "sourcing-candidates/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-016",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2",
+        "salary-equity/rubric",
+        "referral-bonuses/process",
+        "working-remotely/coworking-subsidy",
+        "referral-bonuses/rationale",
+        "clef-offer-letter/p1",
+        "salary-equity/equity-trade",
+        "guide-to-your-equity/p4",
+        "sourcing-candidates/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-017",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "employee-privacy/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-017",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/sick-leave",
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "working-remotely/extended-approval",
+        "sabbatical/p2",
+        "other-protected-absences/p2",
+        "new-parent-leave/accrual",
+        "working-remotely/extended-definition",
+        "sabbatical/p1",
+        "other-protected-absences/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-017",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "employee-privacy/p1",
+        "vacation-sick/sick-leave",
+        "vacation-sick/vacation",
+        "sabbatical/p3",
+        "working-remotely/extended-approval",
+        "sabbatical/p2",
+        "other-protected-absences/p2",
+        "new-parent-leave/accrual",
+        "working-remotely/extended-definition",
+        "sabbatical/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-018",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-018",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/extended-preparation",
+        "hack-weeks/p1",
+        "sabbatical/p1",
+        "working-remotely/scope",
+        "vacation-sick/vacation",
+        "sabbatical/p2",
+        "hack-weeks/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-018",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/extended-preparation",
+        "hack-weeks/p1",
+        "sabbatical/p1",
+        "working-remotely/scope",
+        "vacation-sick/vacation",
+        "sabbatical/p2",
+        "hack-weeks/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-019",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-019",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "guide-to-your-equity/p3",
+        "salary-equity/vesting",
+        "salary-equity/rubric",
+        "clef-offer-letter/p1",
+        "welcome-to-clef/p6",
+        "policy-changes/p7",
+        "one-on-ones/p1",
+        "guide-to-your-equity/p4",
+        "onboarding/p5",
+        "one-on-ones/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-019",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "guide-to-your-equity/p3",
+        "salary-equity/vesting",
+        "salary-equity/rubric",
+        "clef-offer-letter/p1",
+        "welcome-to-clef/p6",
+        "policy-changes/p7",
+        "one-on-ones/p1",
+        "guide-to-your-equity/p4",
+        "onboarding/p5",
+        "one-on-ones/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-020",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-020",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/extended-definition",
+        "working-remotely/scope",
+        "working-remotely/responsibilities",
+        "working-remotely/retrospectives",
+        "working-remotely/extended-notice",
+        "working-remotely/extended-preparation",
+        "working-remotely/office-accommodation"
+      ]
+    },
+    {
+      "question_id": "clef-test-020",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 2,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/extended-definition",
+        "working-remotely/scope",
+        "working-remotely/responsibilities",
+        "working-remotely/retrospectives",
+        "working-remotely/extended-notice",
+        "working-remotely/extended-preparation",
+        "working-remotely/office-accommodation"
+      ]
+    },
+    {
+      "question_id": "clef-test-021",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-021",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/retrospectives",
+        "one-on-ones/p2",
+        "working-remotely/regular-one-on-ones",
+        "one-on-ones/p1",
+        "working-remotely/extended-approval",
+        "working-remotely/extended-definition",
+        "onboarding/p8",
+        "communication-and-transparency/p2",
+        "interview-process/p5",
+        "vacation-sick/chronic-illness"
+      ]
+    },
+    {
+      "question_id": "clef-test-021",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/retrospectives",
+        "one-on-ones/p2",
+        "working-remotely/regular-one-on-ones",
+        "one-on-ones/p1",
+        "working-remotely/extended-approval",
+        "working-remotely/extended-definition",
+        "onboarding/p8",
+        "communication-and-transparency/p2",
+        "interview-process/p5",
+        "vacation-sick/chronic-illness"
+      ]
+    },
+    {
+      "question_id": "clef-test-022",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": [
+        "new-parent-leave/california",
+        "vacation-sick/reporting",
+        "guide-to-your-equity/p2",
+        "guide-to-your-equity/p5",
+        "continuing-education/speaker-support",
+        "guide-to-your-equity/p7",
+        "guide-to-your-equity/p9",
+        "communication-and-transparency/p3",
+        "guide-to-your-equity/p4",
+        "clef-offer-letter/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-022",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/equity-trade",
+        "salary-equity/equity-grant",
+        "salary-equity/vesting",
+        "working-remotely/coworking-subsidy",
+        "clef-offer-letter/p1",
+        "salary-equity/rubric",
+        "salary-equity/rationale",
+        "guide-to-your-equity/p4",
+        "salary-equity/scope",
+        "guide-to-your-equity/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-022",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 6,
+      "top_ids": [
+        "guide-to-your-equity/p2",
+        "clef-offer-letter/p1",
+        "guide-to-your-equity/p4",
+        "continuing-education/speaker-support",
+        "new-parent-leave/california",
+        "salary-equity/equity-trade",
+        "vacation-sick/reporting",
+        "salary-equity/equity-grant",
+        "salary-equity/vesting",
+        "guide-to-your-equity/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-023",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-023",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-approval",
+        "working-remotely/office-accommodation",
+        "onboarding/p4",
+        "sabbatical/p2",
+        "onboarding/p7",
+        "welcome-to-clef/p2",
+        "working-remotely/extended-definition",
+        "vacation-sick/vacation",
+        "working-remotely/extended-notice"
+      ]
+    },
+    {
+      "question_id": "clef-test-023",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-approval",
+        "working-remotely/office-accommodation",
+        "onboarding/p4",
+        "sabbatical/p2",
+        "onboarding/p7",
+        "welcome-to-clef/p2",
+        "working-remotely/extended-definition",
+        "vacation-sick/vacation",
+        "working-remotely/extended-notice"
+      ]
+    },
+    {
+      "question_id": "clef-test-024",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-024",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/mentorship",
+        "continuing-education/speaker-support",
+        "policy-changes/p5",
+        "sourcing-candidates/p2",
+        "policy-changes/p3",
+        "one-on-ones/p3",
+        "vacation-sick/chronic-illness",
+        "one-on-ones/p1",
+        "welcome-to-clef/p5",
+        "referral-bonuses/rationale"
+      ]
+    },
+    {
+      "question_id": "clef-test-024",
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/mentorship",
+        "continuing-education/speaker-support",
+        "policy-changes/p5",
+        "sourcing-candidates/p2",
+        "policy-changes/p3",
+        "one-on-ones/p3",
+        "vacation-sick/chronic-illness",
+        "one-on-ones/p1",
+        "welcome-to-clef/p5",
+        "referral-bonuses/rationale"
+      ]
+    },
+    {
+      "question_id": "clef-test-025",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "ascii",
+        "lexical_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-025",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "ascii",
+        "lexical_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/coworking-subsidy",
+        "referral-bonuses/bonus",
+        "guide-to-your-equity/p9",
+        "continuing-education/speaker-support",
+        "salary-equity/equity-trade",
+        "salary-equity/equity-grant",
+        "continuing-education/learning-budget",
+        "guide-to-your-equity/p1",
+        "salary-equity/rubric",
+        "clef-offer-letter/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-025",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "ascii",
+        "lexical_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/coworking-subsidy",
+        "referral-bonuses/bonus",
+        "guide-to-your-equity/p9",
+        "continuing-education/speaker-support",
+        "salary-equity/equity-trade",
+        "salary-equity/equity-grant",
+        "continuing-education/learning-budget",
+        "guide-to-your-equity/p1",
+        "salary-equity/rubric",
+        "clef-offer-letter/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-026",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-026",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-approval",
+        "working-remotely/office-accommodation",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/responsibilities",
+        "working-remotely/retrospectives",
+        "working-remotely/extended-definition",
+        "working-remotely/scope",
+        "onboarding/p4",
+        "onboarding/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-026",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-approval",
+        "working-remotely/office-accommodation",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/responsibilities",
+        "working-remotely/retrospectives",
+        "working-remotely/extended-definition",
+        "working-remotely/scope",
+        "onboarding/p4",
+        "onboarding/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-027",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-027",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "working-remotely/loss-of-privilege",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "working-remotely/approach",
+        "salary-equity/vesting",
+        "sabbatical/p2",
+        "guide-to-your-equity/p5",
+        "new-parent-leave/notice",
+        "guide-to-your-equity/p4",
+        "guide-to-your-equity/p3",
+        "salary-equity/equity-grant"
+      ]
+    },
+    {
+      "question_id": "clef-test-027",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 4,
+      "top_ids": [
+        "working-remotely/loss-of-privilege",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2",
+        "working-remotely/approach",
+        "salary-equity/vesting",
+        "sabbatical/p2",
+        "guide-to-your-equity/p5",
+        "new-parent-leave/notice",
+        "guide-to-your-equity/p4",
+        "guide-to-your-equity/p3",
+        "salary-equity/equity-grant"
+      ]
+    },
+    {
+      "question_id": "clef-test-028",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-028",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 5,
+      "top_ids": [
+        "other-protected-absences/p1",
+        "healthcare-and-disability-insurance/p3",
+        "clef-offer-letter/p1",
+        "working-remotely/loss-of-privilege",
+        "vacation-sick/chronic-illness",
+        "working-remotely/extended-approval",
+        "healthcare-and-disability-insurance/p2",
+        "new-parent-leave/california",
+        "other-protected-absences/p4",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-028",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 5,
+      "top_ids": [
+        "other-protected-absences/p1",
+        "healthcare-and-disability-insurance/p3",
+        "clef-offer-letter/p1",
+        "working-remotely/loss-of-privilege",
+        "vacation-sick/chronic-illness",
+        "working-remotely/extended-approval",
+        "healthcare-and-disability-insurance/p2",
+        "new-parent-leave/california",
+        "other-protected-absences/p4",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1"
+      ]
+    },
+    {
+      "question_id": "clef-test-029",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-029",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 4,
+      "top_ids": [
+        "sabbatical/p2",
+        "sabbatical/p1",
+        "working-remotely/extended-definition",
+        "vacation-sick/vacation",
+        "working-remotely/extended-approval",
+        "vacation-sick/sick-leave",
+        "new-parent-leave/accrual",
+        "other-protected-absences/p1",
+        "sabbatical/p3",
+        "new-parent-leave/entitlement"
+      ]
+    },
+    {
+      "question_id": "clef-test-029",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 4,
+      "top_ids": [
+        "sabbatical/p2",
+        "sabbatical/p1",
+        "working-remotely/extended-definition",
+        "vacation-sick/vacation",
+        "working-remotely/extended-approval",
+        "vacation-sick/sick-leave",
+        "new-parent-leave/accrual",
+        "other-protected-absences/p1",
+        "sabbatical/p3",
+        "new-parent-leave/entitlement"
+      ]
+    },
+    {
+      "question_id": "clef-test-030",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap",
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-030",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap",
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "new-parent-leave/notice",
+        "sabbatical/p2",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-notice",
+        "vacation-sick/vacation",
+        "effective-meetings/p2",
+        "other-protected-absences/p3",
+        "onboarding/p4",
+        "interview-process/p3"
+      ]
+    },
+    {
+      "question_id": "clef-test-030",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap",
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "new-parent-leave/notice",
+        "sabbatical/p2",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-notice",
+        "vacation-sick/vacation",
+        "effective-meetings/p2",
+        "other-protected-absences/p3",
+        "onboarding/p4",
+        "interview-process/p3"
+      ]
+    },
+    {
+      "question_id": "clef-test-031",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-031",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/annual-adjustment",
+        "salary-equity/rubric",
+        "referral-bonuses/bonus",
+        "salary-equity/scope",
+        "salary-equity/rationale",
+        "policy-changes/p7",
+        "continuing-education/learning-budget",
+        "vacation-sick/vacation",
+        "guide-to-your-equity/p3",
+        "salary-equity/vesting"
+      ]
+    },
+    {
+      "question_id": "clef-test-031",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "salary-equity/annual-adjustment",
+        "salary-equity/rubric",
+        "referral-bonuses/bonus",
+        "salary-equity/scope",
+        "salary-equity/rationale",
+        "policy-changes/p7",
+        "continuing-education/learning-budget",
+        "vacation-sick/vacation",
+        "guide-to-your-equity/p3",
+        "salary-equity/vesting"
+      ]
+    },
+    {
+      "question_id": "clef-test-032",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-032",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/vacation",
+        "working-remotely/extended-preparation",
+        "working-remotely/responsibilities",
+        "working-remotely/retrospectives",
+        "sabbatical/p2",
+        "sabbatical/p1",
+        "one-on-ones/p2",
+        "sabbatical/p3",
+        "working-remotely/extended-notice",
+        "vacation-sick/reporting"
+      ]
+    },
+    {
+      "question_id": "clef-test-032",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "vacation-sick/vacation",
+        "working-remotely/extended-preparation",
+        "working-remotely/responsibilities",
+        "working-remotely/retrospectives",
+        "sabbatical/p2",
+        "sabbatical/p1",
+        "one-on-ones/p2",
+        "sabbatical/p3",
+        "working-remotely/extended-notice",
+        "vacation-sick/reporting"
+      ]
+    },
+    {
+      "question_id": "clef-test-033",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-033",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": null,
+      "top_ids": [
+        "guide-to-your-equity/p5",
+        "employee-privacy/p8",
+        "working-remotely/loss-of-privilege",
+        "product-manifesto/p4",
+        "acknowledgment-of-receipt/p1",
+        "acknowledgement-of-receipt-of-changes/p1",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p3",
+        "other-protected-absences/p4",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-033",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": null,
+      "top_ids": [
+        "guide-to-your-equity/p5",
+        "employee-privacy/p8",
+        "working-remotely/loss-of-privilege",
+        "product-manifesto/p4",
+        "acknowledgment-of-receipt/p1",
+        "acknowledgement-of-receipt-of-changes/p1",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p3",
+        "other-protected-absences/p4",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p1",
+        "employee-proprietary-information-and-inventions-assignment-agreement/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-034",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-034",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/responsibilities",
+        "working-remotely/extended-preparation",
+        "working-remotely/office-accommodation",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/extended-notice",
+        "working-remotely/retrospectives",
+        "working-remotely/scope",
+        "working-remotely/extended-approval",
+        "effective-meetings/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-034",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/responsibilities",
+        "working-remotely/extended-preparation",
+        "working-remotely/office-accommodation",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/extended-notice",
+        "working-remotely/retrospectives",
+        "working-remotely/scope",
+        "working-remotely/extended-approval",
+        "effective-meetings/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-035",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-035",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/extended-notice",
+        "working-remotely/responsibilities",
+        "working-remotely/scope",
+        "working-remotely/extended-preparation",
+        "working-remotely/approach",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/retrospectives"
+      ]
+    },
+    {
+      "question_id": "clef-test-035",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/regular-one-on-ones",
+        "working-remotely/extended-notice",
+        "working-remotely/responsibilities",
+        "working-remotely/scope",
+        "working-remotely/extended-preparation",
+        "working-remotely/approach",
+        "working-remotely/loss-of-privilege",
+        "working-remotely/retrospectives"
+      ]
+    },
+    {
+      "question_id": "clef-test-036",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "bm25",
+      "rank": 6,
+      "top_ids": [
+        "healthcare-and-disability-insurance/p2",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-definition",
+        "working-remotely/extended-notice",
+        "onboarding/p5",
+        "working-remotely/extended-approval",
+        "onboarding/p6",
+        "one-on-ones/p3",
+        "guide-to-your-equity/p1",
+        "effective-meetings/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-036",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "dense",
+      "rank": 2,
+      "top_ids": [
+        "one-on-ones/p3",
+        "working-remotely/extended-approval",
+        "policy-changes/p7",
+        "acknowledgment-of-receipt/p1",
+        "acknowledgement-of-receipt-of-changes/p1",
+        "one-on-ones/p2",
+        "policy-changes/p5",
+        "one-on-ones/p1",
+        "one-on-ones/p4",
+        "onboarding/p8"
+      ]
+    },
+    {
+      "question_id": "clef-test-036",
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "working-remotely/extended-approval",
+        "one-on-ones/p3",
+        "onboarding/p5",
+        "onboarding/p6",
+        "clef-offer-letter/p1",
+        "healthcare-and-disability-insurance/p2",
+        "working-remotely/extended-preparation",
+        "working-remotely/extended-definition",
+        "policy-changes/p7",
+        "working-remotely/extended-notice"
+      ]
+    },
+    {
+      "question_id": "clef-test-037",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-037",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 7,
+      "top_ids": [
+        "sabbatical/p2",
+        "vacation-sick/vacation",
+        "other-protected-absences/p1",
+        "vacation-sick/sick-leave",
+        "sabbatical/p3",
+        "sabbatical/p1",
+        "vacation-sick/reporting",
+        "working-remotely/responsibilities",
+        "other-protected-absences/p3",
+        "working-remotely/extended-definition"
+      ]
+    },
+    {
+      "question_id": "clef-test-037",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 7,
+      "top_ids": [
+        "sabbatical/p2",
+        "vacation-sick/vacation",
+        "other-protected-absences/p1",
+        "vacation-sick/sick-leave",
+        "sabbatical/p3",
+        "sabbatical/p1",
+        "vacation-sick/reporting",
+        "working-remotely/responsibilities",
+        "other-protected-absences/p3",
+        "working-remotely/extended-definition"
+      ]
+    },
+    {
+      "question_id": "clef-test-038",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-038",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2",
+        "referral-bonuses/rationale",
+        "referral-bonuses/process",
+        "guide-to-your-equity/p9",
+        "salary-equity/rubric",
+        "sourcing-candidates/p4",
+        "direct-reports/p1",
+        "clef-offer-letter/p1",
+        "policy-changes/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-038",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2",
+        "referral-bonuses/rationale",
+        "referral-bonuses/process",
+        "guide-to-your-equity/p9",
+        "salary-equity/rubric",
+        "sourcing-candidates/p4",
+        "direct-reports/p1",
+        "clef-offer-letter/p1",
+        "policy-changes/p2"
+      ]
+    },
+    {
+      "question_id": "clef-test-039",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-039",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "dense",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/learning-budget",
+        "guide-to-your-equity/p3",
+        "continuing-education/learning-hours",
+        "salary-equity/vesting",
+        "sabbatical/p1",
+        "guide-to-your-equity/p5",
+        "other-protected-absences/p3",
+        "referral-bonuses/bonus",
+        "sabbatical/p2",
+        "welcome-to-clef/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-039",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "method": "hybrid",
+      "rank": 1,
+      "top_ids": [
+        "continuing-education/learning-budget",
+        "guide-to-your-equity/p3",
+        "continuing-education/learning-hours",
+        "salary-equity/vesting",
+        "sabbatical/p1",
+        "guide-to-your-equity/p5",
+        "other-protected-absences/p3",
+        "referral-bonuses/bonus",
+        "sabbatical/p2",
+        "welcome-to-clef/p5"
+      ]
+    },
+    {
+      "question_id": "clef-test-040",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "bm25",
+      "rank": null,
+      "top_ids": []
+    },
+    {
+      "question_id": "clef-test-040",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "dense",
+      "rank": 10,
+      "top_ids": [
+        "salary-equity/equity-grant",
+        "guide-to-your-equity/p1",
+        "guide-to-your-equity/p7",
+        "guide-to-your-equity/p5",
+        "guide-to-your-equity/p2",
+        "guide-to-your-equity/p6",
+        "guide-to-your-equity/p4",
+        "guide-to-your-equity/p9",
+        "guide-to-your-equity/p3",
+        "salary-equity/equity-guide"
+      ]
+    },
+    {
+      "question_id": "clef-test-040",
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "method": "hybrid",
+      "rank": 10,
+      "top_ids": [
+        "salary-equity/equity-grant",
+        "guide-to-your-equity/p1",
+        "guide-to-your-equity/p7",
+        "guide-to-your-equity/p5",
+        "guide-to-your-equity/p2",
+        "guide-to-your-equity/p6",
+        "guide-to-your-equity/p4",
+        "guide-to-your-equity/p9",
+        "guide-to-your-equity/p3",
+        "salary-equity/equity-guide"
+      ]
+    }
+  ]
+}

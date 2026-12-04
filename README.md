@@ -20,7 +20,7 @@ how they scale.
 | Design | done |
 | M0 Walking skeleton | Implemented and locally verified ([results](docs/results/M0-skeleton.md)) |
 | M1 Corpus and questions | Implemented and locally verified ([results](docs/results/M1-corpus.md)) |
-| M2 Retrieval | planned |
+| M2 Retrieval | Implemented and measured on dev and test ([results](docs/results/M2-retrieval.md)) |
 | M3 Grounded answers | planned |
 | M4 Angular demo | planned |
 | M5 Showcase | planned |

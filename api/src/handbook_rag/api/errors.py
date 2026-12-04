@@ -9,6 +9,10 @@ class UnknownCollection(Exception):
     """The request names a collection that has no directory under the data directory."""
 
 
+class UnknownClause(Exception):
+    """The request names a clause that the collection does not contain."""
+
+
 def problem(status: int, code: str, detail: str, retry_after: int | None = None) -> JSONResponse:
     """An RFC 9457 problem response with the project's error code."""
     headers = {"Retry-After": str(retry_after)} if retry_after is not None else None
