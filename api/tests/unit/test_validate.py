@@ -96,3 +96,10 @@ def test_bad_date_in_collection_yaml_is_a_message(tmp_path: Path) -> None:
     collection_yaml.write_text("id: ornek-sirket\nname: 2025-13-45\n", encoding="utf-8")
     errors = validate_collection(root, "ornek-sirket")
     assert len(errors) == 1 and errors[0].startswith("collection.yaml: "), errors
+
+
+def test_duplicate_id_across_two_files_names_both_files_and_no_self_overlap() -> None:
+    errors = validate_collection(FIX / "bad" / "duplicate_id_two_files", "ornek-sirket")
+    assert errors == [
+        "tr/egitim2.md: duplicate clause id egitim/2026/limit (also in tr/egitim.md)"
+    ], errors

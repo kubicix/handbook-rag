@@ -137,6 +137,14 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     if args.data_dir is not None:
         settings = settings.model_copy(update={"data_dir": args.data_dir})
+    elif (
+        args.command == "corpus"
+        and args.corpus_command in ("validate", "stats")
+        and "data_dir" not in settings.model_fields_set
+    ):
+        repo = find_repo_root()
+        if repo is not None:
+            settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
     if not settings.data_dir.is_dir():
         raise SystemExit(
             f"Data directory not found: {settings.data_dir.resolve()}. "

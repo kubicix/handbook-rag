@@ -52,3 +52,14 @@ def test_corpus_validate_writes_utf_8(capfd: pytest.CaptureFixture[str]) -> None
     root = FIXTURES / "bad" / "missing_banner"
     assert main(["corpus", "validate", "--data-dir", str(root)]) == 1
     assert "Örnek Şirket · kurgusal politika" in capfd.readouterr().out
+
+
+def test_corpus_commands_find_the_repo_data_dir_without_a_flag(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("DATA_DIR", raising=False)
+    monkeypatch.chdir(Path(__file__).parents[1])  # api/, where "data/collections" does not exist
+    assert main(["corpus", "validate"]) == 0
+    assert capsys.readouterr().out.startswith("OK: ")
+    assert main(["corpus", "stats"]) == 0
+    assert "| clef | " in capsys.readouterr().out

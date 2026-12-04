@@ -26,12 +26,15 @@ def _relative(path: Path, collection_root: Path) -> str:
 
 
 def _duplicates(clauses: list[Clause]) -> list[str]:
-    seen: set[str] = set()
+    first: dict[str, Clause] = {}
     errors = []
     for c in clauses:
-        if c.clause_id in seen:
-            errors.append(f"{c.source_path}: duplicate clause id {c.clause_id}")
-        seen.add(c.clause_id)
+        earlier = first.setdefault(c.clause_id, c)
+        if earlier is not c:
+            also = (
+                f" (also in {earlier.source_path})" if earlier.source_path != c.source_path else ""
+            )
+            errors.append(f"{c.source_path}: duplicate clause id {c.clause_id}{also}")
     return errors
 
 
@@ -82,6 +85,8 @@ def _check_families(clauses: list[Clause]) -> list[str]:
                 errors.append(f"{c.source_path}: {c.clause_id}: valid_from is required")
         dated = sorted((c for c in members if c.valid_from is not None), key=_valid_from)
         for earlier, later in zip(dated, dated[1:], strict=False):
+            if earlier.clause_id == later.clause_id:
+                continue  # a duplicated ID is reported by _duplicates
             if later.valid_from is not None and later.valid_from <= (earlier.valid_to or date.max):
                 errors.append(
                     f"{earlier.source_path}: {family}: validity intervals overlap "

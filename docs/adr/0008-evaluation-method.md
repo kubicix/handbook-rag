@@ -72,6 +72,8 @@ its passages before and after the fix that addressed it.
   one measurement.
 - The corpus tree hash ties each result to one exact corpus. Any edit to a document,
   including one that changes only line endings, needs a new entry.
+  The hash covers every file on disk under `data/collections/`, untracked ones included, so
+  `git status --porcelain --ignored data/collections` must print nothing before a freeze.
 - A goal such as "Hit@3 above a given value" never decides whether work is finished. A
   weak result is reported and explained instead of being tuned away on the test set.
 - The wide intervals at 96 questions limit what a difference between two methods can

@@ -38,6 +38,12 @@
   `answer` and `clarify`.
 - M3: numeric grounding must accept numbers that the answer echoes from the question.
 - M3: the matching conventions in `eval/README.md` are a spec the scorer must implement.
+- [M2 or later] Nothing checks that `valid_to` is on or after `valid_from`.
+- [M2 or later] A `tr/` directory that `collection.yaml` does not list under `languages` goes unvalidated.
+- [M2 or later] A sidecar `file` entry that matches no file is silently ignored.
+- [M2 or later] Required front-matter keys accept empty strings.
+- [M2 or later] `.gitattributes` rules have no test (a fresh clone with autocrlf reproduced the corpus hash on 2026-12-04).
+- [M5] README and claims must state that the six reviewed Clef translations were reviewed by Claude on the owner's delegation, not by the owner; `docs/design.md` §5.1 and `docs/plans/M5-showcase.md` still say "reviewed by the owner".
 
 ## Notes for ADR 0002
 

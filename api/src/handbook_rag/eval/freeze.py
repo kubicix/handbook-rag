@@ -28,7 +28,9 @@ def corpus_tree_sha256(root: Path) -> str:
     Files are visited in order of their relative POSIX path (compared as UTF-8 bytes).
     For each file the hash receives: the relative path as UTF-8 bytes, a NUL byte, the
     file's bytes, a NUL byte. Files are read as bytes, so line endings count as stored.
-    Directories add nothing, so an empty directory does not change the hash.
+    Directories add nothing, so an empty directory does not change the hash. Every file on
+    disk is hashed, untracked and ignored ones included, so before freezing run
+    `git status --porcelain --ignored data/collections` and expect empty output.
     """
     files = sorted((p.relative_to(root).as_posix(), p) for p in root.rglob("*") if p.is_file())
     files.sort(key=lambda item: item[0].encode("utf-8"))
