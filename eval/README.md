@@ -83,7 +83,8 @@ The scorer compares an answer with the expectations of its question as follows.
 
 - `must_include` strings are matched as substrings, case-insensitively, with Turkish case
   folding (`I` to `ı`, `İ` to `i`) and with thousand separators ignored, so "9000" matches
-  "9.000".
+  "9.000". A thousand separator is the dot between groups of three digits; the decimal
+  comma is kept, so "1,25" matches only "1,25".
 - `must_not_match` patterns are Python regular expressions applied to the raw answer text,
   without folding. Write Turkish letters as they appear, cover both cases where a sentence may
   start with the word, and bound figures with lookarounds such as `(?<![\d.,])`.
