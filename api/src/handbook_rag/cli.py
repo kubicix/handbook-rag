@@ -4,8 +4,9 @@ from pathlib import Path
 from typing import Literal, cast
 
 from handbook_rag.config import Settings, get_settings
-from handbook_rag.corpus.loader import chunk, load_collection
+from handbook_rag.corpus.loader import chunk, collection_ids, corpus_stats, load_collection
 from handbook_rag.corpus.model import Clause
+from handbook_rag.corpus.validate import validate_collection
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import build_index
 from handbook_rag.index.mappings import index_name
@@ -33,6 +34,36 @@ async def ingest(settings: Settings, *, lang: str = "tr", chunker: str = "clause
         await es.close()
 
 
+def corpus_validate(data_dir: Path) -> int:
+    """Validate every collection under data_dir; print one line per error; return the exit code."""
+    ids = collection_ids(data_dir)
+    if not ids:
+        print(f"No collection.yaml found under {data_dir.resolve()}.")
+        return 1
+    errors = [f"{cid}/{e}" for cid in ids for e in validate_collection(data_dir, cid)]
+    if errors:
+        print(*errors, sep="\n")
+        return 1
+    clauses = sum(row["clauses"] for row in corpus_stats(data_dir))
+    noun = "collection" if len(ids) == 1 else "collections"
+    print(f"OK: {len(ids)} {noun}, {clauses} clauses")
+    return 0
+
+
+def corpus_stats_md(data_dir: Path) -> str:
+    """Render corpus_stats as a Markdown table."""
+    columns = ("collection", "lang", "translation_status", "documents", "clauses", "characters")
+    numeric = ("documents", "clauses", "characters")
+    lines = [
+        "| " + " | ".join(columns) + " |",
+        "| " + " | ".join("---:" if c in numeric else "---" for c in columns) + " |",
+    ]
+    lines += [
+        "| " + " | ".join(str(row[c]) for c in columns) + " |" for row in corpus_stats(data_dir)
+    ]
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="handbook-rag")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -40,6 +71,13 @@ def main(argv: list[str] | None = None) -> int:
     ingest_cmd.add_argument("--lang", choices=("tr", "en"), default="tr")
     ingest_cmd.add_argument("--chunker", choices=CHUNKERS, default="clause")
     ingest_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
+    corpus_cmd = commands.add_parser("corpus", help="Check and describe the corpus.")
+    corpus_commands = corpus_cmd.add_subparsers(dest="corpus_command", required=True)
+    validate_cmd = corpus_commands.add_parser("validate", help="Validate every collection.")
+    validate_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
+    stats_cmd = corpus_commands.add_parser("stats", help="Count documents, clauses, characters.")
+    stats_cmd.add_argument("--format", choices=("md",), default="md")
+    stats_cmd.add_argument("--data-dir", type=Path, help="Overrides DATA_DIR.")
     args = parser.parse_args(argv)
 
     settings = get_settings()
@@ -50,6 +88,11 @@ def main(argv: list[str] | None = None) -> int:
             f"Data directory not found: {settings.data_dir.resolve()}. "
             "DATA_DIR is relative to the working directory; set DATA_DIR or pass --data-dir."
         )
+    if args.command == "corpus":
+        if args.corpus_command == "validate":
+            return corpus_validate(settings.data_dir)
+        print(corpus_stats_md(settings.data_dir))
+        return 0
     count = asyncio.run(ingest(settings, lang=args.lang, chunker=args.chunker))
     print(f"Indexed {count} passages.")
     return 0

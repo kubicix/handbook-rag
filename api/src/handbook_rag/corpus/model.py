@@ -43,3 +43,15 @@ class Passage:
     clause: Clause  # metadata carrier (first overlapped clause)
     start: int
     end: int
+
+
+@dataclass(frozen=True)
+class CollectionInfo:
+    """Display metadata of one collection, read from its `collection.yaml`."""
+
+    id: str
+    name: str
+    kind: Literal["archive", "fictional"]
+    license: str
+    languages: list[str]
+    sample_questions: list[str]
