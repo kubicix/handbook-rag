@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from handbook_rag.config import Settings
 from handbook_rag.index.mappings import index_name
 from handbook_rag.llm.client import Embedder
+from handbook_rag.retrieval.filters import build_filters
 
 Method = Literal["bm25", "dense", "hybrid"]
 
@@ -51,12 +52,20 @@ class SearchService:
     ) -> list[Hit]:
         if method != "bm25":
             raise NotImplementedError(f"search method {method!r} is not implemented yet")
-        if as_of is not None or restrict_clause_ids is not None:
-            raise NotImplementedError("as_of and restrict_clause_ids filters are not implemented")
+        match = {
+            "multi_match": {
+                "query": query,
+                "fields": ["text", "text.folded"],
+                "type": "most_fields",
+            }
+        }
+        # Restricted passages are chosen by the user, so they are returned even without a
+        # lexical match; matching ones rank first.
+        clause = "should" if restrict_clause_ids is not None else "must"
         es_query: dict[str, Any] = {
             "bool": {
-                "filter": [{"term": {"collection_id": collection_id}}],
-                "must": [{"multi_match": {"query": query, "fields": ["text", "text.folded"]}}],
+                "filter": build_filters(collection_id, as_of, restrict_clause_ids),
+                clause: [match],
             }
         }
         name = index_name(lang, chunker, self._embedder.slug)

@@ -10,6 +10,8 @@ from handbook_rag.cli import ingest
 from handbook_rag.config import Settings
 from handbook_rag.index.es import ensure_index
 from handbook_rag.index.mappings import build_mapping
+from handbook_rag.llm.factory import make_clients
+from handbook_rag.retrieval.service import SearchService
 
 DATA = Path(__file__).parents[3] / "data" / "collections"
 ES_IMAGE = "docker.elastic.co/elasticsearch/elasticsearch:9.5.7"
@@ -51,3 +53,10 @@ async def indexed(es_url: str, es: AsyncElasticsearch) -> tuple[AsyncElasticsear
     for lang, chunker in (("tr", "clause"), ("tr", "fixed"), ("en", "clause")):
         await ingest(settings, lang=lang, chunker=chunker)
     return es, settings
+
+
+@pytest.fixture
+def search(indexed: tuple[AsyncElasticsearch, Settings]) -> SearchService:
+    es, settings = indexed
+    _, embedder = make_clients(settings)
+    return SearchService(es, embedder, settings)
