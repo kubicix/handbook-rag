@@ -1,0 +1,5 @@
+data/** text eol=lf
+eval/** text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+data/collections/clef/en/** -text

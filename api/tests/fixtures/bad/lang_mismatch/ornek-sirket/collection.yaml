@@ -1,0 +1,8 @@
+id: ornek-sirket
+name: Örnek Şirket
+kind: fictional
+license: CC-BY-4.0
+languages: [tr]
+sample_questions:
+  - Bordromu nereden görebilirim?
+  - Eğitim desteği üst sınırı nedir?

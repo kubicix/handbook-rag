@@ -1,0 +1,10 @@
+id: ornek-sirket
+name: Örnek Şirket
+kind: fictional
+license: CC-BY-4.0
+languages: [tr]
+sample_questions:
+  - "Maaş bordromu nereden indirebilirim?"
+  - "Bu ay maaşımdan neden kesinti yapıldı?"
+  - "Promosyon ne zaman?"
+  - "Eğitimi Aralık 2025’te aldım, başvuruyu Ocak 2026’da yapacağım. Hangi limit geçerli?"

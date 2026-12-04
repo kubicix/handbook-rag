@@ -1,0 +1,196 @@
+{
+  "commit": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "path": "Benefits and Perks/Continuing Education.md",
+      "blob_sha": "583df51404c3c0a2bb46fcdf45cae09c707f4011",
+      "bytes": 2711
+    },
+    {
+      "path": "Benefits and Perks/Healthcare and Disability Insurance.md",
+      "blob_sha": "f7a705d68b963c979a7ca87866f7c9e9e150945a",
+      "bytes": 1249
+    },
+    {
+      "path": "Benefits and Perks/Holiday List.md",
+      "blob_sha": "e7281d7aa1958ce9e97543e8fac0ea84f3f9fd67",
+      "bytes": 1212
+    },
+    {
+      "path": "Benefits and Perks/New Parent Leave.md",
+      "blob_sha": "31468051d9825518666f62e5719e5b6dd9f76eab",
+      "bytes": 1503
+    },
+    {
+      "path": "Benefits and Perks/Other Protected Absences.md",
+      "blob_sha": "f192ac4ee7fa71a2a471b19faeb4d160f18dae95",
+      "bytes": 1733
+    },
+    {
+      "path": "Benefits and Perks/Referral Bonuses.md",
+      "blob_sha": "58f7bb7b6a57c7a263501a6794d164fd2468b703",
+      "bytes": 2042
+    },
+    {
+      "path": "Benefits and Perks/Sabbatical.md",
+      "blob_sha": "57afdb17891ca593fb125dc382ac4a9ad956ae3b",
+      "bytes": 1688
+    },
+    {
+      "path": "Benefits and Perks/Vacation and Sick Leave.md",
+      "blob_sha": "4dd341f785ac308da88bace94d2887ab10ea53f8",
+      "bytes": 984
+    },
+    {
+      "path": "Clef Values.md",
+      "blob_sha": "39608adf2f45addb637a17bdd0017a1157506d4a",
+      "bytes": 1491
+    },
+    {
+      "path": "Employment Policies/At-Will Employment.md",
+      "blob_sha": "c243fe4bc954a963197f1f1d95fefd725408945c",
+      "bytes": 571
+    },
+    {
+      "path": "Employment Policies/Code of Conduct in the Community.md",
+      "blob_sha": "29c51526cfaf702769f2eb5c1e8d733df3fb7649",
+      "bytes": 2153
+    },
+    {
+      "path": "Employment Policies/Complaint Policy.md",
+      "blob_sha": "d7c1b4eee187149e0b62d514f7db36370c070ead",
+      "bytes": 2292
+    },
+    {
+      "path": "Employment Policies/Drug and Alcohol Policy.md",
+      "blob_sha": "f66734c422939378dd262c42ba5b42d63ae7c9db",
+      "bytes": 1161
+    },
+    {
+      "path": "Employment Policies/Employee Privacy.md",
+      "blob_sha": "d88b365bc3d8976f4bf6ef750a8db983ecdd6422",
+      "bytes": 4425
+    },
+    {
+      "path": "Employment Policies/Equal Opportunity Employment.md",
+      "blob_sha": "8bf50cce0c3930f18a918494700e744e2a041c8f",
+      "bytes": 727
+    },
+    {
+      "path": "Employment Policies/Salary and Equity Compensation.md",
+      "blob_sha": "8fe80114b375e91fe764185461444fddaa31344a",
+      "bytes": 3086
+    },
+    {
+      "path": "Employment Policies/Working Remotely.md",
+      "blob_sha": "95ef8a85ad70044ec480a090356b39fb483d04b3",
+      "bytes": 6864
+    },
+    {
+      "path": "Hiring Documents/Acknowledgement of Receipt of Changes.md",
+      "blob_sha": "3d72403ad30c56a9588c50e4beb70cbfbf1e71bc",
+      "bytes": 1086
+    },
+    {
+      "path": "Hiring Documents/Acknowledgment of Receipt.md",
+      "blob_sha": "cc92ee5d2730a507f4168c2d624b59f159439b0f",
+      "bytes": 3846
+    },
+    {
+      "path": "Hiring Documents/Clef Offer Letter.md",
+      "blob_sha": "6a0699298b300680cc6c3da060b677135b5fecbf",
+      "bytes": 4871
+    },
+    {
+      "path": "Hiring Documents/Employee Proprietary Information and Inventions Assignment Agreement.md",
+      "blob_sha": "b901405884dcdad50d407bece76fd8830dd24533",
+      "bytes": 20732
+    },
+    {
+      "path": "Hiring Documents/Guide to Your Equity.md",
+      "blob_sha": "8fdb52f89416f235c2f19cbdb647b567c8b97a53",
+      "bytes": 12057
+    },
+    {
+      "path": "Hiring Documents/Handbook Introduction.md",
+      "blob_sha": "23e9d0f981d4cc31f49968eacc1744c97e0ea88f",
+      "bytes": 905
+    },
+    {
+      "path": "Mission Statement.md",
+      "blob_sha": "1245e0ba9b2251f611ac490e34eac6e753f9af73",
+      "bytes": 392
+    },
+    {
+      "path": "Onboarding Documents/Communication and Transparency.md",
+      "blob_sha": "87cbdab592a1ad019e93e69171939627b387e6c0",
+      "bytes": 5757
+    },
+    {
+      "path": "Onboarding Documents/Direct Reports.md",
+      "blob_sha": "7bd981bf792d1fb9fa792181087048060aa687b4",
+      "bytes": 807
+    },
+    {
+      "path": "Onboarding Documents/Objectives and Key Results.md",
+      "blob_sha": "987916272fddba18ca3395b1379f24fa9ed52992",
+      "bytes": 4656
+    },
+    {
+      "path": "Onboarding Documents/One on Ones.md",
+      "blob_sha": "29c74fc162cc7614790ee00afea877881250d28b",
+      "bytes": 3032
+    },
+    {
+      "path": "Onboarding Documents/Product Manifesto.md",
+      "blob_sha": "575c193e99f88e1db3116cb6fd092eefc8d84f42",
+      "bytes": 3479
+    },
+    {
+      "path": "Onboarding Documents/Welcome to Clef.md",
+      "blob_sha": "2dea3ee29e67d0d596641e66881068f8d3899864",
+      "bytes": 5955
+    },
+    {
+      "path": "Operations Documents/Budgeting.md",
+      "blob_sha": "7f2f44d3971585c1d6d4e35426ef9df8f47d7f77",
+      "bytes": 784
+    },
+    {
+      "path": "Operations Documents/Effective Meetings.md",
+      "blob_sha": "88c2e711cc06adb55d7f4a57a8efcd07bb619d8d",
+      "bytes": 1769
+    },
+    {
+      "path": "Operations Documents/Hack Weeks.md",
+      "blob_sha": "e7a65ae97fd1812d8280877c1cf31828b4260326",
+      "bytes": 1418
+    },
+    {
+      "path": "Operations Documents/Interview Process.md",
+      "blob_sha": "eea7d9bed5eeec1dc218bb955d1d46c223966571",
+      "bytes": 3146
+    },
+    {
+      "path": "Operations Documents/Onboarding.md",
+      "blob_sha": "649ce69b67e9eab2d8dcfce8e1d32a99a61e25a8",
+      "bytes": 5533
+    },
+    {
+      "path": "Operations Documents/Sharing Files.md",
+      "blob_sha": "8cfd07fcdfc9f91f39299f4564b9b22835868fd7",
+      "bytes": 1436
+    },
+    {
+      "path": "Operations Documents/Sourcing Candidates.md",
+      "blob_sha": "390944cfe34a93b383f6203e2146c9377659b69e",
+      "bytes": 4788
+    },
+    {
+      "path": "Policy Changes.md",
+      "blob_sha": "ad2b13ea0214c42507e1ee76900eab8c55a5d2bc",
+      "bytes": 6401
+    }
+  ]
+}
