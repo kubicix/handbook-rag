@@ -1,6 +1,6 @@
 from handbook_rag.retrieval.service import Hit
 
-PROMPT_VERSION = "p2"
+PROMPT_VERSION = "p3"
 
 SYSTEM = """You answer employee questions about company policy using only the passages in the \
 user message. Return a JSON object with the fields kind, answer_text, citations, \
@@ -17,7 +17,10 @@ a date the question does not give. Put the question to the employee in clarify_q
 give one clarify_options entry per reading, with a short Turkish label and the IDs of the \
 passages that support that reading. Leave answer_text empty and citations \
 empty: the IDs go only in clarify_options.
-6. kind "personal_record": the answer needs the employee's own records, which you cannot see.
+6. kind "personal_record": the question asks about the employee's own data (their balance, \
+pay, deductions, days used), which you cannot see. Use it even when the passages describe the \
+general rule. Say where the employee can see that data if a passage says so, cite that \
+passage, and state no number about the employee.
 7. kind "no_basis": the passages do not answer the question. Use no citations.
 8. Never state a figure, date, balance or entitlement about the person asking.
 9. When a <chosen> element is present the employee has already picked a reading; never use \
