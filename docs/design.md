@@ -287,9 +287,9 @@ and because it keeps the comparison independent of search-engine licence tiers.
 drops versioned passages whose validity interval does not contain the date. With
 `restrict_clause_ids` it keeps only passages of those clauses.
 
-**Measured parameters.** Candidate depth (20), context size (`K_CONTEXT`, 3),
-chunker (`fixed`) and embedding model (`bge-m3:567m`) were chosen on the dev set in M2
-and are recorded in ADRs 0004 and 0005.
+**Measured parameters.** Candidate depth (20), chunker (`fixed`) and embedding model
+(`bge-m3:567m`) were chosen on the dev set in M2 and are recorded in ADRs 0004 and 0005.
+Context size (`K_CONTEXT`) was 3 after M2 and moved to 5 on answer quality in M3 (ADR 0006).
 
 ## 8. Answer pipeline
 

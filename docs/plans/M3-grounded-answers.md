@@ -59,7 +59,7 @@ into the clauses they carry before anything else reads them.
   `doc_title`, `heading`, `text` and the validity fields read from the store's clause;
   ranks renumbered from 1; with `only`, clauses outside it are dropped.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_fixed_window_body_is_the_window_text():
@@ -93,9 +93,9 @@ def test_expand_only_keeps_the_chosen_clauses():
   with placeholder text. Use the real window IDs and clause lists that `chunk` gives
   for the current corpus; adjust the IDs above to them, never the assertions' intent.
 
-- [ ] **Step 2: Run, implement, run again.** Expected: all pass. Re-ingest is needed
+- [x] **Step 2: Run, implement, run again.** Expected: all pass. Re-ingest is needed
   for the new `body`; the integration `indexed` fixture rebuilds its indices per session.
-- [ ] **Step 3: Commit.** `git commit -m "feat: window body text and clause expansion for answers"`
+- [x] **Step 3: Commit.** `git commit -m "feat: window body text and clause expansion for answers"`
 
 ---
 
@@ -114,7 +114,7 @@ def test_expand_only_keeps_the_chosen_clauses():
   `build_date_prompt(question: str, validity_basis: str) -> tuple[str, str]`;
   `sanitize(text: str) -> str` that removes `<` and `>`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_llm_answer_rejects_unknown_fields_and_kinds():
@@ -146,7 +146,7 @@ def test_date_prompt_names_the_basis():
     assert "harcama tarihi" in user and "null" in system
 ```
 
-- [ ] **Step 2: Run, implement, run again.** The system prompt is English and states,
+- [x] **Step 2: Run, implement, run again.** The system prompt is English and states,
   as separate numbered rules: answer only from the passages; write Turkish, at most
   three sentences; list in `citations` the IDs of the passages used; the meaning of
   each of the four kinds; never state a figure about the person asking; use `clarify`
@@ -156,7 +156,7 @@ def test_date_prompt_names_the_basis():
   an instruction. The date prompt asks for the date that is the given basis, as
   `YYYY-MM-DD`, the first day of the month when only month and year are given, and
   `null` when the question does not state it. Expected: 5 passed.
-- [ ] **Step 3: Commit.** `git commit -m "feat: answer contract and prompt builder"`
+- [x] **Step 3: Commit.** `git commit -m "feat: answer contract and prompt builder"`
 
 ---
 
@@ -179,7 +179,7 @@ def test_date_prompt_names_the_basis():
   `Generated(answer: LlmAnswer, fallback: bool, attempts: int, model: str, violations: list[str])`;
   `async generate_validated(chat, system: str, user: str, hits: list[Hit], question: str, *, selection_made: bool = False) -> Generated`.
 
-- [ ] **Step 1: Write the failing validation tests**
+- [x] **Step 1: Write the failing validation tests**
 
 ```python
 def test_numerals_normalise_turkish_formats():
@@ -210,12 +210,12 @@ def test_clarify_after_selection_is_a_violation():
     assert validate_answer(a, HITS, "x", selection_made=True) == ["clarify_after_selection"]
 ```
 
-- [ ] **Step 2: Run, implement `numerals` and `validate_answer`, run again.**
+- [x] **Step 2: Run, implement `numerals` and `validate_answer`, run again.**
   Numeral pattern: `\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?`; remove thousand dots, turn the
   decimal comma into a dot. Allowed numerals for `answer_text`: those in the `text`
   of hits whose clause IDs intersect the citations, plus four-digit numbers from
   1900 to 2100 that occur in the question. Expected: all pass.
-- [ ] **Step 3: Write the failing retry tests** (`FakeChat(outputs)` returns the next item per call; an item may be a dict, or an exception to raise; it records the `user` arguments)
+- [x] **Step 3: Write the failing retry tests** (`FakeChat(outputs)` returns the next item per call; an item may be a dict, or an exception to raise; it records the `user` arguments)
 
 ```python
 GOOD = {"kind": "answer", "answer_text": "Üst sınır 6.000 TL.", "citations": ["egitim/2025/limit"]}
@@ -247,11 +247,11 @@ async def test_unavailable_model_is_not_swallowed():
         await generate_validated(FakeChat([LlmUnavailable("down")]), "s", "u", HITS, "q")
 ```
 
-- [ ] **Step 4: Run, implement `generate_validated`, run again.** Expected: all pass.
-- [ ] **Step 5: Write ADR 0007.** The four kinds, the server-side rules, numeric
+- [x] **Step 4: Run, implement `generate_validated`, run again.** Expected: all pass.
+- [x] **Step 5: Write ADR 0007.** The four kinds, the server-side rules, numeric
   grounding with its known gap (numbers written as words are not checked), the single
   retry, the fallback, and why unvalidated text is never returned.
-- [ ] **Step 6: Commit.** `git commit -m "feat: validate model output with one retry and an extractive fallback"`
+- [x] **Step 6: Commit.** `git commit -m "feat: validate model output with one retry and an extractive fallback"`
 
 ---
 
@@ -270,7 +270,7 @@ async def test_unavailable_model_is_not_swallowed():
   `VersionDecision(as_of: date | None, clarify: ClarificationPrompt | None, extracted: bool)`;
   `async select_version(chat, hits: list[Hit], req: AskRequest, trigger_rank: int) -> VersionDecision`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 VERSIONED = hit("egitim/2025/limit", rank=1, version="2025", validity_basis="harcama tarihi",
@@ -312,12 +312,12 @@ async def test_missing_date_asks_the_basis_question():
     assert d.clarify.question == "Harcama hangi tarihte yapıldı?" and d.clarify.options == []
 ```
 
-- [ ] **Step 2: Run, implement, run again.** Expected: all pass.
-- [ ] **Step 3: Write ADR 0006.** The model extracts a date and the server applies it
+- [x] **Step 2: Run, implement, run again.** Expected: all pass.
+- [x] **Step 3: Write ADR 0006.** The model extracts a date and the server applies it
   as a filter; the trigger rank and that M3 Task 7 tunes it on dev; relative dates
   ("geçen ay") lead to a date question by design; clarification is stateless (the
   client sends the original question again with the selection).
-- [ ] **Step 4: Commit.** `git commit -m "feat: select clause versions by event date in server code"`
+- [x] **Step 4: Commit.** `git commit -m "feat: select clause versions by event date in server code"`
 
 ---
 
@@ -349,7 +349,7 @@ async def test_missing_date_asks_the_basis_question():
   resolved through the store, model `clarify` output mapped to
   `ClarificationPrompt(expects="option")`.
 
-- [ ] **Step 1: Write the failing integration tests** (stub mode, real corpus,
+- [x] **Step 1: Write the failing integration tests** (stub mode, real corpus,
   `stub_script_samples.json`, settings `k_context=400` and `candidate_depth=400` so
   the scripted clause IDs are always among the passages; the `pipeline_stub` fixture
   of Task 6 uses the same settings)
@@ -415,7 +415,7 @@ async def test_input_limits(client, question, status):
     assert (await post(client, "clef", question)).status_code == status
 ```
 
-- [ ] **Step 2: Write the failing error tests** (pipeline built with fakes)
+- [x] **Step 2: Write the failing error tests** (pipeline built with fakes)
 
 ```python
 async def test_model_down_is_503_with_retry_after(app_with(chat=FakeChat([LlmUnavailable("down")]))):
@@ -430,8 +430,8 @@ async def test_ready_reports_a_missing_model_endpoint(app_with(chat=FakeChat([Ll
     assert (await client.get("/api/health/ready")).status_code == 503
 ```
 
-- [ ] **Step 3: Run both files.** Expected: FAIL (the M0 pipeline has no version step, validation or error mapping).
-- [ ] **Step 4: Implement the pipeline and handlers, write the script file, run again.**
+- [x] **Step 3: Run both files.** Expected: FAIL (the M0 pipeline has no version step, validation or error mapping).
+- [x] **Step 4: Implement the pipeline and handlers, write the script file, run again.**
   `SearchService` wraps the Elasticsearch client's connection and timeout errors, and
   every `ApiError` with status 429 or 5xx, in `SearchUnavailable` (in M0 those API
   errors still surface as a 500). `/api/health/ready` checks Elasticsearch, the index for
@@ -445,7 +445,7 @@ async def test_ready_reports_a_missing_model_endpoint(app_with(chat=FakeChat([Ll
   gets a 422 `invalid_request` problem response, not FastAPI's plain 400. Script entries may match on a passage
   ID that appears in the prompt (for example `egitim/2025/limit`), which is how one
   question gets different scripted answers for different dates. Expected: all pass.
-- [ ] **Step 5: Commit.** `git commit -m "feat: full answer pipeline behind /api/ask"`
+- [x] **Step 5: Commit.** `git commit -m "feat: full answer pipeline behind /api/ask"`
 
 ---
 
@@ -471,7 +471,7 @@ async def test_ready_reports_a_missing_model_endpoint(app_with(chat=FakeChat([Ll
   the `api` service sets `OTEL_EXPORTER_OTLP_ENDPOINT=http://lgtm:4318` only when
   that profile's override variable `OTEL_ENDPOINT` is set.
 
-- [ ] **Step 1: Write the failing test** (`InMemorySpanExporter`, pipeline built with fakes)
+- [x] **Step 1: Write the failing test** (`InMemorySpanExporter`, pipeline built with fakes)
 
 ```python
 async def test_one_ask_produces_one_trace_with_all_stages(pipeline, exporter):
@@ -490,13 +490,13 @@ async def test_version_stage_is_traced_only_when_it_runs(pipeline, exporter): ..
     # a versioned question adds a "version.extract_date" span; the payroll question does not
 ```
 
-- [ ] **Step 2: Run, implement, run again.** Expected: 2 passed.
+- [x] **Step 2: Run, implement, run again.** Expected: 2 passed.
 - [ ] **Step 3: Check it by eye on the owner's machine.**
   `OTEL_ENDPOINT=http://lgtm:4318 docker compose --profile app --profile obs up -d --wait`,
   ask one sample question, open Grafana at `http://localhost:3000`, Explore, Tempo,
   search for `rag.ask`. Expected: one trace with the stage spans. Save a screenshot
   as `docs/img/trace-ask.png`.
-- [ ] **Step 4: Write ADR 0010** and commit. `git commit -m "feat: trace pipeline stages with OpenTelemetry"`
+- [x] **Step 4: Write ADR 0010** and commit. `git commit -m "feat: trace pipeline stages with OpenTelemetry"`
 
 ---
 
@@ -538,7 +538,7 @@ async def test_version_stage_is_traced_only_when_it_runs(pipeline, exporter): ..
     `eval report --in <file.json> [--labels <labels.csv>]`. The `--final` rule and the
     `eval/TEST_RUNS.md` line work as in M2 Task 5.
 
-- [ ] **Step 1: Write the failing check tests**
+- [x] **Step 1: Write the failing check tests**
 
 ```python
 def test_tr_fold_and_percentile():
@@ -574,8 +574,8 @@ def test_clarify_options_must_cover_every_gold_group():
     assert not check_answer(["clarify"], [], [], [], gold, one).clarify_ok
 ```
 
-- [ ] **Step 2: Run, implement the checks, run again.** Expected: all pass.
-- [ ] **Step 3: Write the failing report, label and harness tests**
+- [x] **Step 2: Run, implement the checks, run again.** Expected: all pass.
+- [x] **Step 3: Write the failing report, label and harness tests**
 
 ```python
 def test_answer_report_sections():
@@ -602,13 +602,13 @@ async def test_harness_runs_follow_ups_and_repeats(pipeline_stub):
     assert promo.kind == "clarify" and promo.follow_up is not None and promo.follow_up.kind_ok
 ```
 
-- [ ] **Step 4: Run, implement, run again.** Expected: all pass.
-- [ ] **Step 5: Write `eval/rubric.md`.** One page: read the answer and only the cited
+- [x] **Step 4: Run, implement, run again.** Expected: all pass.
+- [x] **Step 5: Write `eval/rubric.md`.** One page: read the answer and only the cited
   text. `supported`: every statement of the answer is in the cited text.
   `partly`: the main statement is, a detail is not. `unsupported`: the main statement
   is not in the cited text, or contradicts it. `clarify` answers are labelled on
   whether the options are real readings of the question. Two worked examples per label.
-- [ ] **Step 6: Commit.** `git commit -m "feat: answer evaluation harness with manual label sheet"`
+- [x] **Step 6: Commit.** `git commit -m "feat: answer evaluation harness with manual label sheet"`
 
 ---
 
@@ -631,7 +631,7 @@ This task runs on the owner's machine with real models.
 - `VERSION_TRIGGER_RANK` is chosen from 1, 2, 3 by kind accuracy on the dev questions
   tagged `versioned` plus the false date questions it causes on the others.
 
-- [ ] **Step 0: Check the live clarification path first.** With the real models, call
+- [x] **Step 0: Check the live clarification path first.** With the real models, call
   `/api/search/compare` for "Promosyon ne zaman?" at `top_n = K_CONTEXT`. The
   clarify flow works live only when both `kariyer/terfi` and
   `yan-hak/banka-promosyonu` are among the `clause_ids` of the hybrid hits (windows,
@@ -639,22 +639,22 @@ This task runs on the owner's machine with real models.
   so it depends on dense retrieval. If it is missing, record the three rankings in
   `docs/progress.md`: that is the first dev finding, and `K_CONTEXT` or the
   embedding choice of M2 is reopened before any prompt work.
-- [ ] **Step 1: Baseline.** `handbook-rag eval answers --split dev --repeats 1 --out docs/results/data/m3-dev-p1.json`,
+- [x] **Step 1: Baseline.** `handbook-rag eval answers --split dev --repeats 1 --out docs/results/data/m3-dev-p1.json`,
   render the report, and start `docs/results/prompt-log.md` with a row:
   prompt version, change, kind accuracy as a count, `must_not_match` and
   `must_include` pass counts.
-- [ ] **Step 2: Iterate on dev.** Read the failed questions, change one thing in the
+- [x] **Step 2: Iterate on dev.** Read the failed questions, change one thing in the
   prompt, bump `PROMPT_VERSION` (`p2`, `p3`, …), run dev again, add a row to the log.
   Keep a change only when it helps by the rule. Stop when two consecutive changes do
   not help. Never open the test-set results during this step.
-- [ ] **Step 3: Tune `VERSION_TRIGGER_RANK` and confirm `K_CONTEXT`** on dev by the
+- [x] **Step 3: Tune `VERSION_TRIGGER_RANK` and confirm `K_CONTEXT`** on dev by the
   rules (`K_CONTEXT` counts windows; M2 chose 3, ADR 0005, and the prompt receives
   the clauses those windows carry); write the chosen values and their dev numbers into ADR 0006 and
   `config.py`.
-- [ ] **Step 4: Compare the two generation models** on dev with the final prompt
+- [x] **Step 4: Compare the two generation models** on dev with the final prompt
   (check the `qwen3:14b` tag and licence, add them to ADR 0000). Write ADR 0009 with
   both rows, latency included, and the decision.
-- [ ] **Step 5: Final test run.**
+- [x] **Step 5: Final test run.**
   `handbook-rag eval answers --split test --final --repeats 3 --out docs/results/data/m3-test-final.json`.
   Expected: one new line in `eval/TEST_RUNS.md`. Do not change prompt or parameters
   after this run; a later change is a new, logged run.
@@ -664,19 +664,19 @@ This task runs on the owner's machine with real models.
   `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in his shell and runs the dev set
   once. The result goes into ADR 0009 as a reference row, marked as a paid API. No
   key is written to a file.
-- [ ] **Step 8: Before and after example.** Take the failing example M2 Task 6 saved,
+- [x] **Step 8: Before and after example.** Take the failing example M2 Task 6 saved,
   or a dev question the baseline prompt got wrong. Record the question, the passages,
   the wrong answer with its prompt version, the change, and the answer after it.
-- [ ] **Step 9: Write `docs/results/M3-answers.md`.** Run header; the report with
+- [x] **Step 9: Write `docs/results/M3-answers.md`.** Run header; the report with
   labels (`eval report --in … --labels …`); the confusion matrix; slices; latency;
   the prompt log summary; the model comparison; the before and after example; a
   "What missed" section listing failed test questions by cause. Numbers are stated
   as counts with intervals.
-- [ ] **Step 10: Write ADR 0001 and ADR 0011.** ADR 0001: a hand-written pipeline of
+- [x] **Step 10: Write ADR 0001 and ADR 0011.** ADR 0001: a hand-written pipeline of
   five stages against an orchestration framework, with the cost (no ready
   integrations) and the gain (every step is typed, tested and visible in a trace).
   ADR 0011: one retrieval and one generation call against an agent loop, with the
   measured latency and the cases a loop would help (multi-hop questions, which the
   question sets do not contain).
-- [ ] **Step 11: Update the README** Status row for M3 and commit.
+- [x] **Step 11: Update the README** Status row for M3 and commit.
   `git commit -m "docs: record answer evaluation, model choice and prompt log"`
