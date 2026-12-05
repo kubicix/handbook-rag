@@ -79,3 +79,11 @@ def test_clarify_expects_must_match_and_citation_is_not_scored() -> None:
     c = check_answer(["clarify"], [], [], [], gold, clarify_resp([["a/b"]]))
     assert c.clarify_ok is False
     assert check_answer(["answer"], [], [], [], gold, resp("answer", "x", [])).clarify_ok is None
+
+
+def test_clarify_response_is_not_scored_on_answer_text() -> None:
+    c = check_answer(
+        ["answer", "clarify"], ["a/b"], ["nisan"], ["\\d+"], None, clarify_resp([["a/b"]])
+    )
+    assert c.kind_ok and c.must_include_ok is None and c.must_not_match_ok is None
+    assert c.failed() == []

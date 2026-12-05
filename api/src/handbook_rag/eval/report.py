@@ -240,20 +240,35 @@ def _failed_follow_up(checks: Checks | None) -> list[str]:
     return checks.failed() if checks is not None else []
 
 
+def _per_repeat(rows: list[AnswerRow]) -> str:
+    repeats = sorted({r.repeat for r in rows})
+    parts = []
+    for n in repeats:
+        in_repeat = [r for r in rows if r.repeat == n]
+        parts.append(f"r{n} {sum(r.checks.kind_ok for r in in_repeat)}/{len(in_repeat)}")
+    return "- Kind accuracy per repeat: " + ", ".join(parts)
+
+
 def render_answer_markdown(report: AnswerReport, labels: dict[str, Label] | None = None) -> str:
     rows = report.rows
+    first = [r for r in rows if r.repeat == 1]
+    note = (
+        f"Counts, rates and intervals use repeat 1 only: n = {len(first)} questions "
+        "(repeats at temperature 0 are near-duplicates, so pooling would narrow the "
+        f"intervals). Latency is pooled over all {len(rows)} rows."
+    )
     sections = [
         _header("Answer evaluation", report.info, report.config),
-        ["", f"Rows are question x repeat: {len(rows)} in total.", "", "## All questions", ""],
-        _answer_block(rows),
-        [""],
-        _confusion(rows),
-        _answer_slices("By collection", rows, lambda r: [r.collection]),
-        _answer_slices("By family", rows, lambda r: [r.family]),
-        _answer_slices("By tag", rows, lambda r: r.tags),
+        ["", note, "", "## All questions", ""],
+        _answer_block(first),
+        [_per_repeat(rows), ""],
+        _confusion(first),
+        _answer_slices("By collection", first, lambda r: [r.collection]),
+        _answer_slices("By family", first, lambda r: [r.family]),
+        _answer_slices("By tag", first, lambda r: r.tags),
         _stability(rows),
         _latency(rows),
         _faithfulness(rows, labels) if labels else [],
-        _failed(rows),
+        _failed(first),
     ]
     return "\n".join(line for section in sections for line in section) + "\n"

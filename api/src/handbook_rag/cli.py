@@ -243,6 +243,11 @@ def report_command(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as error:
         print(f"cannot read labels: {error}", file=sys.stderr)
         return 2
+    unknown = sorted(set(labels or {}) - {r.question_id for r in report.rows})
+    if unknown:
+        print(
+            f"warning: labels for questions not in this run: {', '.join(unknown)}", file=sys.stderr
+        )
     print(render_answer_markdown(report, labels), end="")
     return 0
 

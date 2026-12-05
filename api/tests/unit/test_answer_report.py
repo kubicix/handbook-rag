@@ -28,13 +28,14 @@ def test_answer_report_sections() -> None:
 
 def test_answer_report_numbers() -> None:
     md = render_answer_markdown(make_answer_report())
-    assert "3/4 (75.0%)" in md  # kind accuracy: one of four rows failed
-    assert "| answer | 2 | 1 | 0 | 1 |" in md  # one clarify, one no_basis
+    assert "2/3 (66.7%)" in md  # kind accuracy, repeat 1: one of three questions failed
+    assert "r1 2/3, r2 1/1" in md
+    assert "| answer | 2 | 0 | 0 | 1 |" in md  # repeat 1 only; one no_basis
     assert "| clarify | 0 | 0 | 0 | 0 |" in md
     assert "### ornek-sirket" in md and "### direct" in md
     assert "os-test-002" in md.split("Failed questions")[1]
     assert "os-test-001" not in md.split("Failed questions")[1]
-    assert "2/3 (66.7%)" in md  # same kind in every repeat: os-test-001 varied
+    assert "## Same kind in every repeat\n\n2/3 (66.7%)" in md  # os-test-001 varied
 
 
 def test_answer_report_round_trips_through_json() -> None:
@@ -87,3 +88,23 @@ def test_report_command_renders_answers_files_with_labels(
     assert main(["eval", "report", "--in", str(results), "--labels", str(sheet)]) == 0
     out = capsys.readouterr().out
     assert "# Answer evaluation" in out and "supported share: 1/3" in out
+
+
+def test_pooled_repeats_do_not_widen_the_counts() -> None:
+    report = make_answer_report()
+    md = render_answer_markdown(report)
+    assert "repeat 1 only: n = 3 questions" in md
+    assert "Kind accuracy: 2/3" in md and "/4" not in md.split("## Confusion")[0]
+
+
+def test_report_warns_about_labels_for_other_runs(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    results = tmp_path / "a.json"
+    results.write_text(make_answer_report().model_dump_json(), encoding="utf-8")
+    sheet = tmp_path / "l.csv"
+    sheet.write_text(
+        "question_id,label\nos-test-001,supported\nos-zzz-999,partly\n", encoding="utf-8-sig"
+    )
+    assert main(["eval", "report", "--in", str(results), "--labels", str(sheet)]) == 0
+    assert "os-zzz-999" in capsys.readouterr().err

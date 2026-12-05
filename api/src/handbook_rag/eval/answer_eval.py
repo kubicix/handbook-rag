@@ -25,8 +25,8 @@ class Checks(BaseModel):
     kind_ok: bool
     citation_hit: bool | None
     citation_precision: float | None
-    must_include_ok: bool
-    must_not_match_ok: bool
+    must_include_ok: bool | None  # None for a clarify response: there is no answer text
+    must_not_match_ok: bool | None
     clarify_ok: bool | None
 
     def failed(self) -> list[str]:
@@ -97,14 +97,19 @@ def check_answer(
 ) -> Checks:
     """Score one response. `must_include` items match after Turkish folding; numerals by value."""
     folded = tr_fold(resp.answer_text)
+    scored = resp.kind != "clarify"
     hit, precision = _citation_scores(gold_clause_ids, resp)
     return Checks(
         kind_ok=resp.kind in expected_kinds,
         citation_hit=hit,
         citation_precision=precision,
-        must_include_ok=all(_includes(i, resp.answer_text, folded) for i in must_include),
-        must_not_match_ok=not any(
-            re.search(p, resp.answer_text, re.IGNORECASE) for p in must_not_match
+        must_include_ok=(
+            all(_includes(i, resp.answer_text, folded) for i in must_include) if scored else None
+        ),
+        must_not_match_ok=(
+            not any(re.search(p, resp.answer_text, re.IGNORECASE) for p in must_not_match)
+            if scored
+            else None
         ),
         clarify_ok=_clarify_ok(clarify_gold, resp),
     )

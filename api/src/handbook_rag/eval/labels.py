@@ -51,7 +51,14 @@ def import_labels(path: Path) -> dict[str, Label]:
     labels: dict[str, Label] = {}
     problems = []
     with path.open(encoding=_ENCODING, newline="") as handle:
-        for number, record in enumerate(csv.DictReader(handle), start=2):
+        header = handle.readline()
+        handle.seek(0)
+        delimiter = ";" if header.count(";") > header.count(",") else ","  # Turkish Excel: ";"
+        reader = csv.DictReader(handle, delimiter=delimiter)
+        missing = [c for c in ("question_id", "label") if c not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"{path}: column {', '.join(missing)} is missing from the header")
+        for number, record in enumerate(reader, start=2):
             value = (record.get("label") or "").strip().lower()
             if value in allowed:
                 labels[record["question_id"]] = value  # type: ignore[assignment]

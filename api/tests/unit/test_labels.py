@@ -34,3 +34,20 @@ def test_labels_are_case_and_space_tolerant(tmp_path: Path) -> None:
     export_label_sheet(make_rows(1), FakeStore(), sheet)  # type: ignore[arg-type]
     fill(sheet, [" Supported "])
     assert import_labels(sheet) == {"os-test-001": "supported"}
+
+
+def test_semicolon_sheet_from_turkish_excel(tmp_path: Path) -> None:
+    sheet = tmp_path / "l.csv"
+    sheet.write_text(
+        "question_id;question;kind;answer_text;cited_text;label;note\n"
+        "os-test-001;Soru, ve virgül;answer;Cevap;Metin;supported;\n",
+        encoding="utf-8-sig",
+    )
+    assert import_labels(sheet) == {"os-test-001": "supported"}
+
+
+def test_missing_column_is_named(tmp_path: Path) -> None:
+    sheet = tmp_path / "l.csv"
+    sheet.write_text("question_id,question\nos-test-001,x\n", encoding="utf-8-sig")
+    with pytest.raises(ValueError, match="label"):
+        import_labels(sheet)

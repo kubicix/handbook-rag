@@ -6,6 +6,9 @@ Read the answer and only the cited text in the label sheet (`cited_text`). Do no
 know about the company, and do not look at the other passages. If the answer is right in
 reality but the cited text does not say it, it is not supported.
 
+Open and save the sheet as "CSV UTF-8" (comma or semicolon separated both work), so the
+Turkish characters survive.
+
 Fill the `label` column with exactly one of `supported`, `partly`, `unsupported`. Use `note` for
 a short reason when the label is `partly` or `unsupported`.
 
