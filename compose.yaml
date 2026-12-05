@@ -37,19 +37,21 @@ services:
       K_CONTEXT: ${K_CONTEXT:-3}
       CHUNKER: ${CHUNKER:-fixed}
       CANDIDATE_DEPTH: ${CANDIDATE_DEPTH:-20}
+      RETRIEVAL_METHOD: ${RETRIEVAL_METHOD:-hybrid}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
       - "8000:8000"
     volumes:
       - ./data/collections:/data:ro
-      - ${STUB_SCRIPT_FILE:-./api/tests/fixtures/mini/stub_script.json}:/stub/script.json:ro
+      - ${STUB_SCRIPT_FILE:-./api/tests/fixtures/stub_script_samples.json}:/stub/script.json:ro
+    # Live, not ready: ready needs the index, which exists only after ingest.
     healthcheck:
       test:
         - CMD
         - python
         - -c
-        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/ready', timeout=5)"
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/live', timeout=5)"
       interval: 5s
       timeout: 10s
       retries: 20

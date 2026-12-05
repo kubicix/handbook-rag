@@ -11,6 +11,7 @@ from handbook_rag.answer.pipeline import AnswerPipeline
 from handbook_rag.answer.schema import AskRequest
 from handbook_rag.api.app import create_app
 from handbook_rag.config import Settings, get_settings
+from handbook_rag.corpus.store import CorpusStore
 from handbook_rag.llm.stub import StubChat
 from handbook_rag.retrieval.service import SearchService, SearchUnavailable
 
@@ -34,9 +35,11 @@ class RecordingSearch:
 async def test_pipeline_searches_with_the_configured_chunker(chunker: str) -> None:
     settings = Settings(_env_file=None, llm_provider="stub", chunker=chunker)  # type: ignore[arg-type]
     search = RecordingSearch()
-    pipeline = AnswerPipeline(search, StubChat(None), settings)  # type: ignore[arg-type]
+    store = CorpusStore(REPO_DATA)
+    pipeline = AnswerPipeline(search, StubChat(None), store, settings)  # type: ignore[arg-type]
     await pipeline.ask(AskRequest(collection_id="ornek-sirket", question="izin"))
     assert [c["chunker"] for c in search.calls] == [chunker]
+    assert [c["method"] for c in search.calls] == ["hybrid"]
 
 
 @pytest.mark.parametrize("chunker", ["clause", "fixed"])

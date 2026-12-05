@@ -2,7 +2,7 @@ import asyncio
 from datetime import date
 from typing import Any, Literal
 
-from elasticsearch import AsyncElasticsearch, NotFoundError, TransportError
+from elasticsearch import ApiError, AsyncElasticsearch, NotFoundError, TransportError
 from pydantic import BaseModel
 
 from handbook_rag.config import Settings
@@ -15,7 +15,7 @@ Method = Literal["bm25", "dense", "hybrid"]
 
 
 class SearchUnavailable(Exception):
-    """Elasticsearch cannot be reached, or the index for the request does not exist."""
+    """Elasticsearch cannot be reached or is overloaded, or the index for the request is missing."""
 
 
 class Hit(BaseModel):
@@ -136,6 +136,10 @@ class SearchService:
             )
         except NotFoundError as exc:
             raise SearchUnavailable(f"index {index} does not exist; run ingest") from exc
+        except ApiError as exc:
+            if exc.status_code == 429 or exc.status_code >= 500:
+                raise SearchUnavailable(f"Elasticsearch answered {exc.status_code}") from exc
+            raise
         except TransportError as exc:
             raise SearchUnavailable(f"Elasticsearch is unreachable: {exc}") from exc
         return [_hit(rank, raw) for rank, raw in enumerate(resp["hits"]["hits"], start=1)]

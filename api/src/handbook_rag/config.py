@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     k_context: int = 3
     chunker: Literal["clause", "fixed"] = "fixed"
     candidate_depth: int = 20
+    retrieval_method: Literal["bm25", "dense", "hybrid"] = "hybrid"
     version_trigger_rank: int = 2
     data_dir: Path = Path("data/collections")
     otel_exporter_otlp_endpoint: str | None = None

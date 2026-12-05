@@ -443,7 +443,7 @@ Configuration (environment, loaded by `pydantic-settings`): `ES_URL`,
 `LLM_BASE_URL` (default `http://ollama:11434/v1`), `LLM_API_KEY`, `LLM_MODEL`,
 `EMBED_BASE_URL`, `EMBED_MODEL`, `LLM_PROVIDER` (`openai_compat` or `stub`),
 `STUB_SCRIPT`, `LLM_TIMEOUT_S`, `K_CONTEXT`, `CHUNKER`, `CANDIDATE_DEPTH`,
-`VERSION_TRIGGER_RANK`, `DATA_DIR`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
+`RETRIEVAL_METHOD`, `VERSION_TRIGGER_RANK`, `DATA_DIR`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
 **Stub mode.** `LLM_PROVIDER=stub` replaces both clients. The stub embedder hashes
 character trigrams into 64 dimensions; the stub chat client answers from a script

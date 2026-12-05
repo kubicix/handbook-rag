@@ -13,6 +13,13 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.effective_embed_base_url == s.llm_base_url
 
 
+def test_retrieval_method_defaults_to_hybrid(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("RETRIEVAL_METHOD", raising=False)
+    assert Settings(_env_file=None).retrieval_method == "hybrid"
+    monkeypatch.setenv("RETRIEVAL_METHOD", "bm25")
+    assert Settings(_env_file=None).retrieval_method == "bm25"
+
+
 def test_env_override(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "stub")
     monkeypatch.setenv("K_CONTEXT", "8")
