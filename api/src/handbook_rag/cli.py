@@ -4,21 +4,25 @@ import json
 import sys
 from pathlib import Path
 
+from handbook_rag.answer.pipeline import AnswerPipeline
 from handbook_rag.config import Settings, get_settings
 from handbook_rag.corpus.clef_import import import_clef
 from handbook_rag.corpus.loader import collection_ids, corpus_stats, load_collection
+from handbook_rag.corpus.store import CorpusStore
 from handbook_rag.corpus.validate import validate_collection
+from handbook_rag.eval.answer_eval import AnswerReport, run_answer_eval
 from handbook_rag.eval.compare import CompareResult, compare_runs
 from handbook_rag.eval.dataset import load_questions
 from handbook_rag.eval.freeze import check_frozen, freeze
-from handbook_rag.eval.report import render_retrieval_markdown
+from handbook_rag.eval.labels import export_label_sheet, import_labels
+from handbook_rag.eval.report import render_answer_markdown, render_retrieval_markdown
 from handbook_rag.eval.retrieval_eval import (
     RetrievalReport,
     load_report,
     run_retrieval_eval,
     select_cross_lingual,
 )
-from handbook_rag.eval.runinfo import collect_run_info, git_state
+from handbook_rag.eval.runinfo import RunInfo, collect_run_info, git_state
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import CHUNKERS, ingest
 from handbook_rag.llm.factory import make_clients
@@ -125,17 +129,23 @@ def _out_label(out: Path, repo: Path) -> str:
         return resolved.as_posix()
 
 
-def retrieval_command(args: argparse.Namespace) -> int:
-    """Run `eval retrieval`; a test-split run needs --final and is logged in TEST_RUNS.md."""
+def _split_refusal(args: argparse.Namespace) -> str | None:
+    """Why the split/--final combination is refused, if it is."""
     if args.split == "test" and not args.final:
-        print("test split needs --final and a line in eval/TEST_RUNS.md", file=sys.stderr)
-        return 2
+        return "test split needs --final and a line in eval/TEST_RUNS.md"
     if args.final and args.split != "test":
-        print("--final is only for --split test; a dev run is not logged", file=sys.stderr)
+        return "--final is only for --split test; a dev run is not logged"
+    return None
+
+
+def _run_context(args: argparse.Namespace, what: str) -> tuple[Path, Settings] | int:
+    """Repository and settings of an eval run, or the exit code 2 after printing the reason."""
+    if (reason := _split_refusal(args)) is not None:
+        print(reason, file=sys.stderr)
         return 2
     settings = get_settings()
     if settings.llm_provider == "stub":
-        print("stub mode cannot measure retrieval; unset LLM_PROVIDER=stub", file=sys.stderr)
+        print(f"stub mode cannot measure {what}; unset LLM_PROVIDER=stub", file=sys.stderr)
         return 2
     repo = args.repo if args.repo is not None else find_repo_root()
     if repo is None:
@@ -146,6 +156,21 @@ def retrieval_command(args: argparse.Namespace) -> int:
         return 2
     if "data_dir" not in settings.model_fields_set:
         settings = settings.model_copy(update={"data_dir": repo / "data" / "collections"})
+    return repo, settings
+
+
+def _log_test_run(repo: Path, info: RunInfo, kind: str, out: Path) -> None:
+    line = f"| {info.date} | {info.commit} | {kind} | {_out_label(out, repo)} |"
+    with (repo / TEST_RUNS).open("a", encoding="utf-8", newline="\n") as log:
+        log.write(line + "\n")
+
+
+def retrieval_command(args: argparse.Namespace) -> int:
+    """Run `eval retrieval`; a test-split run needs --final and is logged in TEST_RUNS.md."""
+    context = _run_context(args, "retrieval")
+    if isinstance(context, int):
+        return context
+    repo, settings = context
     args.chunker = args.chunker or settings.chunker
     args.index_lang = args.index_lang or args.lang
     try:
@@ -155,11 +180,81 @@ def retrieval_command(args: argparse.Namespace) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     if args.final:
-        info = report.info
-        out = _out_label(args.out, repo)
-        line = f"| {info.date} | {info.commit} | retrieval | {out} |"
-        with (repo / TEST_RUNS).open("a", encoding="utf-8", newline="\n") as log:
-            log.write(line + "\n")
+        _log_test_run(repo, report.info, "retrieval", args.out)
+    print(f"wrote {args.out}")
+    return 0
+
+
+async def _answer_report(args: argparse.Namespace, repo: Path, settings: Settings) -> AnswerReport:
+    questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
+    es = make_es(settings)
+    try:
+        chat, embedder = make_clients(settings)
+        pipeline = AnswerPipeline(
+            SearchService(es, embedder, settings), chat, CorpusStore(settings.data_dir), settings
+        )
+        info = await collect_run_info(settings, args.split, args.repeats, repo=repo)
+        rows = await run_answer_eval(pipeline, questions, repeats=args.repeats)
+    finally:
+        await es.close()
+    config = {
+        "retrieval_method": settings.retrieval_method,
+        "k_context": settings.k_context,
+        "candidate_depth": settings.candidate_depth,
+        "chunker": settings.chunker,
+        "questions in split": len(questions),
+    }
+    return AnswerReport(info=info, config=config, rows=rows)
+
+
+def answers_command(args: argparse.Namespace) -> int:
+    """Run `eval answers`; a test-split run needs --final and is logged in TEST_RUNS.md."""
+    context = _run_context(args, "answers")
+    if isinstance(context, int):
+        return context
+    repo, settings = context
+    try:
+        report = asyncio.run(_answer_report(args, repo, settings))
+    except SearchUnavailable as error:
+        raise SystemExit(str(error)) from error
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(report.model_dump_json(indent=2), encoding="utf-8", newline="\n")
+    if args.final:
+        _log_test_run(repo, report.info, "answers", args.out)
+    print(f"wrote {args.out}")
+    return 0
+
+
+def _is_answer_file(path: Path) -> bool:
+    return bool(json.loads(path.read_text(encoding="utf-8")).get("kind") == "answers")
+
+
+def report_command(args: argparse.Namespace) -> int:
+    """Run `eval report`: render a retrieval or an answers results file as Markdown."""
+    if not _is_answer_file(args.input):
+        if args.labels is not None:
+            print("--labels only applies to an answers results file", file=sys.stderr)
+            return 2
+        print(render_retrieval_markdown(load_report(args.input)), end="")
+        return 0
+    report = AnswerReport.model_validate_json(args.input.read_text(encoding="utf-8"))
+    try:
+        labels = import_labels(args.labels) if args.labels is not None else None
+    except (OSError, ValueError) as error:
+        print(f"cannot read labels: {error}", file=sys.stderr)
+        return 2
+    print(render_answer_markdown(report, labels), end="")
+    return 0
+
+
+def labels_command(args: argparse.Namespace) -> int:
+    """Run `eval labels export`: write the manual label sheet of an answers results file."""
+    report = AnswerReport.model_validate_json(args.input.read_text(encoding="utf-8"))
+    data_dir = get_settings().data_dir
+    if not data_dir.is_dir() and (repo := find_repo_root()) is not None:
+        data_dir = repo / "data" / "collections"
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    export_label_sheet(report.rows, CorpusStore(data_dir), args.out)
     print(f"wrote {args.out}")
     return 0
 
@@ -214,9 +309,12 @@ def eval_command(args: argparse.Namespace) -> int:
     """Run an `eval` subcommand: freeze, check-frozen, retrieval or report."""
     if args.eval_command == "retrieval":
         return retrieval_command(args)
+    if args.eval_command == "answers":
+        return answers_command(args)
+    if args.eval_command == "labels":
+        return labels_command(args)
     if args.eval_command == "report":
-        print(render_retrieval_markdown(load_report(args.input)), end="")
-        return 0
+        return report_command(args)
     if args.eval_command == "compare":
         return compare_command(args)
     repo = args.repo if args.repo is not None else find_repo_root()
@@ -285,6 +383,18 @@ def main(argv: list[str] | None = None) -> int:
     retrieval_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
     report_cmd = eval_commands.add_parser("report", help="Render a results file as Markdown.")
     report_cmd.add_argument("--in", dest="input", type=Path, required=True)
+    report_cmd.add_argument("--labels", type=Path, help="Filled label sheet (answers files).")
+    answers_cmd = eval_commands.add_parser("answers", help="Run the answer pipeline on a split.")
+    answers_cmd.add_argument("--split", choices=("dev", "test"), required=True)
+    answers_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
+    answers_cmd.add_argument("--repeats", type=_positive_int, default=3)
+    answers_cmd.add_argument("--out", type=Path, required=True, help="JSON results file.")
+    answers_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
+    labels_cmd = eval_commands.add_parser("labels", help="Manual faithfulness label sheet.")
+    labels_commands = labels_cmd.add_subparsers(dest="labels_command", required=True)
+    export_cmd = labels_commands.add_parser("export", help="Write the sheet for repeat 1.")
+    export_cmd.add_argument("--in", dest="input", type=Path, required=True)
+    export_cmd.add_argument("--out", type=Path, required=True, help="CSV label sheet.")
     compare_cmd = eval_commands.add_parser("compare", help="Pair two results files on Hit@k.")
     compare_cmd.add_argument("--a", type=Path, required=True, help="First JSON results file.")
     compare_cmd.add_argument("--b", type=Path, required=True, help="Second JSON results file.")
