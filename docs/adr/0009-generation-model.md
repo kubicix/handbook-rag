@@ -40,6 +40,12 @@ run aborted on a timeout.
    kind accuracy fell to 17/32, 19 answers fell back, and p95 latency rose above 110
    seconds. Set the variable to an empty value for a provider that rejects `"none"`.
 
+## Context length
+
+Ollama served both models with its default context of 4096 tokens. The longest prompt in
+the dev runs was 2789 tokens (server log), so no prompt was truncated at `K_CONTEXT` 5. The
+thinking run hit the limit 30 times because generation ran until the context was full.
+
 ## Hosted reference
 
 No hosted-model row was run (owner task O5 is optional and was not requested).
