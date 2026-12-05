@@ -32,6 +32,7 @@ from handbook_rag.index.mappings import index_name
 from handbook_rag.llm.client import ChatClient, Embedder, LlmOutputError
 from handbook_rag.llm.factory import make_clients
 from handbook_rag.retrieval.service import SearchService
+from handbook_rag.telemetry import setup_telemetry
 
 MODEL_PROBE_TIMEOUT_S = 2.0
 
@@ -80,6 +81,7 @@ def create_app(
     Tests may pass their own clients; a given Elasticsearch client is not closed by the app.
     """
     settings = settings or get_settings()
+    setup_telemetry(settings)
     owns_es = es is None
     es_client = es if es is not None else make_es(settings)
     if chat is None or embedder is None:

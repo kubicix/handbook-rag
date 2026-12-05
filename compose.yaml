@@ -38,6 +38,7 @@ services:
       CHUNKER: ${CHUNKER:-fixed}
       CANDIDATE_DEPTH: ${CANDIDATE_DEPTH:-20}
       RETRIEVAL_METHOD: ${RETRIEVAL_METHOD:-hybrid}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -56,6 +57,13 @@ services:
       timeout: 10s
       retries: 20
       start_period: 10s
+
+  lgtm:
+    image: grafana/otel-lgtm:0.42.0
+    profiles: ["obs"]
+    ports:
+      - "3000:3000"
+      - "4318:4318"
 
   ollama:
     image: ollama/ollama:0.40.19

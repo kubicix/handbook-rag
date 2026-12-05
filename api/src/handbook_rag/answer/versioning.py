@@ -8,6 +8,7 @@ from handbook_rag.answer.prompts import build_date_prompt
 from handbook_rag.answer.schema import AskRequest, BasisDate, ClarificationPrompt
 from handbook_rag.llm.client import ChatClient, LlmOutputError
 from handbook_rag.retrieval.service import Hit
+from handbook_rag.telemetry import stage
 
 
 @dataclass(frozen=True)
@@ -29,9 +30,10 @@ async def extract_basis_date(chat: ChatClient, question: str, validity_basis: st
     """The date the question states, or None. A year the question does not contain is rejected."""
     system, user = build_date_prompt(question, validity_basis)
     try:
-        result = await chat.complete_json(
-            system=system, user=user, schema=BasisDate.model_json_schema()
-        )
+        with stage("version.extract_date"):
+            result = await chat.complete_json(
+                system=system, user=user, schema=BasisDate.model_json_schema()
+            )
         found = BasisDate.model_validate(result.data).date
     except (LlmOutputError, ValidationError):
         return None

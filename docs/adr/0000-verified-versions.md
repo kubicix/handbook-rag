@@ -32,7 +32,9 @@ resolved release from `api/uv.lock`.
 | ruff | 0.17 | 0.17.6 | pypi.org/pypi/ruff |
 | mypy | 2.4 | 2.4.1 | pypi.org/pypi/mypy |
 | types-pyyaml | not listed | 6.0.12.20261122 | pypi.org/pypi/types-pyyaml |
-| opentelemetry-sdk | 1.45.x | 1.45.3 available; not installed yet (added with the tracing task) | pypi.org/pypi/opentelemetry-sdk |
+| opentelemetry-sdk | 1.45.x | 1.45.3 | pypi.org/pypi/opentelemetry-sdk |
+| opentelemetry-exporter-otlp-proto-http | not listed | 1.45.3 | pypi.org/pypi/opentelemetry-exporter-otlp-proto-http |
+| grafana/otel-lgtm (Compose profile `obs`) | not listed | 0.42.0 (pushed 2026-12-04) | hub.docker.com/v2/repositories/grafana/otel-lgtm/tags; image not pulled yet |
 | uv | 0.13.x | 0.11.7 installed (see deviations) | `uv --version` |
 | Node | `^24.15` | 24.22.1 | `node --version` |
 | Angular | 22.3 | 22.3.2 (`@angular/core`) | registry.npmjs.org/@angular/core/latest |

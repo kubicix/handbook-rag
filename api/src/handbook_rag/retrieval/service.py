@@ -10,6 +10,7 @@ from handbook_rag.index.mappings import index_name
 from handbook_rag.llm.client import Embedder
 from handbook_rag.retrieval.filters import build_filters
 from handbook_rag.retrieval.fusion import rrf_fuse
+from handbook_rag.telemetry import stage
 
 Method = Literal["bm25", "dense", "hybrid"]
 
@@ -57,14 +58,16 @@ class SearchService:
         depth = self._settings.candidate_depth
         if method == "bm25":
             return await self._bm25(name, filters, query, top_n, restrict_clause_ids)
-        vector = (await self._embedder.embed([query]))[0]
+        with stage("embed.query"):
+            vector = (await self._embedder.embed([query]))[0]
         if method == "dense":
             return await self._dense(name, filters, vector, top_n)
         bm25, dense = await asyncio.gather(
             self._bm25(name, filters, query, depth, restrict_clause_ids),
             self._dense(name, filters, vector, depth),
         )
-        return _fuse(bm25, dense, top_n)
+        with stage("fuse.rrf"):
+            return _fuse(bm25, dense, top_n)
 
     async def search_all(
         self,
@@ -104,6 +107,17 @@ class SearchService:
         size: int,
         restrict_clause_ids: list[str] | None,
     ) -> list[Hit]:
+        with stage("retrieve.bm25", method="bm25"):
+            return await self._bm25_query(index, filters, query, size, restrict_clause_ids)
+
+    async def _bm25_query(
+        self,
+        index: str,
+        filters: list[dict[str, Any]],
+        query: str,
+        size: int,
+        restrict_clause_ids: list[str] | None,
+    ) -> list[Hit]:
         match = {
             "multi_match": {
                 "query": query,
@@ -118,6 +132,12 @@ class SearchService:
         return await self._run(index, size, query=es_query)
 
     async def _dense(
+        self, index: str, filters: list[dict[str, Any]], vector: list[float], size: int
+    ) -> list[Hit]:
+        with stage("retrieve.dense", method="dense"):
+            return await self._dense_query(index, filters, vector, size)
+
+    async def _dense_query(
         self, index: str, filters: list[dict[str, Any]], vector: list[float], size: int
     ) -> list[Hit]:
         knn = {

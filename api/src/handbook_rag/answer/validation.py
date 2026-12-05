@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from pydantic import ValidationError
 
 from handbook_rag.answer.schema import LlmAnswer
-from handbook_rag.llm.client import ChatClient, LlmOutputError
+from handbook_rag.llm.client import ChatClient, ChatResult, LlmOutputError
 from handbook_rag.retrieval.service import Hit
+from handbook_rag.telemetry import stage
 
 FALLBACK_TEXT = (
     "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir."
@@ -22,6 +23,8 @@ class Generated:
     attempts: int
     model: str
     violations: list[str]
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
 
 
 def numerals(text: str) -> set[str]:
@@ -107,6 +110,36 @@ def _retry_user(user: str, violations: list[str]) -> str:
     )
 
 
+async def _attempt(
+    chat: ChatClient,
+    system: str,
+    current: str,
+    hits: list[Hit],
+    question: str,
+    selection_made: bool,
+    timings: dict[str, float] | None,
+) -> tuple[LlmAnswer | None, ChatResult | None, list[str]]:
+    """One model call and its validation: the answer when valid, the raw result, the violations."""
+    result: ChatResult | None = None
+    try:
+        with stage("generate", timings):
+            result = await chat.complete_json(
+                system=system, user=current, schema=LlmAnswer.model_json_schema()
+            )
+        answer = LlmAnswer.model_validate(result.data)
+        with stage("validate", timings):
+            found = validate_answer(answer, hits, question, selection_made=selection_made)
+    except LlmOutputError:
+        return None, result, ["malformed_output"]
+    except ValidationError:
+        return None, result, ["schema_violation"]
+    return (None if found else answer), result, found
+
+
+def _add(total: int | None, part: int | None) -> int | None:
+    return total if part is None else (total or 0) + part
+
+
 async def generate_validated(
     chat: ChatClient,
     system: str,
@@ -115,26 +148,30 @@ async def generate_validated(
     question: str,
     *,
     selection_made: bool = False,
+    timings: dict[str, float] | None = None,
 ) -> Generated:
-    """Ask the model, validate, retry once with the violations, else fall back."""
+    """Ask the model, validate, retry once with the violations, else fall back.
+
+    With `timings`, the milliseconds of the model calls and of the validation are added to
+    its `generate` and `validate` keys, summed over attempts; token counts are summed too.
+    """
     violations: list[str] = []
     model = ""
+    tokens: list[int | None] = [None, None]
     current = user
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        try:
-            result = await chat.complete_json(
-                system=system, user=current, schema=LlmAnswer.model_json_schema()
-            )
+        answer, result, found = await _attempt(
+            chat, system, current, hits, question, selection_made, timings
+        )
+        if result is not None:
             model = result.model
-            answer = LlmAnswer.model_validate(result.data)
-            found = validate_answer(answer, hits, question, selection_made=selection_made)
-        except LlmOutputError:
-            found = ["malformed_output"]
-        except ValidationError:
-            found = ["schema_violation"]
-        if not found:
-            return Generated(answer, False, attempt, model, violations)
+            tokens = [
+                _add(tokens[0], result.prompt_tokens),
+                _add(tokens[1], result.completion_tokens),
+            ]
+        if answer is not None:
+            return Generated(answer, False, attempt, model, violations, *tokens)
         violations += found
         current = _retry_user(user, found)
     fallback = LlmAnswer(kind="no_basis", answer_text=FALLBACK_TEXT, citations=[])
-    return Generated(fallback, True, MAX_ATTEMPTS, model, violations)
+    return Generated(fallback, True, MAX_ATTEMPTS, model, violations, *tokens)

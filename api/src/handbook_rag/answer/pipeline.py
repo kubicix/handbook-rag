@@ -3,6 +3,9 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
 
+from opentelemetry import trace
+from opentelemetry.trace import Span
+
 from handbook_rag.answer.expand import expand_to_clauses
 from handbook_rag.answer.prompts import PROMPT_VERSION, build_answer_prompt
 from handbook_rag.answer.schema import (
@@ -19,6 +22,7 @@ from handbook_rag.config import Settings
 from handbook_rag.corpus.store import CorpusStore
 from handbook_rag.llm.client import ChatClient
 from handbook_rag.retrieval.service import Hit, SearchService
+from handbook_rag.telemetry import get_tracer, set_attributes
 
 
 @contextmanager
@@ -48,7 +52,31 @@ class AnswerPipeline:
         self._configured_model = "stub" if settings.llm_provider == "stub" else settings.llm_model
 
     async def ask(self, req: AskRequest) -> AskResponse:
-        timings: dict[str, float] = {}
+        """One trace per request: the root span `rag.ask` holds the stage spans."""
+        started = time.perf_counter()
+        with get_tracer().start_as_current_span("rag.ask") as span:
+            set_attributes(span, {"rag.collection": req.collection_id})
+            resp = await self._ask(req, {})
+            resp.timings_ms["total"] = (time.perf_counter() - started) * 1000
+            self._describe(span, resp)
+            return resp.model_copy(
+                update={"trace_id": format(span.get_span_context().trace_id, "032x")}
+            )
+
+    def _describe(self, span: Span, resp: AskResponse) -> None:
+        set_attributes(
+            span,
+            {
+                "rag.kind": resp.kind,
+                "rag.fallback": resp.fallback,
+                "rag.attempts": resp.attempts,
+                "rag.prompt_version": resp.prompt_version,
+                "rag.passage_ids": [p.passage_id for p in resp.passages],
+                "llm.model": resp.model,
+            },
+        )
+
+    async def _ask(self, req: AskRequest, timings: dict[str, float]) -> AskResponse:
         chosen = self._chosen_clause_ids(req)
         hits = await self._retrieve(req, chosen, None, timings)
         with _timed(timings, "version"):
@@ -59,8 +87,15 @@ class AnswerPipeline:
             return self._date_clarify(decision.clarify, hits, timings)
         if decision.as_of is not None:
             hits = await self._retrieve(req, chosen, decision.as_of, timings)
-        with _timed(timings, "generate"):
-            generated = await self._generate(req, hits, chosen)
+        generated = await self._generate(req, hits, chosen, timings)
+        timings.setdefault("validate", 0.0)
+        set_attributes(
+            trace.get_current_span(),
+            {
+                "llm.prompt_tokens": generated.prompt_tokens,
+                "llm.completion_tokens": generated.completion_tokens,
+            },
+        )
         return self._respond(req.collection_id, generated, hits, timings)
 
     def _chosen_clause_ids(self, req: AskRequest) -> list[str] | None:
@@ -95,7 +130,11 @@ class AnswerPipeline:
             return expand_to_clauses(windows, self._store, req.collection_id, only=chosen)
 
     async def _generate(
-        self, req: AskRequest, hits: list[Hit], chosen: list[str] | None
+        self,
+        req: AskRequest,
+        hits: list[Hit],
+        chosen: list[str] | None,
+        timings: dict[str, float],
     ) -> Generated:
         clauses = [self._store.clause(req.collection_id, c) for c in chosen or []]
         headings = [c.heading for c in clauses if c is not None]
@@ -107,6 +146,7 @@ class AnswerPipeline:
             hits,
             req.question,
             selection_made=req.clarification is not None,
+            timings=timings,
         )
 
     def _date_clarify(
