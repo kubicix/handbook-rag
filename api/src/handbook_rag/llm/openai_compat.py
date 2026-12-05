@@ -36,8 +36,10 @@ class OpenAICompatChat:
         model: str,
         timeout_s: float,
         http: httpx.AsyncClient | None = None,
+        reasoning_effort: str | None = None,
     ) -> None:
         self._url = f"{base_url.rstrip('/')}/chat/completions"
+        self._reasoning_effort = reasoning_effort
         self._api_key = api_key
         self._model = model
         self._http = http or httpx.AsyncClient(timeout=timeout_s)
@@ -66,6 +68,8 @@ class OpenAICompatChat:
         }
         if seed is not None:
             body["seed"] = seed
+        if self._reasoning_effort is not None:
+            body["reasoning_effort"] = self._reasoning_effort
         payload = await _post(self._http, self._url, self._api_key, body)
         try:
             content = payload["choices"][0]["message"]["content"]

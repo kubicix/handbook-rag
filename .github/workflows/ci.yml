@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker compose --profile app build
-      - run: LLM_PROVIDER=stub K_CONTEXT=400 docker compose --profile app up -d --wait
+      - run: LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 RETRIEVAL_METHOD=bm25 docker compose --profile app up -d --wait
       - run: ./scripts/smoke.sh
       - if: failure()
         run: docker compose --profile app logs

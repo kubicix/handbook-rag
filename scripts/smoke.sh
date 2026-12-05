@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Smoke test: wait for the API, ingest the sample collection, ask one question.
+# Smoke test: wait for the API to be live, ingest the sample collection, require ready, ask one
+# question. Ready needs the index, so it is checked only after ingest.
 # Usage: scripts/smoke.sh [base-url]   (default http://localhost:8000)
 set -euo pipefail
 
@@ -11,16 +12,19 @@ if command -v python >/dev/null 2>&1; then PY=python; else PY=python3; fi
 
 fail() { echo "SMOKE FAILED: $*" >&2; exit 1; }
 
-echo "Waiting for $BASE_URL/api/health/ready (up to ${READY_TIMEOUT_S}s)"
+echo "Waiting for $BASE_URL/api/health/live (up to ${READY_TIMEOUT_S}s)"
 deadline=$((SECONDS + READY_TIMEOUT_S))
-until curl -fsS -o /dev/null "$BASE_URL/api/health/ready" 2>/dev/null; do
-  [ "$SECONDS" -lt "$deadline" ] || fail "the API was not ready after ${READY_TIMEOUT_S}s"
+until curl -fsS -o /dev/null "$BASE_URL/api/health/live" 2>/dev/null; do
+  [ "$SECONDS" -lt "$deadline" ] || fail "the API was not live after ${READY_TIMEOUT_S}s"
   sleep 2
 done
 
 echo "Ingesting the sample collection"
 docker compose exec -T api handbook-rag ingest --lang tr --chunker fixed \
   || fail "ingest returned a non-zero exit code"
+
+echo "Checking $BASE_URL/api/health/ready"
+curl -fsS -o /dev/null "$BASE_URL/api/health/ready" || fail "the API was not ready after ingest"
 
 echo "Asking the sample question"
 body='{"collection_id":"ornek-sirket","question":"Maaş bordromu nereden indirebilirim?"}'

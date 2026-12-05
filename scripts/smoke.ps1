@@ -1,4 +1,5 @@
-# Smoke test: wait for the API, ingest the sample collection, ask one question.
+# Smoke test: wait for the API to be live, ingest the sample collection, require ready, ask one
+# question. Ready needs the index, so it is checked only after ingest.
 # Usage: scripts/smoke.ps1 [base-url]   (default http://localhost:8000)
 param([string]$BaseUrl = "http://localhost:8000")
 
@@ -11,15 +12,15 @@ function Stop-Smoke([string]$Message) {
     exit 1
 }
 
-Write-Host "Waiting for $BaseUrl/api/health/ready (up to ${ReadyTimeoutS}s)"
+Write-Host "Waiting for $BaseUrl/api/health/live (up to ${ReadyTimeoutS}s)"
 $deadline = (Get-Date).AddSeconds($ReadyTimeoutS)
-$ready = $false
-while (-not $ready) {
+$live = $false
+while (-not $live) {
     try {
-        $null = Invoke-RestMethod -Uri "$BaseUrl/api/health/ready" -TimeoutSec 5
-        $ready = $true
+        $null = Invoke-RestMethod -Uri "$BaseUrl/api/health/live" -TimeoutSec 5
+        $live = $true
     } catch {
-        if ((Get-Date) -gt $deadline) { Stop-Smoke "the API was not ready after ${ReadyTimeoutS}s" }
+        if ((Get-Date) -gt $deadline) { Stop-Smoke "the API was not live after ${ReadyTimeoutS}s" }
         Start-Sleep -Seconds 2
     }
 }
@@ -27,6 +28,13 @@ while (-not $ready) {
 Write-Host "Ingesting the sample collection"
 docker compose exec -T api handbook-rag ingest --lang tr --chunker fixed
 if ($LASTEXITCODE -ne 0) { Stop-Smoke "ingest returned exit code $LASTEXITCODE" }
+
+Write-Host "Checking $BaseUrl/api/health/ready"
+try {
+    $null = Invoke-RestMethod -Uri "$BaseUrl/api/health/ready" -TimeoutSec 10
+} catch {
+    Stop-Smoke "the API was not ready after ingest: $($_.Exception.Message)"
+}
 
 Write-Host "Asking the sample question"
 $payload = @{ collection_id = "ornek-sirket"; question = "Maa$([char]0x015F) bordromu nereden indirebilirim?" } |

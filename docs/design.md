@@ -287,9 +287,9 @@ and because it keeps the comparison independent of search-engine licence tiers.
 drops versioned passages whose validity interval does not contain the date. With
 `restrict_clause_ids` it keeps only passages of those clauses.
 
-**Measured parameters.** Candidate depth (20), context size (`K_CONTEXT`, 3),
-chunker (`fixed`) and embedding model (`bge-m3:567m`) were chosen on the dev set in M2
-and are recorded in ADRs 0004 and 0005.
+**Measured parameters.** Candidate depth (20), chunker (`fixed`) and embedding model
+(`bge-m3:567m`) were chosen on the dev set in M2 and are recorded in ADRs 0004 and 0005.
+Context size (`K_CONTEXT`) was 3 after M2 and moved to 5 on answer quality in M3 (ADR 0006).
 
 ## 8. Answer pipeline
 
@@ -442,8 +442,8 @@ Errors use `application/problem+json`. Codes: 422 `invalid_request`, 404
 Configuration (environment, loaded by `pydantic-settings`): `ES_URL`,
 `LLM_BASE_URL` (default `http://ollama:11434/v1`), `LLM_API_KEY`, `LLM_MODEL`,
 `EMBED_BASE_URL`, `EMBED_MODEL`, `LLM_PROVIDER` (`openai_compat` or `stub`),
-`STUB_SCRIPT`, `LLM_TIMEOUT_S`, `K_CONTEXT`, `CHUNKER`, `CANDIDATE_DEPTH`,
-`VERSION_TRIGGER_RANK`, `DATA_DIR`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
+`STUB_SCRIPT`, `LLM_TIMEOUT_S`, `LLM_REASONING_EFFORT`, `K_CONTEXT`, `CHUNKER`, `CANDIDATE_DEPTH`,
+`RETRIEVAL_METHOD`, `VERSION_TRIGGER_RANK`, `DATA_DIR`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
 **Stub mode.** `LLM_PROVIDER=stub` replaces both clients. The stub embedder hashes
 character trigrams into 64 dimensions; the stub chat client answers from a script

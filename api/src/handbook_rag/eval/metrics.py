@@ -1,6 +1,6 @@
-"""Retrieval metrics: first relevant rank, Hit@k, reciprocal rank, Wilson interval, pairing."""
+"""Metrics: first relevant rank, Hit@k, reciprocal rank, Wilson interval, pairing, percentile."""
 
-from math import sqrt
+from math import ceil, sqrt
 
 
 def first_relevant_rank(retrieved: list[list[str]], gold: set[str]) -> int | None:
@@ -45,3 +45,11 @@ def paired_counts(a: list[bool], b: list[bool]) -> tuple[int, int, int]:
     only_a = sum(x and not y for x, y in zip(a, b, strict=True))
     only_b = sum(y and not x for x, y in zip(a, b, strict=True))
     return (only_a, only_b, len(a) - only_a - only_b)
+
+
+def percentile(values: list[float], p: float) -> float:
+    """Nearest-rank percentile (p in 0..100); 0.0 for an empty list."""
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    return ordered[max(1, ceil(p / 100 * len(ordered))) - 1]

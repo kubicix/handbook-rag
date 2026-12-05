@@ -1,7 +1,7 @@
 import datetime as dt
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from handbook_rag.retrieval.service import Hit
 
@@ -9,12 +9,16 @@ Kind = Literal["answer", "clarify", "personal_record", "no_basis"]
 
 
 class ClarifyOption(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     label: str
     clause_ids: list[str]
 
 
 class LlmAnswer(BaseModel):
     """What the model must return."""
+
+    model_config = ConfigDict(extra="forbid")
 
     kind: Kind
     answer_text: str
@@ -23,16 +27,26 @@ class LlmAnswer(BaseModel):
     clarify_options: list[ClarifyOption] = []
 
 
+class BasisDate(BaseModel):
+    """What the model must return when asked for the date a question states."""
+
+    date: dt.date | None
+
+
 class Clarification(BaseModel):
     """What the client sends back after a clarify response."""
+
+    model_config = ConfigDict(extra="forbid")
 
     clause_ids: list[str] | None = None
     date: dt.date | None = None
 
 
 class AskRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     collection_id: str
-    question: str = Field(min_length=1, max_length=500)
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
     clarification: Clarification | None = None
 
 

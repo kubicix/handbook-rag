@@ -18,6 +18,8 @@ CHUNKERS = ("clause", "fixed")
 
 def _document(p: Passage, embedding: list[float]) -> dict[str, Any]:
     c = p.clause
+    # the passage's own text: the clause text, or the window without the prepended title
+    body = p.indexed_text.split("\n", 1)[1] if p.chunker == "fixed" else c.text
     return {
         "collection_id": c.collection_id,
         "passage_id": p.passage_id,
@@ -26,7 +28,7 @@ def _document(p: Passage, embedding: list[float]) -> dict[str, Any]:
         "doc_title": c.doc_title,
         "heading": c.heading,
         "text": p.indexed_text,
-        "body": c.text,
+        "body": body,
         "embedding": embedding,
         "family": c.family,
         "version": c.version,

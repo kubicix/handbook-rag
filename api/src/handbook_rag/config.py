@@ -18,13 +18,15 @@ class Settings(BaseSettings):
     embed_model: str = "bge-m3:567m"
     llm_provider: Literal["openai_compat", "stub"] = "openai_compat"
     stub_script: Path | None = None
-    k_context: int = 3
+    k_context: int = 5
     chunker: Literal["clause", "fixed"] = "fixed"
     candidate_depth: int = 20
+    retrieval_method: Literal["bm25", "dense", "hybrid"] = "hybrid"
     version_trigger_rank: int = 2
     data_dir: Path = Path("data/collections")
     otel_exporter_otlp_endpoint: str | None = None
     llm_timeout_s: float = 60.0
+    llm_reasoning_effort: str | None = "none"
 
     @property
     def effective_embed_base_url(self) -> str:
