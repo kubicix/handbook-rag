@@ -176,3 +176,29 @@ async def test_a_bad_request_to_elasticsearch_is_not_hidden() -> None:
     service = SearchService(FakeEs(error=api_error(400)), StubEmbedder(), settings())  # type: ignore[arg-type]
     with pytest.raises(ApiError):
         await service.search(collection_id="clef", query="x", method="bm25")
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"collection_id": "ornek-sirket", "question": "x", "clarification": {"clauseIds": ["a"]}},
+        {"collection_id": "ornek-sirket", "question": "x", "top_n": 3},
+    ],
+)
+async def test_unknown_request_keys_are_422(body: dict[str, Any]) -> None:
+    async for c in client_for(chat=FakeChat([])):
+        r = await c.post("/api/ask", json=body)
+        assert r.status_code == 422 and r.json()["code"] == "invalid_request"
+
+
+async def test_an_unexpected_error_is_a_500_problem_without_its_message() -> None:
+    chat = FakeChat([RuntimeError("secret detail")])
+    app = create_app(settings(), es=FakeEs(), embedder=StubEmbedder(), chat=chat)
+    transport = ASGITransport(app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://t") as c:
+        r = await c.post(
+            "/api/ask", json={"collection_id": "ornek-sirket", "question": "Maaş bordrom nerede?"}
+        )
+    assert r.status_code == 500 and r.json()["code"] == "internal_error"
+    assert r.headers["content-type"].startswith("application/problem+json")
+    assert "secret" not in r.text

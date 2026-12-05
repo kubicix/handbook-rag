@@ -1,7 +1,7 @@
 import datetime as dt
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from handbook_rag.retrieval.service import Hit
 
@@ -36,13 +36,17 @@ class BasisDate(BaseModel):
 class Clarification(BaseModel):
     """What the client sends back after a clarify response."""
 
+    model_config = ConfigDict(extra="forbid")
+
     clause_ids: list[str] | None = None
     date: dt.date | None = None
 
 
 class AskRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     collection_id: str
-    question: str = Field(min_length=1, max_length=500)
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
     clarification: Clarification | None = None
 
 

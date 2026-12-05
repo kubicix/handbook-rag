@@ -130,8 +130,10 @@ KINDS: tuple[Kind, ...] = ("answer", "clarify", "personal_record", "no_basis")
 
 
 def _share(successes: int, total: int) -> str:
+    if not total:
+        return f"{successes}/{total} (n/a)"
     low, high = wilson_interval(successes, total)
-    share = successes / total if total else 0.0
+    share = successes / total
     return f"{successes}/{total} ({share:.1%}) [{low:.1%}, {high:.1%}]"
 
 

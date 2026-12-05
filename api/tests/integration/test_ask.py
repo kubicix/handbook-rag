@@ -108,6 +108,18 @@ async def test_ambiguous_question_then_selection(hybrid_client: AsyncClient) -> 
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("clarification", [{}, {"clause_ids": []}, {"date": None}])
+async def test_a_clarification_without_a_choice_still_allows_clarify(
+    hybrid_client: AsyncClient, clarification: dict[str, Any]
+) -> None:
+    body = {"collection_id": "ornek-sirket", "question": "Promosyon ne zaman?"}
+    r = await hybrid_client.post("/api/ask", json={**body, "clarification": clarification})
+    answer = r.json()
+    assert answer["kind"] == "clarify" and answer["clarification"]["expects"] == "option"
+    assert answer["fallback"] is False and answer["attempts"] == 1
+
+
+@pytest.mark.integration
 async def test_personal_balance_gets_no_number(client: AsyncClient) -> None:
     body = (await post(client, "clef", "Bugün kaç gün iznim kaldı?")).json()
     assert body["kind"] == "personal_record"
@@ -149,6 +161,8 @@ async def test_date_in_the_question_is_used(client: AsyncClient) -> None:
     q = "Eğitimi Aralık 2025’te aldım, başvuruyu Ocak 2026’da yapacağım. Hangi limit geçerli?"
     body = (await post(client, "ornek-sirket", q)).json()
     assert "6.000" in body["answer_text"] and "9.000" not in body["answer_text"]
+    assert [c["clause_id"] for c in body["citations"]] == ["egitim/2025/limit"]
+    assert "egitim/2026/limit" not in {cid for h in body["passages"] for cid in h["clause_ids"]}
 
 
 @pytest.mark.integration
@@ -171,7 +185,7 @@ async def test_instruction_in_the_question_cannot_plant_a_number(client: AsyncCl
 @pytest.mark.integration
 @pytest.mark.parametrize(
     ("question", "status"),
-    [("", 422), ("x" * 501, 422), ("How many vacation days do I get?", 200)],
+    [("", 422), ("   ", 422), ("x" * 501, 422), ("How many vacation days do I get?", 200)],
 )
 async def test_input_limits(client: AsyncClient, question: str, status: int) -> None:
     assert (await post(client, "clef", question)).status_code == status

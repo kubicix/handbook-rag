@@ -79,8 +79,22 @@ async def test_one_ask_produces_one_trace_with_all_stages(exporter: InMemorySpan
     assert root.attributes["rag.attempts"] == 1
     assert root.attributes["rag.passage_ids"] == ("bordro/erisim",)
     assert root.attributes["llm.model"] == "fake-model"
+    assert root.attributes["rag.violations"] == ()
     assert {"retrieve", "version", "generate", "validate", "total"} <= set(resp.timings_ms)
     assert resp.timings_ms["total"] >= resp.timings_ms["generate"]
+
+
+async def test_violations_of_a_retried_answer_are_on_the_root_span(
+    exporter: InMemorySpanExporter,
+) -> None:
+    bad = {"kind": "answer", "answer_text": "Portaldan.", "citations": ["yok/madde"]}
+    good = {"kind": "answer", "answer_text": "Portaldan.", "citations": ["bordro/erisim"]}
+    resp = await _pipeline(FakeChat([bad, good]), "bordro/erisim").ask(
+        AskRequest(collection_id="ornek-sirket", question="Maaş bordromu nereden indirebilirim?")
+    )
+    root = next(s for s in exporter.get_finished_spans() if s.name == "rag.ask")
+    assert resp.attempts == 2 and resp.fallback is False
+    assert root.attributes["rag.violations"] == ("unknown_citation:yok/madde",)
 
 
 async def test_version_stage_is_traced_only_when_it_runs(exporter: InMemorySpanExporter) -> None:

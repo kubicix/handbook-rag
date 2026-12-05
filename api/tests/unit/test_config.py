@@ -38,9 +38,15 @@ def test_env_override(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_empty_optional_values_are_none(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("EMBED_BASE_URL", "STUB_SCRIPT", "OTEL_EXPORTER_OTLP_ENDPOINT"):
+    for name in (
+        "EMBED_BASE_URL",
+        "STUB_SCRIPT",
+        "OTEL_EXPORTER_OTLP_ENDPOINT",
+        "LLM_REASONING_EFFORT",
+    ):
         monkeypatch.setenv(name, "")
     s = Settings(_env_file=None)
     assert s.embed_base_url is None and s.stub_script is None
+    assert s.llm_reasoning_effort is None
     assert s.otel_exporter_otlp_endpoint is None
     assert s.effective_embed_base_url == s.llm_base_url

@@ -1,3 +1,4 @@
+import logging
 from http import HTTPStatus
 
 from fastapi import FastAPI, Request
@@ -18,6 +19,8 @@ __all__ = [
     "install_handlers",
     "problem",
 ]
+
+_log = logging.getLogger(__name__)
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
 RETRY_AFTER_S = 5
@@ -87,6 +90,12 @@ async def _llm_unavailable(_: Request, exc: LlmUnavailable) -> JSONResponse:
     return problem(503, "llm_unavailable", str(exc), retry_after=RETRY_AFTER_S)
 
 
+async def _internal_error(request: Request, exc: Exception) -> JSONResponse:
+    # The exception text may hold internals, so it goes to the log, not to the client.
+    _log.error("unhandled error on %s %s", request.method, request.url.path, exc_info=exc)
+    return problem(500, "internal_error", "internal error")
+
+
 def install_handlers(app: FastAPI) -> None:
     """Map the API's exceptions to the problem responses of design section 9."""
     app.add_exception_handler(RequestValidationError, _validation_failed)  # type: ignore[arg-type]
@@ -96,3 +105,4 @@ def install_handlers(app: FastAPI) -> None:
     app.add_exception_handler(UnknownClause, _unknown_clause)  # type: ignore[arg-type]
     app.add_exception_handler(SearchUnavailable, _search_unavailable)  # type: ignore[arg-type]
     app.add_exception_handler(LlmUnavailable, _llm_unavailable)  # type: ignore[arg-type]
+    app.add_exception_handler(Exception, _internal_error)

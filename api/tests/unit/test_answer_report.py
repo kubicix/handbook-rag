@@ -5,7 +5,7 @@ from answer_fixtures import fill, make_answer_report
 
 from handbook_rag.cli import main
 from handbook_rag.eval.answer_eval import AnswerReport
-from handbook_rag.eval.report import render_answer_markdown
+from handbook_rag.eval.report import _share, render_answer_markdown
 
 
 def test_answer_report_sections() -> None:
@@ -36,6 +36,11 @@ def test_answer_report_numbers() -> None:
     assert "os-test-002" in md.split("Failed questions")[1]
     assert "os-test-001" not in md.split("Failed questions")[1]
     assert "## Same kind in every repeat\n\n2/3 (66.7%)" in md  # os-test-001 varied
+
+
+def test_share_of_nothing_is_not_a_percentage() -> None:
+    assert _share(0, 0) == "0/0 (n/a)"
+    assert _share(1, 2).startswith("1/2 (50.0%) [")
 
 
 def test_answer_report_round_trips_through_json() -> None:

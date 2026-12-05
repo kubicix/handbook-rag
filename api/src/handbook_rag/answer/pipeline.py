@@ -94,6 +94,7 @@ class AnswerPipeline:
             {
                 "llm.prompt_tokens": generated.prompt_tokens,
                 "llm.completion_tokens": generated.completion_tokens,
+                "rag.violations": generated.violations,
             },
         )
         return self._respond(req.collection_id, generated, hits, timings)
@@ -145,7 +146,7 @@ class AnswerPipeline:
             user,
             hits,
             req.question,
-            selection_made=req.clarification is not None,
+            selection_made=_selection_made(req, chosen),
             timings=timings,
         )
 
@@ -206,6 +207,13 @@ class AnswerPipeline:
                     )
                 )
         return citations
+
+
+def _selection_made(req: AskRequest, chosen: list[str] | None) -> bool:
+    """The client chose headings or gave a date; an empty clarification chose nothing."""
+    return chosen is not None or (
+        req.clarification is not None and req.clarification.date is not None
+    )
 
 
 def _option_prompt(answer: LlmAnswer) -> ClarificationPrompt | None:
