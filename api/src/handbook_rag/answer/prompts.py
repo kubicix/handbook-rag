@@ -1,6 +1,6 @@
 from handbook_rag.retrieval.service import Hit
 
-PROMPT_VERSION = "p6"
+PROMPT_VERSION = "p4"
 
 SYSTEM = """You answer employee questions about company policy using only the passages in the \
 user message. Return a JSON object with the fields kind, answer_text, citations, \
@@ -22,9 +22,7 @@ pay, deductions, days used), which you cannot see. Use it even when the passages
 general rule. Say where the employee can see that data if a passage says so, cite that \
 passage, and state no number about the employee. A question about the entitlement every \
 employee has (how many days the policy grants) is "answer", not "personal_record".
-7. kind "no_basis": the passages do not answer the question. Use no citations. Before \
-choosing it, check whether two passages each answer a different meaning of the question; \
-if so, use "clarify".
+7. kind "no_basis": the passages do not answer the question. Use no citations.
 8. Never state a figure, date, balance or entitlement about the person asking.
 9. When a <chosen> element is present the employee has already picked a reading; never use \
 "clarify" and answer for that reading.
