@@ -17,8 +17,8 @@ generate, validate, respond. Model calls go through httpx to an OpenAI-compatibl
 ## What it costs
 
 - No ready integrations: the retriever, the RRF fusion, the prompt builder, the JSON-schema
-  call, the retry and the fallback are project code (about 1,000 lines in `answer/`, `retrieval/` and the chat client, before
-  tests).
+  call, the retry and the fallback are project code (about 1,000 lines in `answer/`, `retrieval/` and the chat
+  client, before tests).
 - Features a framework ships (streaming chains, memory, tool routing) would have to be
   written if they were ever needed. None is needed for one retrieval and one generation call
   (ADR 0011).

@@ -32,8 +32,7 @@ run aborted on a timeout.
 
 1. **`gemma4:12b`.** It answers six more dev questions with the right kind than
    `qwen3:14b`, more than the two-question margin, and is also faster. `qwen3:14b` failed
-   validation on the first attempt eleven times, mostly on citations and numbers, and fell
-   back eight times.
+   validation on the first attempt eleven times and fell back eight times.
 2. **Thinking off** (`LLM_REASONING_EFFORT=none`, the new default). Ollama makes
    `gemma4:12b` reason before answering unless the OpenAI-compatible request carries
    `reasoning_effort: "none"`; `think: false` is ignored on that endpoint. With thinking on,
