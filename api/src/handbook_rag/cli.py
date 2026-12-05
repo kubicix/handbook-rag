@@ -202,6 +202,9 @@ async def _answer_report(args: argparse.Namespace, repo: Path, settings: Setting
         "k_context": settings.k_context,
         "candidate_depth": settings.candidate_depth,
         "chunker": settings.chunker,
+        "version_trigger_rank": settings.version_trigger_rank,
+        "llm_reasoning_effort": settings.llm_reasoning_effort,
+        "llm_timeout_s": settings.llm_timeout_s,
         "questions in split": len(questions),
     }
     return AnswerReport(info=info, config=config, rows=rows)
