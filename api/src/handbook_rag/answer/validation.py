@@ -11,7 +11,7 @@ FALLBACK_TEXT = (
     "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir."
 )
 MAX_ATTEMPTS = 2
-_NUMERAL = re.compile(r"\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?")
+_NUMERAL = re.compile(r"\d{1,3}(?:\.\d{3})+(?!\d)(?:,\d+)?|\d+(?:,\d+)?")
 _YEAR = re.compile(r"\b(?:19\d\d|20\d\d|2100)\b")
 
 
@@ -58,13 +58,31 @@ def _check_clarify(answer: LlmAnswer, known: set[str], selection_made: bool) -> 
     codes = []
     if selection_made:
         codes.append("clarify_after_selection")
+    if answer.citations:
+        codes.append("clarify_with_citation")
     if not answer.clarify_question:
         codes.append("clarify_without_question")
     if len(answer.clarify_options) < 2:
         codes.append("clarify_needs_two_options")
     for option in answer.clarify_options:
+        if not option.clause_ids:
+            codes.append(f"clarify_option_without_clause:{option.label}")
         codes += [f"clarify_option_unknown_clause:{c}" for c in option.clause_ids if c not in known]
     return codes
+
+
+def _check_numbers(answer: LlmAnswer, hits: list[Hit], question: str) -> list[str]:
+    """Numerals in every text the user will read must appear in the passages shown."""
+    if answer.kind == "clarify":
+        cited, texts = hits, [answer.answer_text, answer.clarify_question or ""]
+        texts += [o.label for o in answer.clarify_options]
+    else:
+        cited = [h for h in hits if set(h.clause_ids) & set(answer.citations)]
+        if answer.citations and not cited:
+            return []  # only unknown citations: that violation is reported alone
+        texts = [answer.answer_text]
+    found = set().union(*(numerals(t) for t in texts))
+    return [f"ungrounded_number:{n}" for n in sorted(found - _allowed_numerals(cited, question))]
 
 
 def validate_answer(
@@ -73,15 +91,12 @@ def validate_answer(
     """Violation codes for `answer`; an empty list means it may be returned."""
     known = {c for h in hits for c in h.clause_ids}
     if answer.kind == "clarify":
-        return _check_clarify(answer, known, selection_made)
-    codes = _check_citations(answer, known)
-    if not answer.answer_text.strip():
-        codes.append("empty_answer_text")
-    if codes or answer.kind not in ("answer", "personal_record"):
-        return codes
-    cited = [h for h in hits if set(h.clause_ids) & set(answer.citations)]
-    allowed = _allowed_numerals(cited, question)
-    return [f"ungrounded_number:{n}" for n in sorted(numerals(answer.answer_text) - allowed)]
+        codes = _check_clarify(answer, known, selection_made)
+    else:
+        codes = _check_citations(answer, known)
+        if not answer.answer_text.strip():
+            codes.append("empty_answer_text")
+    return codes + _check_numbers(answer, hits, question)
 
 
 def _retry_user(user: str, violations: list[str]) -> str:

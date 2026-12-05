@@ -46,3 +46,10 @@ async def test_second_failure_gives_the_fallback(outputs):
 async def test_unavailable_model_is_not_swallowed():
     with pytest.raises(LlmUnavailable):
         await generate_validated(FakeChat([LlmUnavailable("down")]), "s", "u", HITS, "q")
+
+
+async def test_malformed_then_good_retries_once():
+    chat = FakeChat([LlmOutputError("x"), GOOD])
+    g = await generate_validated(chat, "s", "u", HITS, "q")
+    assert (g.fallback, g.attempts) == (False, 2)
+    assert "<validator>malformed_output</validator>" in chat.users[1]

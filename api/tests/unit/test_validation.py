@@ -128,3 +128,39 @@ def test_cited_passage_means_what_the_prompt_shows():
     # a four-digit year in the question is allowed only within 1900-2100
     a = ans("answer", "3000 yılında 6.000 TL.", ["egitim/2025/limit"])
     assert validate_answer(a, [h], "3000 yılında limit ne?") == ["ungrounded_number:3000"]
+
+
+def test_numerals_thousands_with_decimal_comma_and_dates():
+    assert numerals("1.250,5") == {"1250.5"}
+    assert numerals("31.12.2025") == {"31", "12", "2025"}
+
+
+def test_clarify_is_fully_checked():
+    a = ans(
+        "clarify",
+        "Limit 9.000 TL.",
+        ["bordro/yok"],
+        question="Hangisi 50.000?",
+        options=[opt("A 7.777", ["egitim/basvuru"]), opt("B", [])],
+    )
+    assert validate_answer(a, HITS, "x") == [
+        "clarify_with_citation",
+        "clarify_option_without_clause:B",
+        "ungrounded_number:50000",
+        "ungrounded_number:7777",
+        "ungrounded_number:9000",
+    ]
+
+
+def test_no_basis_text_is_number_checked():
+    a = ans("no_basis", "Belgelerde yok; genelde 9.000 TL.", [])
+    assert validate_answer(a, HITS, "x") == ["ungrounded_number:9000"]
+    assert validate_answer(ans("no_basis", "2025 için yok.", []), HITS, "2025 limiti?") == []
+
+
+def test_unknown_and_ungrounded_reported_together_when_some_citation_is_known():
+    a = ans("answer", "Limit 9.000 TL.", ["egitim/2025/limit", "bordro/yok"])
+    assert validate_answer(a, HITS, "x") == [
+        "unknown_citation:bordro/yok",
+        "ungrounded_number:9000",
+    ]

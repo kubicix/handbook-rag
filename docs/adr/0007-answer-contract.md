@@ -18,23 +18,22 @@ returned.
 | Kind | Rules |
 |---|---|
 | `answer` | Non-empty `answer_text`; at least one citation; every citation is a clause of a retrieved passage; numbers are grounded |
-| `clarify` | A question; at least two options; each option's clause IDs come from the retrieved passages; never after the user already made a selection |
+| `clarify` | A question; at least two options, each with clause IDs from the retrieved passages; no citations; never after the user already made a selection |
 | `personal_record` | Non-empty `answer_text`; citations optional but known; numbers are grounded (so a personal figure such as "14 gün" is rejected) |
-| `no_basis` | Non-empty `answer_text`; no citations |
+| `no_basis` | Non-empty `answer_text`; no citations; numbers limited to years in the question |
 
-Citations are checked for every kind. Violations are codes such as
+Citations of `answer`, `personal_record` and `no_basis` are checked for being known clauses. Violations are codes such as
 `unknown_citation:<id>`, `answer_without_citation`, `ungrounded_number:<n>`.
 
 ### Numeric grounding
 
 Numerals in `answer_text` are normalised (`6.000` becomes `6000`, `1,25` becomes `1.25`).
-Each must be allowed. "Cited passage" means what the prompt shows for that passage, so
+Every kind is checked: `answer_text`, and for `clarify` also the question and the option labels. Each numeral must be allowed. "Cited passage" means what the prompt shows for that passage, so
 the allowed set is the numerals of the cited hits' `heading` and `text`, plus the numbers
 that make up their `valid_from` and `valid_to` dates (year, month and day as integers),
-plus four-digit numbers from 1900 to 2100 that occur in the question. Numeric grounding
-runs only when the citations themselves are valid, so a bad citation is reported alone.
+plus four-digit numbers from 1900 to 2100 that occur in the question. For `clarify` the cited set is all retrieved passages; with no citations only question years are allowed. When every citation is unknown the number check is skipped and the bad citation is reported alone; with some known citations both codes are reported.
 
-Known gap: numbers written as words ("altı bin lira") are not checked. Unit and meaning
+Known gaps: dot decimals such as "6.5" are read as "6" and "5" (Turkish uses a decimal comma; "31.12.2025" stays three numbers on purpose). Numbers written as words ("altı bin lira") are not checked. Unit and meaning
 are not checked either: a grounded number in the wrong sentence passes.
 
 ### One retry, then the fallback
