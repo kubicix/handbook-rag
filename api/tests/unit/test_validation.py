@@ -1,30 +1,10 @@
 import datetime as dt
 
 import pytest
+from fakes import hit
 
 from handbook_rag.answer.schema import ClarifyOption, LlmAnswer
 from handbook_rag.answer.validation import numerals, validate_answer
-from handbook_rag.retrieval.service import Hit
-
-
-def hit(clause_id: str, text: str = "Metin.", **kw) -> Hit:
-    base = dict(
-        rank=1,
-        passage_id=clause_id,
-        clause_ids=[clause_id],
-        score=1.0,
-        doc_id=clause_id.split("/")[0],
-        doc_title="Doc",
-        heading="Başlık",
-        text=text,
-        version=None,
-        valid_from=None,
-        valid_to=None,
-        validity_basis=None,
-        basis_question=None,
-    )
-    base.update(kw)
-    return Hit(**base)
 
 
 def ans(kind, text, citations, question=None, options=()):

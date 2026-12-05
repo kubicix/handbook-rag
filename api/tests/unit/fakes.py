@@ -1,6 +1,7 @@
 from typing import Any
 
 from handbook_rag.llm.client import ChatResult
+from handbook_rag.retrieval.service import Hit
 
 
 class FakeChat:
@@ -27,3 +28,23 @@ class FakeChat:
         if isinstance(item, Exception):
             raise item
         return ChatResult(data=item, model=self._model, prompt_tokens=None, completion_tokens=None)
+
+
+def hit(clause_id: str, text: str = "Metin.", **kw) -> Hit:
+    base = dict(
+        rank=1,
+        passage_id=clause_id,
+        clause_ids=[clause_id],
+        score=1.0,
+        doc_id=clause_id.split("/")[0],
+        doc_title="Doc",
+        heading="Başlık",
+        text=text,
+        version=None,
+        valid_from=None,
+        valid_to=None,
+        validity_basis=None,
+        basis_question=None,
+    )
+    base.update(kw)
+    return Hit(**base)
