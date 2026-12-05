@@ -44,3 +44,4 @@ again with `clarification.date` set to the selection.
 
 One extra model call only when a versioned family is near the top and no date was supplied.
 A question that gives a date without a year ("Aralık'ta") costs the user one question.
+When the question states only a year, the model's month and day are not verified, so a mid-year version boundary could pick the wrong version (no current clause has one).

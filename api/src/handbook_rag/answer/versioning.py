@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from datetime import date
 
@@ -34,7 +35,7 @@ async def extract_basis_date(chat: ChatClient, question: str, validity_basis: st
         found = BasisDate.model_validate(result.data).date
     except (LlmOutputError, ValidationError):
         return None
-    if found is None or str(found.year) not in question:
+    if found is None or not re.search(rf"(?<!\d){found.year}(?!\d)", question):
         return None
     return found
 

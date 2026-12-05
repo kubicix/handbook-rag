@@ -5,7 +5,7 @@ from fakes import FakeChat, hit
 
 from handbook_rag.answer.schema import AskRequest, Clarification
 from handbook_rag.answer.versioning import extract_basis_date, family_in_play, select_version
-from handbook_rag.llm.client import LlmOutputError
+from handbook_rag.llm.client import LlmOutputError, LlmUnavailable
 
 VERSIONED = hit(
     "egitim/2025/limit",
@@ -17,8 +17,8 @@ VERSIONED = hit(
 PLAIN = hit("egitim/basvuru", rank=2)
 
 
-def ask(question: str, date: date | None = None) -> AskRequest:
-    clarification = Clarification(date=date) if date else None
+def ask(question: str, on: date | None = None) -> AskRequest:
+    clarification = Clarification(date=on) if on else None
     return AskRequest(collection_id="c", question=question, clarification=clarification)
 
 
@@ -60,7 +60,7 @@ async def test_not_in_play_makes_no_model_call():
 
 async def test_clarification_date_wins_without_a_model_call():
     chat = FakeChat([])
-    d = await select_version(chat, [VERSIONED], ask("Limit ne?", date=date(2026, 1, 1)), 2)
+    d = await select_version(chat, [VERSIONED], ask("Limit ne?", on=date(2026, 1, 1)), 2)
     assert (d.as_of, d.clarify, chat.calls) == (date(2026, 1, 1), None, [])
 
 
@@ -82,3 +82,16 @@ async def test_in_play_hit_without_basis_asks_nothing():
     chat = FakeChat([])
     d = await select_version(chat, [bare], ask("Limit ne?"), 2)
     assert (d.as_of, d.clarify, d.extracted, chat.calls) == (None, None, False, [])
+
+
+@pytest.mark.parametrize(
+    "question", ["Limit 12025 TL, harcamayı Aralık'ta yaptım", "20250 ve 31.12.20251"]
+)
+async def test_year_inside_a_longer_number_is_not_a_year(question):
+    chat = FakeChat([{"date": "2025-12-01"}])
+    assert await extract_basis_date(chat, question, "harcama tarihi") is None
+
+
+async def test_llm_unavailable_propagates():
+    with pytest.raises(LlmUnavailable):
+        await extract_basis_date(FakeChat([LlmUnavailable("x")]), "2025", "harcama tarihi")
