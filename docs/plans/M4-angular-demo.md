@@ -309,7 +309,7 @@ it('renders nothing before the first response', ...);
 ### Task 6: Web container, browser tests, screenshots, M4 evidence
 
 **Files:**
-- Create: `web/Dockerfile`, `web/nginx.conf`; Modify: `compose.yaml` (service `web`, port 8080, profile `app`)
+- Create: `web/Dockerfile`, `web/nginx.conf`; Modify: `compose.yaml` (service `web`, port 8080, profile `app`; service `api` passes `VERSION_TRIGGER_RANK: ${VERSION_TRIGGER_RANK:-2}`)
 - Create: `web/playwright.config.ts`, `web/e2e/flows.spec.ts`, `web/e2e/screenshots.spec.ts`
 - Create: `scripts/screenshots.sh`, `scripts/screenshots.ps1`
 - Modify: `.github/workflows/ci.yml` (jobs `web` and `e2e`)
@@ -317,7 +317,8 @@ it('renders nothing before the first response', ...);
 
 **Interfaces:**
 - Consumes: the Compose stack in stub mode with
-  `STUB_SCRIPT_FILE=./api/tests/fixtures/stub_script_samples.json`.
+  `STUB_SCRIPT_FILE=./api/tests/fixtures/stub_script_samples.json`,
+  `RETRIEVAL_METHOD=hybrid` and `VERSION_TRIGGER_RANK=4` (see Step 3).
 - Produces: `http://localhost:8080` serving the demo; Playwright base URL from
   `E2E_BASE_URL` (default `http://localhost:8080`); `screenshots.spec.ts` runs only
   when `E2E_LIVE=1`.
@@ -387,8 +388,24 @@ test('no horizontal scroll at 375 px', async ({ page }) => {
 ```
 
 - [ ] **Step 3: Run against the stub stack.**
-  `LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 STUB_SCRIPT_FILE=./api/tests/fixtures/stub_script_samples.json docker compose --profile app up --build -d --wait`,
+  `LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 RETRIEVAL_METHOD=hybrid VERSION_TRIGGER_RANK=4 STUB_SCRIPT_FILE=./api/tests/fixtures/stub_script_samples.json docker compose --profile app up --build -d --wait`,
   ingest, then `cd web && npx playwright test e2e/flows.spec.ts`. Fix what fails.
+  Why these two settings: the API integration tests run stub mode with BM25 (stub
+  dense scores are trigram-hash noise), but "Promosyon ne zaman?" shares no word with
+  `kariyer/terfi` and needs hybrid (`hybrid_client` in `api/tests/integration/test_ask.py`).
+  Under hybrid the stub ranks `egitim/2026/limit` and `egitim/2025/limit` at clause
+  ranks 3 and 4, past the default trigger rank 2, so the date question never comes
+  and a sent date is ignored. Trigger rank 4 brings it back. Checked against the API
+  on `main` (`3c5818a`) with hybrid and trigger rank 4: the promotion clarify and its
+  follow-up citing `kariyer/terfi`, the date clarify, both date follow-ups (2025-12-31
+  cites `egitim/2025/limit`, 2026-01-01 cites `egitim/2026/limit`), the leave balance
+  (`personal_record`, `vacation-sick/reporting`) and the payslip question
+  (`bordro/erisim`) all return as the tests expect. These are stub-only settings: the
+  live stack keeps the defaults (hybrid, trigger rank 2).
+  A stub script entry applies when its `match` text occurs anywhere in the user prompt,
+  passages included, so a question with no entry of its own can still get a scripted
+  answer: assert on the clause IDs a test expects, not only
+  on the kind.
   The compare test's `data-cited` count depends on stub ranking; if the cited clause
   is not in the hybrid top three, assert on the row count only and note it.
   Expected: 6 passed. Add stub-script entries when a flow needs one that is missing.
@@ -402,7 +419,8 @@ test('no horizontal scroll at 375 px', async ({ page }) => {
   stack and record which of the six pass with the real model; a failure here is an
   evaluation finding, not a reason to change the test.
 - [ ] **Step 6: Extend CI.** Job `web`: `npm ci`, unit tests, `ng build`. Job `e2e`:
-  the stub stack of Step 3, ingest, Playwright with the Chromium browser, traces
+  the stub stack of Step 3 with the same environment (including `RETRIEVAL_METHOD=hybrid`
+  and `VERSION_TRIGGER_RANK=4`; the existing `compose` job keeps `bm25`), ingest, Playwright with the Chromium browser, traces
   uploaded as artifacts on failure.
 - [ ] **Step 7: Write `docs/results/M4-ui.md`.** The six screenshots with one line
   each, the stub-mode test output, the live-mode result of Step 5, model and commit.
