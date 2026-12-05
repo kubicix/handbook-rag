@@ -79,6 +79,10 @@ not depend on how many fused hits are kept; for the clause chunker the separate
    to 3. Fixed windows are about 400 characters, so three of them are shorter than three
    clauses usually are.
 
+   **Superseded for answers by M3 (ADR 0006):** measured on answer quality instead of
+   retrieval recall, `K_CONTEXT` 5 answered two more dev questions with the right kind than
+   3 (27/32 against 25/32, prompt p4); 4 and 6 did not beat 5. The default is now 5.
+
 ## What was not separated
 
 - Candidate depth 10 against 20 on the fixed chunker (identical hybrid Hit@3 per

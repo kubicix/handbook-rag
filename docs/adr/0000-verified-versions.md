@@ -48,6 +48,7 @@ resolved release from `api/uv.lock`.
 | Embeddings (default, ADR 0005) | `bge-m3:567m` (same image as `bge-m3:latest`, digest prefix 790764642607) | 1.2 GB, 8K context | MIT | ollama.com/library/bge-m3/tags and the licence blob of the model |
 | Embeddings (M2 ablation, ADR 0005) | `embeddinggemma:300m` (digest prefix 85462619ee72) | 621 MB, BF16, 307.58M parameters, 2048-token context, dimension 768 | Gemma Terms of Use (last modified 2025-03-24) | `ollama show embeddinggemma:300m` (licence and template) after `ollama pull` on 2026-12-04 |
 | Generation | `gemma4:12b` (registry digest prefix 312246b09fab) | 7.7 GB to 8.0 GB, 256K context | Apache 2.0 | ollama.com/library/gemma4/tags and the licence blob of the model |
+| Generation (M3 comparison, ADR 0009) | `qwen3:14b` (digest prefix bdbd181c33f2) | 9.3 GB | Apache 2.0 | `ollama show qwen3:14b` (licence) after `ollama pull` on 2026-12-05 |
 
 The `gemma4:12b` image on the owner's disk has digest prefix 4eb23ef187e2 and is older
 than the current registry image (prefix 312246b09fab). Published results record the
@@ -85,6 +86,7 @@ Models used, from `GET /api/tags` (the data behind `ollama list`):
 | `bge-m3:567m` | `7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab` | 566.70M | F16 |
 | `embeddinggemma:300m` | `85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1` | 307.58M | BF16 |
 | `gemma4:12b` | `4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c` | 11.9B | Q4_K_M |
+| `qwen3:14b` | `bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8` | 14.8B | Q4_K_M |
 
 The generation model used is the local image above, not the newer registry image; a
 later pull changes this digest and must be recorded here.

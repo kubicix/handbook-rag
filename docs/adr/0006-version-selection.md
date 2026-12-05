@@ -27,7 +27,15 @@ never picks a version.
 6. A versioned hit that carries no `validity_basis` or `basis_question` cannot be asked about;
    no date is applied and no question is asked, and the answer proceeds on the unfiltered hits.
 
-The trigger rank is a starting value. M3 Task 7 tunes it on the dev set.
+The trigger rank was tuned on the dev set in M3 Task 7 (prompt p4, `gemma4:12b`, one
+repeat). Ranks 1, 2 and 3 all gave 4/4 right kinds on the dev questions tagged `versioned`
+and caused no date question on any other dev question; overall kind accuracy was 25/32 for
+each (`docs/results/data/m3-dev-p4-tr1.json`, `m3-dev-p4.json`, `m3-dev-p4-tr3.json`). The
+values are not separated, so the starting value **2** stays.
+
+The same task confirmed the context size the trigger rank sits in: `K_CONTEXT` counts
+windows; 3 gave 25/32, 4 gave 25/32, **5 gave 27/32** and 6 gave 26/32 right kinds on dev, so
+the default moved from 3 to 5 (`m3-dev-p4-k4.json`, `m3-dev-p4-k5.json`, `m3-dev-p4-k6.json`).
 
 ### Relative dates
 
