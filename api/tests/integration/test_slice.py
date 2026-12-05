@@ -48,7 +48,7 @@ async def test_ask_returns_cited_answer(client: AsyncClient) -> None:
     assert "bordro/erisim" in {c for p in body["passages"] for c in p["clause_ids"]}
     assert (
         body["model"] == "stub"
-        and body["prompt_version"] == "p0"
+        and body["prompt_version"] == "p1"
         and "retrieve" in body["timings_ms"]
     )
 
