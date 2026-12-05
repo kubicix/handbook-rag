@@ -15,7 +15,7 @@ are `docs/results/data/m3-dev-<version>.json` with a rendered `.md` beside each.
 | p2 | `clarify`: leave `answer_text` and `citations` empty; the IDs go only in the options | 22/32 | 29/29 | 21/29 | yes |
 | p3 | `personal_record` defined by the employee's own data (balance, pay, deductions, days used), even when the passages state the general rule | 24/32 | 29/29 | 21/29 | yes |
 | p4 | A question about the entitlement every employee has is `answer`, not `personal_record` | 25/32 | 29/29 | 22/29 | yes |
-| p5 | A word naming two things covered by different passages is two readings (with a worked example) | 23/32 | 27/29 | 20/29 | no |
+| p5 | A word naming two things covered by different passages is two readings (with a worked example) | 23/32 | 27/27 | 20/27 | no |
 | p6 | p4 plus: before `no_basis`, check whether two passages answer different meanings | 25/32 | 29/29 | 22/29 | no (tie) |
 
 From p2 on, `must_include` and `must_not_match` are not scored on `clarify` responses (M3
@@ -37,6 +37,6 @@ and `clef-dev-007` and `clef-dev-009` get the right kind but still miss the gold
 | Setting | Values | Kind accuracy | Chosen |
 |---|---|---|---|
 | `VERSION_TRIGGER_RANK` | 1 / 2 / 3 | 25 / 25 / 25 | 2 (not separated) |
-| `K_CONTEXT` | 3 / 4 / 5 / 6 | 25 / 25 / 27 / 26 | 5 |
+| `K_CONTEXT` | 3 / 4 / 5 / 6 | 25 / 25 / 27 / 26 | 5 (not worse; the gap is within run-to-run variation, ADR 0006) |
 | Generation model (K 5) | `gemma4:12b` / `qwen3:14b` | 27 / 21 | `gemma4:12b` (ADR 0009) |
 | Thinking (K 5) | off / on | 27 / 17 | off (ADR 0009) |

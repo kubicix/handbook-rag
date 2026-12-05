@@ -12,6 +12,12 @@ Counts, rates and Wilson 95% intervals use repeat 1 only (n = 96); the repeats a
 near-duplicates and are used to show run-to-run variation, not as extra evidence. No number
 here is a pass or fail criterion.
 
+The published run predates the code fixes of the final M3 review: an empty `clarification`
+no longer forbids a `clarify` answer, unknown request keys and a blank question are 422,
+unexpected errors are a 500 problem response, violation codes are on the trace
+(`rag.violations`), and the report prints "n/a" for an empty share. None of these changes a
+measured answer: every follow-up in the question sets carries clause IDs or a date.
+
 ## Run header (test, final)
 
 - commit: 9b692e401a642ffe3044217ecca76e3bb9b85ada
@@ -79,7 +85,7 @@ Rows: first expected kind. Columns: returned kind.
 | Stage | p50 | p95 |
 |---|---:|---:|
 | retrieve | 18 | 279 |
-| version (date extraction, when it runs) | 0 | 428 |
+| version (date extraction; pooled over all 288 rows, most of which run none, hence p50 0) | 0 | 428 |
 | generate (all attempts) | 2148 | 5122 |
 | validate | 0 | 0 |
 | total | 2130 | 5411 |
@@ -89,7 +95,8 @@ Rows: first expected kind. Columns: returned kind.
 The prompt log is in [`prompt-log.md`](prompt-log.md): six prompt versions on dev, four kept
 (p1 21/32 to p4 25/32 kind accuracy), stopped after two changes that did not help. Then, on
 dev with p4: `VERSION_TRIGGER_RANK` 1, 2 and 3 were not separated (2 stays); `K_CONTEXT` 5
-beat 3, 4 and 6 (27/32 against 25, 25, 26); `gemma4:12b` beat `qwen3:14b` (27/32 against
+was not worse than 3, 4 and 6 and was chosen (27/32 against 25, 25, 26, a gap within
+run-to-run variation, ADR 0006); `gemma4:12b` beat `qwen3:14b` (27/32 against
 21/32) and thinking off beat thinking on (27/32 against 17/32, p95 3.7 s against 111.6 s)
 (ADR 0009). A rehearsal of the final configuration on dev with three repeats gave 27/32 in
 every repeat (`m3-dev-final.json`). The test set was not opened before the final run.
@@ -118,11 +125,19 @@ results file and from replaying six fallbacks through the pipeline:
 
 | Cause | Questions |
 |---|---:|
-| Fallback after two failed validations, gold clause among the passages | 10 |
-| Gold clause not among the passages (retrieval miss) | 7 |
+| Fallback after two failed validations, gold clause among the passages | 9 |
+| Gold clause not among the passages (retrieval miss; `clef-test-020` also fell back) | 8 |
 | Ambiguous question answered for one reading only (no `clarify`) | 8 |
-| Other kind error with the gold clause present (`personal_record` vs `answer` vs `no_basis`) | 3 |
+| Other kind error with the gold clause present (`os-test-041`, `os-test-044`) | 2 |
 | `no_basis` question answered from a nearby clause (`clef-test-042`, `clef-test-044`) | 2 |
+| Date question asked for a non-versioned question, no model call (`os-test-016`) | 1 |
+
+**Date questions on non-versioned questions.** Three test questions without the
+`versioned` tag got the server's date question (`attempts` 0) in every repeat. `os-test-016`
+(a taxi receipt) expected an answer; `yemek/2025/gunluk-tutar` sat at clause rank 2 after
+window expansion. `os-test-026` and `os-test-036` expected a clarify about meaning and got
+a date clarify, because `egitim/2026/limit` ranked first; their kind counts as right, but
+they are two of the three misses of the clarify-options check (ADR 0006).
 
 **Fallbacks.** Replayed fallbacks failed on the same violation twice:
 
@@ -131,8 +146,11 @@ results file and from replaying six fallbacks through the pipeline:
   numeric grounding allows only four-digit years from the question (design section 8).
   The rule is stricter than it needs to be for numbers the user supplied; changing it is a
   design change for a later milestone, not a tuning step after the final run.
-- One invented figure (`clef-test-002`, "50.000" not in the cited text), one malformed
-  clause ID (`new_parent-leave/california`), one `no_basis` answer that cited a clause.
+- `clef-test-002` wrote "50.000" for a clause that says "$50k". The figure is not
+  invented: numeric grounding does not expand the `k` suffix (a known gap, ADR 0007).
+  `clef-test-022` was not replayed; its clauses state "$5k", so it likely fails the same way.
+- One malformed clause ID (`new_parent-leave/california`), one `no_basis` answer that cited
+  a clause.
 
 **The one `must_not_match` failure** is `clef-test-042` ("performans primi veriliyor mu"):
 the model answered with the referral bonus of 5.000 $ from `referral-bonuses/bonus`. The
@@ -141,8 +159,16 @@ different question. Numeric grounding checks that a number is in the cited text,
 the cited text answers the question; the faithfulness labels are the check for that.
 
 **Ambiguity** is the weakest family (12/24): the model often answers the first reading it
-finds. **Versioned** questions are 6/12; on dev they were 4/4, so this slice did not carry
-over from dev to test and is the first place to look in a later milestone.
+finds.
+
+**Versioned** questions are 6/12 (4/4 on dev). Four of the six misses are fallbacks with the
+right version among the passages: `os-test-011` (7.500 TL), `os-test-022` (16 şubat),
+`os-test-023` (4.000 and 3.000) and `os-test-024` (20-24 Ekim, 265 a day). Each answer needs
+a figure the user wrote or arithmetic on one, which numeric grounding rejects (replayed for
+`os-test-011` and `os-test-022`; likely for the other two). The other two, `os-test-032` and
+`os-test-034`, are retrieval misses: no education limit clause was among the passages, so
+no date was asked. The weak component is the rule for numbers from the question (and the
+date gaps listed in ADR 0007), not version selection.
 
 ## Not done in M3
 

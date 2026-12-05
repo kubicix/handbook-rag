@@ -80,8 +80,9 @@ not depend on how many fused hits are kept; for the clause chunker the separate
    clauses usually are.
 
    **Superseded for answers by M3 (ADR 0006):** measured on answer quality instead of
-   retrieval recall, `K_CONTEXT` 5 answered two more dev questions with the right kind than
-   3 (27/32 against 25/32, prompt p4); 4 and 6 did not beat 5. The default is now 5.
+   retrieval recall, `K_CONTEXT` 5 was not worse than 3, 4 or 6 (27/32 right kinds on dev
+   against 25, 25 and 26, prompt p4, one repeat; the gap is within run-to-run variation,
+   ADR 0006) and was chosen. The default is now 5.
 
 ## What was not separated
 

@@ -36,6 +36,24 @@ plus four-digit numbers from 1900 to 2100 that occur in the question. For `clari
 Known gaps: dot decimals such as "6.5" are read as "6" and "5" (Turkish uses a decimal comma; "31.12.2025" stays three numbers on purpose). Numbers written as words ("altı bin lira") are not checked. Unit and meaning
 are not checked either: a grounded number in the wrong sentence passes.
 
+Further gaps, found in the final M3 review and not fixed in M3:
+
+- The prompt shows validity dates in ISO form (`2026-01-01`). An answer that quotes that
+  date, or writes it as "01.01.2026", contains the numeral "01", but the allowed date numbers
+  are integers ("1"), so it fails with `ungrounded_number:01`.
+- A `k` suffix is not expanded: "$50k" in a passage yields "50", so an answer that writes
+  "50.000" fails.
+- Space-separated thousands ("6 000") are read as "6" and "000", and English "6,000" as the
+  decimal 6.000; neither matches 6000.
+- Numbers the user wrote in the question are not allowed, only four-digit years. An answer
+  that repeats "7.500 TL" or "16 şubat" from the question fails, and so does arithmetic on
+  such numbers. Allowing every numeral of the question is not the fix: an instruction in the
+  question could then plant a number (the integration test that asks for "90 gün" depends on
+  "90" being rejected).
+
+These are fixed together with the next logged evaluation run, so that the merged code is the
+code that was measured.
+
 ### One retry, then the fallback
 
 A malformed JSON reply (`malformed_output`), a schema violation (`schema_violation`) or
@@ -54,4 +72,6 @@ reader a click; an unverified figure can cost them money. Two attempts bound the
 ## Consequences
 
 Some correct answers are rejected (for example a computed sum, or a number the model
-reformats). The violation codes are recorded per request so the rate can be measured.
+reformats). The violation codes of each request are recorded on its trace
+(`rag.violations` on the `rag.ask` span); the evaluation summarises them only through the
+first-attempt validation pass and fallback rates.

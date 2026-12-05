@@ -17,11 +17,12 @@ model never chooses what to retrieve.
 
 Final test run (`docs/results/M3-answers.md`, 288 answers, `gemma4:12b` on an RTX 4070
 SUPER): total latency p50 2.1 s, p95 5.4 s; retrieval p50 18 ms; generation, all attempts,
-p50 2.1 s and p95 5.1 s. Mean attempts per answer 1.14.
+p50 2.1 s and p95 5.1 s. Mean attempts 1.14 over the 90 answers of repeat 1 that made a
+generation call (the other six were date questions with no model call).
 
 An agent loop multiplies the generation term by the number of steps. With thinking on,
-the same model already took 68 s at p50 for one call (ADR 0009), and a loop would run
-several.
+the same model already took 68 s at p50 per question on dev (total including retries,
+ADR 0009), and a loop would run several steps.
 
 ## When a loop would help
 
@@ -29,7 +30,7 @@ several.
   ("which limit applies to the training my manager approved last year?"). The question sets
   contain none: every question has its answer in one clause, or in two readings that the
   `clarify` kind handles.
-- **Retrieval misses.** Seven test failures had no gold clause among the passages
+- **Retrieval misses.** Eight test failures had no gold clause among the passages
   (`M3-answers.md`, "What missed"). A loop could reformulate the query; a larger
   `K_CONTEXT` or better retrieval addresses the same misses without giving the model control
   over the search.

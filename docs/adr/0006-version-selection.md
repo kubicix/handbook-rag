@@ -31,11 +31,26 @@ The trigger rank was tuned on the dev set in M3 Task 7 (prompt p4, `gemma4:12b`,
 repeat). Ranks 1, 2 and 3 all gave 4/4 right kinds on the dev questions tagged `versioned`
 and caused no date question on any other dev question; overall kind accuracy was 25/32 for
 each (`docs/results/data/m3-dev-p4-tr1.json`, `m3-dev-p4.json`, `m3-dev-p4-tr3.json`). The
-values are not separated, so the starting value **2** stays.
+values are not separated, so the starting value **2** stays. These files predate the stamp
+of `version_trigger_rank` in results files (commit `e44a959`), so their config does not show
+the rank; the file name is the record (no suffix means 2).
 
 The same task confirmed the context size the trigger rank sits in: `K_CONTEXT` counts
-windows; 3 gave 25/32, 4 gave 25/32, **5 gave 27/32** and 6 gave 26/32 right kinds on dev, so
-the default moved from 3 to 5 (`m3-dev-p4-k4.json`, `m3-dev-p4-k5.json`, `m3-dev-p4-k6.json`).
+windows; 3 gave 25/32, 4 gave 25/32, 5 gave 27/32 and 6 gave 26/32 right kinds on dev, one
+repeat each (`m3-dev-p4.json`, `m3-dev-p4-k4.json`, `m3-dev-p4-k5.json`, `m3-dev-p4-k6.json`).
+Two questions is within run-to-run variation: `m3-dev-p4.json` and `m3-dev-p4-tr3.json` show
+the model identical passages for every question, yet differ in checks or citations on three
+Clef questions (`clef-dev-004`, `clef-dev-010`, `clef-dev-013`). So 5 was not worse than the
+other values, and it was chosen; the default moved from 3 to **5**. The three-repeat dev
+rehearsal of the final configuration gave 27/32 in every repeat (`m3-dev-final.json`).
+
+On the test set, 3 of the 84 questions without the `versioned` tag got a date question, in
+every repeat (`docs/results/data/m3-test-final.json`): `os-test-016` (a taxi receipt, with
+`yemek/2025/gunluk-tutar` at clause rank 2 after window expansion), `os-test-026` and
+`os-test-036` (general spending questions where `egitim/2026/limit` ranked first). The
+trigger looks at rank only, not at whether the question is about the versioned family, and
+window expansion can lift a neighbouring versioned clause into the trigger ranks. This is a
+known weakness; the cost is one needless question to the user.
 
 ### Relative dates
 
