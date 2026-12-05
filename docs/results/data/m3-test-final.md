@@ -95,8 +95,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.885
 - must_include pass: 15/23 (65.2%) [44.9%, 81.2%]
 - must_not_match pass: 23/23 (100.0%) [85.7%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 16/23 (69.6%) [49.1%, 84.4%]
 - Fallback rate: 7/24 (29.2%) [14.9%, 49.2%]
 - Attempts (mean): 1.304
@@ -109,7 +109,7 @@ Rows: first expected kind. Columns: returned kind.
 - must_include pass: 21/23 (91.3%) [73.2%, 97.6%]
 - must_not_match pass: 23/23 (100.0%) [85.7%, 100.0%]
 - Clarify options pass: 1/1 (100.0%) [20.7%, 100.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 20/23 (87.0%) [67.9%, 95.5%]
 - Fallback rate: 3/24 (12.5%) [4.3%, 31.0%]
 - Attempts (mean): 1.130
@@ -121,8 +121,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.955
 - must_include pass: 23/24 (95.8%) [79.8%, 99.3%]
 - must_not_match pass: 23/24 (95.8%) [79.8%, 99.3%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 21/24 (87.5%) [69.0%, 95.7%]
 - Fallback rate: 3/24 (12.5%) [4.3%, 31.0%]
 - Attempts (mean): 1.125
@@ -137,7 +137,7 @@ Rows: first expected kind. Columns: returned kind.
 - must_include pass: 10/12 (83.3%) [55.2%, 95.3%]
 - must_not_match pass: 11/12 (91.7%) [64.6%, 98.5%]
 - Clarify options pass: 1/1 (100.0%) [20.7%, 100.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 9/12 (75.0%) [46.8%, 91.1%]
 - Fallback rate: 3/13 (23.1%) [8.2%, 50.3%]
 - Attempts (mean): 1.250
@@ -149,8 +149,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.885
 - must_include pass: 15/23 (65.2%) [44.9%, 81.2%]
 - must_not_match pass: 23/23 (100.0%) [85.7%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 16/23 (69.6%) [49.1%, 84.4%]
 - Fallback rate: 7/24 (29.2%) [14.9%, 49.2%]
 - Attempts (mean): 1.304

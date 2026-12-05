@@ -95,8 +95,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.667
 - must_include pass: 3/8 (37.5%) [13.7%, 69.4%]
 - must_not_match pass: 8/8 (100.0%) [67.6%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 8/8 (100.0%) [67.6%, 100.0%]
 - Fallback rate: 0/8 (0.0%) [0.0%, 32.4%]
 - Attempts (mean): 1.000
@@ -108,8 +108,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.881
 - must_include pass: 7/8 (87.5%) [52.9%, 97.8%]
 - must_not_match pass: 8/8 (100.0%) [67.6%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 7/8 (87.5%) [52.9%, 97.8%]
 - Fallback rate: 1/8 (12.5%) [2.2%, 47.1%]
 - Attempts (mean): 1.125
@@ -121,8 +121,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 1.000
 - must_include pass: 8/8 (100.0%) [67.6%, 100.0%]
 - must_not_match pass: 8/8 (100.0%) [67.6%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 8/8 (100.0%) [67.6%, 100.0%]
 - Fallback rate: 0/8 (0.0%) [0.0%, 32.4%]
 - Attempts (mean): 1.000
@@ -149,8 +149,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.667
 - must_include pass: 4/9 (44.4%) [18.9%, 73.3%]
 - must_not_match pass: 9/9 (100.0%) [70.1%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 9/9 (100.0%) [70.1%, 100.0%]
 - Fallback rate: 0/9 (0.0%) [0.0%, 29.9%]
 - Attempts (mean): 1.000
@@ -162,8 +162,8 @@ Rows: first expected kind. Columns: returned kind.
 - Citation precision (mean): 0.742
 - must_include pass: 13/14 (92.9%) [68.5%, 98.7%]
 - must_not_match pass: 14/14 (100.0%) [78.5%, 100.0%]
-- Clarify options pass: 0/0 (0.0%) [0.0%, 0.0%]
-- Follow-up pass: 0/0 (0.0%) [0.0%, 0.0%]
+- Clarify options pass: 0/0 (n/a)
+- Follow-up pass: 0/0 (n/a)
 - First-attempt validation pass: 14/14 (100.0%) [78.5%, 100.0%]
 - Fallback rate: 0/14 (0.0%) [0.0%, 21.5%]
 - Attempts (mean): 1.000
@@ -171,10 +171,10 @@ Rows: first expected kind. Columns: returned kind.
 ### lexical_trap
 
 - Kind accuracy: 1/1 (100.0%) [20.7%, 100.0%]
-- Citation hit: 0/0 (0.0%) [0.0%, 0.0%]
+- Citation hit: 0/0 (n/a)
 - Citation precision (mean): n/a
-- must_include pass: 0/0 (0.0%) [0.0%, 0.0%]
-- must_not_match pass: 0/0 (0.0%) [0.0%, 0.0%]
+- must_include pass: 0/0 (n/a)
+- must_not_match pass: 0/0 (n/a)
 - Clarify options pass: 1/1 (100.0%) [20.7%, 100.0%]
 - Follow-up pass: 1/1 (100.0%) [20.7%, 100.0%]
 - First-attempt validation pass: 1/1 (100.0%) [20.7%, 100.0%]
