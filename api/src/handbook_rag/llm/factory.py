@@ -8,7 +8,11 @@ def make_clients(settings: Settings) -> tuple[ChatClient, Embedder]:
     if settings.llm_provider == "stub":
         return StubChat(settings.stub_script), StubEmbedder()
     chat = OpenAICompatChat(
-        settings.llm_base_url, settings.llm_api_key, settings.llm_model, settings.llm_timeout_s
+        settings.llm_base_url,
+        settings.llm_api_key,
+        settings.llm_model,
+        settings.llm_timeout_s,
+        reasoning_effort=settings.llm_reasoning_effort,
     )
     embedder = OpenAICompatEmbedder(
         settings.effective_embed_base_url,

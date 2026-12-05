@@ -30,6 +30,7 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-ollama}
       LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-60}
       LLM_MODEL: ${LLM_MODEL:-gemma4:12b}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
       EMBED_BASE_URL: ${EMBED_BASE_URL:-}
       EMBED_MODEL: ${EMBED_MODEL:-bge-m3:567m}
       DATA_DIR: /data

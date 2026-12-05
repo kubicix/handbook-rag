@@ -4,9 +4,18 @@ from handbook_rag.config import Settings
 
 
 def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("ES_URL", "LLM_PROVIDER", "K_CONTEXT", "EMBED_BASE_URL", "EMBED_MODEL", "CHUNKER"):
+    for name in (
+        "ES_URL",
+        "LLM_PROVIDER",
+        "K_CONTEXT",
+        "EMBED_BASE_URL",
+        "EMBED_MODEL",
+        "CHUNKER",
+        "LLM_REASONING_EFFORT",
+    ):
         monkeypatch.delenv(name, raising=False)
     s = Settings(_env_file=None)
+    assert s.llm_reasoning_effort is None
     assert s.llm_model == "gemma4:12b" and s.embed_model == "bge-m3:567m"
     assert s.k_context == 3 and s.version_trigger_rank == 2
     assert s.chunker == "fixed" and s.candidate_depth == 20

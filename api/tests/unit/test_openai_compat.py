@@ -50,6 +50,26 @@ async def test_chat_sends_json_schema_and_parses_content() -> None:
     assert headers["url"] == "http://x/v1/chat/completions"
 
 
+async def _chat_body(**kwargs: object) -> dict:
+    seen: dict = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return chat_response("{}")
+
+    chat = OpenAICompatChat("http://x/v1", "k", "m", 60, http=client_with(handler), **kwargs)  # type: ignore[arg-type]
+    await chat.complete_json(system="s", user="u", schema={"type": "object"})
+    return seen
+
+
+async def test_chat_sends_reasoning_effort_when_configured() -> None:
+    assert (await _chat_body(reasoning_effort="none"))["reasoning_effort"] == "none"
+
+
+async def test_chat_omits_reasoning_effort_by_default() -> None:
+    assert "reasoning_effort" not in await _chat_body()
+
+
 async def test_chat_without_usage_gives_none_token_counts() -> None:
     chat = OpenAICompatChat(
         "http://x/v1/", "k", "m", 60, http=client_with(lambda r: chat_response("{}"))
