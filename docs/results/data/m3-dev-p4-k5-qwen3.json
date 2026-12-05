@@ -1,0 +1,1451 @@
+{
+  "kind": "answers",
+  "info": {
+    "date": "2026-12-05",
+    "commit": "f2ef9b0e5e008d32db2d399fd422cff1456090ca",
+    "dirty": false,
+    "corpus_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+    "questions_sha256": "837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe",
+    "split": "dev",
+    "embed_model": "bge-m3:567m",
+    "embed_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "llm_model": "qwen3:14b",
+    "llm_digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "prompt_version": "p4",
+    "hardware": "Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2",
+    "repeats": 1
+  },
+  "config": {
+    "retrieval_method": "hybrid",
+    "k_context": 5,
+    "candidate_depth": 20,
+    "chunker": "fixed",
+    "questions in split": 32
+  },
+  "rows": [
+    {
+      "question_id": "os-dev-001",
+      "question": "Maaş bordromu nereden indirebilirim?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "bordro/erisim"
+      ],
+      "timings_ms": {
+        "retrieve": 2910.0432000122964,
+        "version": 0.009800016414374113,
+        "generate": 2693.14630003646,
+        "validate": 0.1419999753125012,
+        "total": 5603.96470001433
+      },
+      "answer_text": "Maaş bordromu, Çalışan Portalı → Belgelerim → Bordrolar yolundan indirilebilir. Bordrolar bu ekranda ay ay listelenir.",
+      "passage_ids": [
+        "bordro/erisim",
+        "bordro/itiraz",
+        "bordro/odeme-gunu",
+        "yan-hak/banka-promosyonu",
+        "yan-hak/banka-degisikligi",
+        "ise-baslangic/evraklar"
+      ]
+    },
+    {
+      "question_id": "os-dev-002",
+      "question": "Bu ay maaşımdan neden kesinti yapıldı?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "clarify",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": null,
+        "must_not_match_ok": null,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 2,
+      "cited": [
+        "bordro/itiraz",
+        "bordro/erisim"
+      ],
+      "timings_ms": {
+        "retrieve": 36.06119996402413,
+        "version": 0.006299989763647318,
+        "generate": 6099.709799978882,
+        "validate": 1.010300067719072,
+        "total": 6137.043700029608
+      },
+      "answer_text": "Bu ay maaşınızdan kesinti yapıldığını öğrenmek için hangi bilgiye ihtiyacınız var? [Bordro inceleme talebi açmak | Bordroya erişim]",
+      "passage_ids": [
+        "bordro/erisim",
+        "bordro/itiraz",
+        "bordro/odeme-gunu",
+        "yan-hak/banka-degisikligi",
+        "hastalik/ucret",
+        "fazla-mesai/karsilik",
+        "yan-hak/banka-promosyonu"
+      ]
+    },
+    {
+      "question_id": "os-dev-003",
+      "question": "Promosyon ne zaman?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 296.7069000005722,
+        "version": 0.004300032742321491,
+        "generate": 6074.682299979031,
+        "validate": 0.3200999926775694,
+        "total": 6371.954099973664
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "yan-hak/banka-promosyonu",
+        "yan-hak/banka-degisikligi",
+        "fazla-mesai/karsilik",
+        "kariyer/terfi",
+        "kariyer/performans-gorusmesi",
+        "referans/odeme-kosulu",
+        "kariyer/ic-ilan"
+      ]
+    },
+    {
+      "question_id": "os-dev-004",
+      "question": "Eğitimi Aralık 2025’te aldım, başvuruyu Ocak 2026’da yapacağım. Hangi limit geçerli?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "expected_kinds": [
+        "answer",
+        "clarify"
+      ],
+      "kind": "clarify",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": null,
+        "must_not_match_ok": null,
+        "clarify_ok": true
+      },
+      "follow_up": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.5,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "fallback": false,
+      "attempts": 0,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 375.8811000152491,
+        "version": 284.6243000240065,
+        "total": 660.5715999612585
+      },
+      "answer_text": "Harcama hangi tarihte yapıldı? []",
+      "passage_ids": [
+        "egitim/2026/limit",
+        "egitim/2025/limit",
+        "egitim/basvuru",
+        "egitim/uygun-harcamalar",
+        "egitim-izni/sinav-izni",
+        "egitim-izni/konferans"
+      ]
+    },
+    {
+      "question_id": "clef-dev-001",
+      "question": "Ücretli yıllık izin politikası nedir?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/vacation"
+      ],
+      "timings_ms": {
+        "retrieve": 34.50690000317991,
+        "version": 0.00400003045797348,
+        "generate": 3655.9589999960735,
+        "validate": 0.13110000872984529,
+        "total": 3690.773200010881
+      },
+      "answer_text": "Clef, her çalışanına yıllık olarak 3 hafta (15 gün) ücretli yıllık izin verir. Bu izin, her çalışma ayı için 1,25 gün olarak birikir. Çalışanlar izinlerini en az bir hafta önceden planlamalı ve ekibe haber vermeli, ortak iş takvimine eklemelidir.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "clef-offer-letter/p1-2",
+        "clef-offer-letter/p1-3",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "new-parent-leave/entitlement"
+      ]
+    },
+    {
+      "question_id": "clef-dev-002",
+      "question": "İzinler nasıl birikiyor?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.6666666666666666,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting"
+      ],
+      "timings_ms": {
+        "retrieve": 37.81840001465753,
+        "version": 0.004299974534660578,
+        "generate": 4147.235599986743,
+        "validate": 0.15700003132224083,
+        "total": 4185.392600018531
+      },
+      "answer_text": "Yıllık izin her çalışma ayı için 1,25 gün olarak birikir. Hastalık izni ise her 30 saatlik çalışma için 1 saat olarak birikir, ancak 5 günden fazla hastalık izni biriktiremez. İzin günleri bağlı oldukları kurucuya bildirilmelidir ve kurucu bu günleri bordro sistemine işleyecektir.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "other-protected-absences/p3",
+        "other-protected-absences/p4",
+        "other-protected-absences/p1",
+        "other-protected-absences/p2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-003",
+      "question": "Önümüzdeki ay bir ay boyunca tatilde olacağım. Ekibe ne zaman haber vermeliyim?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 24.21220001997426,
+        "version": 0.004300032742321491,
+        "generate": 7119.870599999558,
+        "validate": 0.27249997947365046,
+        "total": 7144.594099954702
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/extended-notice",
+        "new-parent-leave/entitlement",
+        "new-parent-leave/notice",
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "holiday-list/p1",
+        "holiday-list/p2",
+        "clef-offer-letter/p1-2",
+        "clef-offer-letter/p1-3"
+      ]
+    },
+    {
+      "question_id": "clef-dev-004",
+      "question": "Bugün kaç gün iznim kaldı?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "personal_record",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 304.3687000172213,
+        "version": 0.003800028935074806,
+        "generate": 2526.7458999878727,
+        "validate": 0.09980000322684646,
+        "total": 2831.363999983296
+      },
+      "answer_text": "İzin kalan gün sayınız kişisel verileriniz arasında yer alır ve bu verilere ulaşmak için ilgili sistemlerde kendinizin bilgilerinizi incelemeniz gerekir.",
+      "passage_ids": [
+        "sabbatical/p2",
+        "sabbatical/p3",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual",
+        "new-parent-leave/california",
+        "vacation-sick/reporting",
+        "vacation-sick/chronic-illness",
+        "holiday-list/p2"
+      ]
+    },
+    {
+      "question_id": "os-dev-005",
+      "question": "Yıllık izin hakkım kaç gün?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "izin/yillik-hak"
+      ],
+      "timings_ms": {
+        "retrieve": 20.241099991835654,
+        "version": 0.004800036549568176,
+        "generate": 2661.2708999891765,
+        "validate": 0.13190001482143998,
+        "total": 2681.8147000158206
+      },
+      "answer_text": "Her çalışanın yılda 18 iş günü ücretli yıllık izin hakkı vardır. Bu hak, çalışılan her ay için 1,5 iş günü olarak birikir. Resmî tatiller yıllık izin gününden sayılmaz.",
+      "passage_ids": [
+        "izin/bildirim",
+        "izin/devir",
+        "izin/bakiye",
+        "izin/yillik-hak",
+        "hastalik/ucret",
+        "egitim-izni/sinav-izni",
+        "egitim-izni/konferans"
+      ]
+    },
+    {
+      "question_id": "os-dev-006",
+      "question": "Yılbaşı günü (1 Ocak 2026) ofisteydim, o gün için karta ne kadar yemek parası gelir?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "yemek/2026/gunluk-tutar"
+      ],
+      "timings_ms": {
+        "retrieve": 47.260799969080836,
+        "version": 431.47379998117685,
+        "generate": 3220.878000021912,
+        "validate": 0.11640001321211457,
+        "total": 3699.9046999844722
+      },
+      "answer_text": "1 Ocak 2026 için yemek parası 335 TL'dir. Bu tutar, çalışılan güne göre belirlenir. 1 Ocak 2026 ofisteydiniz, bu nedenle yemek kartınıza bu tutar yüklenir.",
+      "passage_ids": [
+        "yemek/2026/gunluk-tutar",
+        "egitim/2026/limit",
+        "yemek/kullanim",
+        "bordro/odeme-gunu",
+        "hastalik/ucret"
+      ]
+    },
+    {
+      "question_id": "os-dev-007",
+      "question": "31 Aralık 2025'te ödediğim kurs ücreti için eğitim desteğinin yıllık üst sınırı ne kadar?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "egitim/2025/limit"
+      ],
+      "timings_ms": {
+        "retrieve": 50.812200002837926,
+        "version": 463.6015999712981,
+        "generate": 3136.016100004781,
+        "validate": 0.11369999265298247,
+        "total": 3650.698499986902
+      },
+      "answer_text": "31 Aralık 2025'te ödediğiniz kurs ücreti için 2025 yılı eğitim desteğinin yıllık üst sınırı 6.000 TL'dir. Bu sınır, 2025 yılı içinde yapılan tüm uygun harcamaların toplamına uygulanır.",
+      "passage_ids": [
+        "egitim/2025/limit",
+        "egitim/basvuru",
+        "egitim/uygun-harcamalar",
+        "egitim-izni/konferans",
+        "egitim-izni/sinav-izni"
+      ]
+    },
+    {
+      "question_id": "os-dev-008",
+      "question": "Dün gece ofisten çok geç çıktım, bunun parasını alır mıyım?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 36.05210001114756,
+        "version": 0.003800028935074806,
+        "generate": 3077.2020000149496,
+        "validate": 0.19660004181787372,
+        "total": 3113.658200018108
+      },
+      "answer_text": "Sorunuzun cevabını veren bir politika bulunmamaktadır.",
+      "passage_ids": [
+        "yan-hak/banka-degisikligi",
+        "uzaktan/gun-sayisi",
+        "uzaktan/ekipman",
+        "fazla-mesai/karsilik",
+        "referans/odeme-kosulu",
+        "bordro/odeme-gunu"
+      ]
+    },
+    {
+      "question_id": "os-dev-009",
+      "question": "midem cok kotu yarin yokum, kime en gec kacta soylemem lazim",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 21.483699965756387,
+        "version": 0.0036999699659645557,
+        "generate": 1852.370200038422,
+        "validate": 0.24229998234659433,
+        "total": 1874.3434000061825
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "yan-hak/banka-degisikligi",
+        "ekipman/iade",
+        "ekipman/zimmet",
+        "ekipman/ariza",
+        "egitim/2026/limit",
+        "ise-baslangic/evraklar"
+      ]
+    },
+    {
+      "question_id": "os-dev-010",
+      "question": "Evden ne sıklıkla iş yapabilirim, bir sınırı var mı?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "uzaktan/gun-sayisi"
+      ],
+      "timings_ms": {
+        "retrieve": 39.46519998135045,
+        "version": 0.0038999714888632298,
+        "generate": 3675.3973999875598,
+        "validate": 0.12589996913447976,
+        "total": 3715.1566999964416
+      },
+      "answer_text": "Ofis çalışanları haftada en fazla 3 gün uzaktan çalışabilir. Uzaktan çalışılacak günler, bir önceki haftanın perşembe gününe kadar Çalışan Portalı → Uzaktan Çalışma ekranına girilir ve yönetici tarafından onaylanır. Bir haftada kullanılmayan uzaktan çalışma günleri sonraki haftaya devredilmez.",
+      "passage_ids": [
+        "uzaktan/ekipman",
+        "uzaktan/yurtdisi",
+        "hastalik/ucret",
+        "uzaktan/gun-sayisi",
+        "fazla-mesai/onay",
+        "fazla-mesai/karsilik",
+        "egitim-izni/sinav-izni",
+        "egitim-izni/konferans"
+      ]
+    },
+    {
+      "question_id": "os-dev-011",
+      "question": "Haftaya PMP'ye gireceğim, o gün ofise gelmezsem tatil günlerimden gider mi?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": false,
+        "citation_precision": 0.0,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 2,
+      "cited": [
+        "uzaktan/gun-sayisi",
+        "yemek/kullanim"
+      ],
+      "timings_ms": {
+        "retrieve": 28.064000012818724,
+        "version": 0.004300032742321491,
+        "generate": 5659.474599990062,
+        "validate": 0.22340001305565238,
+        "total": 5687.97299999278
+      },
+      "answer_text": "PMP'ye giriş yapmanız gereken gün ofise gelmezseniz, bu gün tatil günlerinizden düşülmez. Uzaktan çalışma günleri, yıllık izin veya hastalık izninden farklı olarak, çalışılan gün sayısına dahil olur. Ancak, PMP'ye giriş yapmadığınız gün, uzaktan çalışma günleri olarak sayılır ve bu günlerin izin bakiyesinden düşülmediğini unutmayın.",
+      "passage_ids": [
+        "uzaktan/gun-sayisi",
+        "uzaktan/ekipman",
+        "izin/yillik-hak",
+        "izin/bildirim",
+        "hastalik/rapor-bildirimi",
+        "hastalik/ucret",
+        "yemek/kullanim"
+      ]
+    },
+    {
+      "question_id": "os-dev-012",
+      "question": "Raporu en geç ne zamana kadar teslim etmem gerekiyor?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "masraf/beyan-suresi"
+      ],
+      "timings_ms": {
+        "retrieve": 305.1662999787368,
+        "version": 0.004299974534660578,
+        "generate": 2867.28890001541,
+        "validate": 0.11120003182440996,
+        "total": 3172.7534999954514
+      },
+      "answer_text": "Masraf raporunu, harcamanın yapıldığı ayı izleyen ayın 10'una kadar teslim etmen gerekir. Bu tarihten sonra gönderilen raporlar, birim direktörünün onayı olmadan ödenmez.",
+      "passage_ids": [
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri",
+        "hastalik/rapor-bildirimi",
+        "ekipman/ariza",
+        "ekipman/iade",
+        "ekipman/zimmet",
+        "ise-baslangic/evraklar"
+      ]
+    },
+    {
+      "question_id": "os-dev-013",
+      "question": "yemek kartina gunluk kac tl yukleniyor",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "clarify",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": null,
+        "must_not_match_ok": null,
+        "clarify_ok": true
+      },
+      "follow_up": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.5,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "fallback": false,
+      "attempts": 0,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 20.20909998100251,
+        "version": 243.40739997569472,
+        "total": 263.6849000118673
+      },
+      "answer_text": "Hangi tarihte çalıştığınız gün için soruyorsunuz? []",
+      "passage_ids": [
+        "yemek/2025/gunluk-tutar",
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri",
+        "masraf/belgeler"
+      ]
+    },
+    {
+      "question_id": "os-dev-014",
+      "question": "bu ay hesabima net kac para yatacak",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "personal_record",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 23.212999978568405,
+        "version": 0.004199973773211241,
+        "generate": 2362.167200015392,
+        "validate": 0.0982999918051064,
+        "total": 2385.641500004567
+      },
+      "answer_text": "Aylık net maaşınızın miktarı, bordro belgenizde yer alır. Bu bilgiyi Çalışan Portalı → Belgelerim → Bordrolar bölümünden inceleyebilirsiniz.",
+      "passage_ids": [
+        "hastalik/ucret",
+        "bordro/odeme-gunu",
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri",
+        "bordro/erisim",
+        "bordro/itiraz",
+        "yan-hak/banka-degisikligi"
+      ]
+    },
+    {
+      "question_id": "os-dev-015",
+      "question": "Doğum izni kaç hafta?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 32.444800017401576,
+        "version": 0.0039000296965241432,
+        "generate": 1348.1729999766685,
+        "validate": 0.22519991034641862,
+        "total": 1381.0818999772891
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "hastalik/ucret",
+        "egitim-izni/sinav-izni",
+        "egitim-izni/konferans",
+        "hastalik/rapor-bildirimi",
+        "bordro/odeme-gunu"
+      ]
+    },
+    {
+      "question_id": "os-dev-016",
+      "question": "Evlenirsem kaç gün izin veriliyor?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": false,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "izin/yillik-hak"
+      ],
+      "timings_ms": {
+        "retrieve": 21.02970000123605,
+        "version": 0.0037999707274138927,
+        "generate": 2639.12230002461,
+        "validate": 0.09950000094249845,
+        "total": 2660.4421000229195
+      },
+      "answer_text": "Evlenme durumu yıllık izin hakkını etkilemez. Her çalışanın yılda 18 iş günü ücretli yıllık izin hakkı vardır. Bu hak, çalışılan her ay için 1,5 iş günü olarak birikir.",
+      "passage_ids": [
+        "izin/bildirim",
+        "izin/devir",
+        "izin/bakiye",
+        "hastalik/ucret",
+        "izin/yillik-hak",
+        "egitim-izni/sinav-izni",
+        "egitim-izni/konferans",
+        "hastalik/rapor-bildirimi"
+      ]
+    },
+    {
+      "question_id": "clef-dev-005",
+      "question": "Referans primi ne kadar?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "referral-bonuses/bonus"
+      ],
+      "timings_ms": {
+        "retrieve": 22.427399992011487,
+        "version": 0.004199973773211241,
+        "generate": 2677.3057999671437,
+        "validate": 0.1218999968841672,
+        "total": 2700.0031999778003
+      },
+      "answer_text": "Referans primi $5.000'dır. Bu prim, çalışan referansıyla gelen her yeni işe alım için verilmektedir. Tüm çalışanlar (kurucular hariç) referans priminden yararlanabilir.",
+      "passage_ids": [
+        "referral-bonuses/bonus",
+        "referral-bonuses/process",
+        "referral-bonuses/rationale"
+      ]
+    },
+    {
+      "question_id": "clef-dev-006",
+      "question": "5 yildan az deneyimi olan teknik bir calisanin maasi ne kadar",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 22.663500043563545,
+        "version": 0.005999987479299307,
+        "generate": 6426.143400021829,
+        "validate": 0.25260000256821513,
+        "total": 6449.284600035753
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "salary-equity/rubric",
+        "salary-equity/equity-trade",
+        "interview-process/p2",
+        "interview-process/p3",
+        "objectives-and-key-results/p3",
+        "salary-equity/annual-adjustment",
+        "salary-equity/founders",
+        "salary-equity/equity-grant"
+      ]
+    },
+    {
+      "question_id": "clef-dev-007",
+      "question": "Bebeğimiz dünyaya geldi, maaşım kesilmeden ne kadar işe ara verebilirim?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": false,
+        "citation_precision": 0.0,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "new-parent-leave/accrual",
+        "other-protected-absences/p1"
+      ],
+      "timings_ms": {
+        "retrieve": 289.5286000566557,
+        "version": 0.004200031980872154,
+        "generate": 4645.070499973372,
+        "validate": 0.13289996422827244,
+        "total": 4934.8792000091635
+      },
+      "answer_text": "Bebeğiniz dünyaya geldiğinde, maaşınız kesilmeden izin almak için Kaliforniya yasası kapsamında Hamilelik Engellilik İzni (PDL) kullanabilirsiniz. Bu izin, en fazla 4 ay veya bu süre içinde çalışmanız gereken gün sayısına eşdeğer olabilir. Ayrıca, yeni ebeveyn izni kullanırsanız, bu süre yıllık izin, hastalık izni veya sabbatical iznine sayılan süre şeklinde ek ücretli izin biriktirmez.",
+      "passage_ids": [
+        "other-protected-absences/p2",
+        "other-protected-absences/p3",
+        "new-parent-leave/california",
+        "welcome-to-clef/p4-2",
+        "welcome-to-clef/p5-1",
+        "new-parent-leave/accrual",
+        "other-protected-absences/p1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-008",
+      "question": "Online kurs alsam, parasının ne kadarını geri alabilirim?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "continuing-education/learning-budget"
+      ],
+      "timings_ms": {
+        "retrieve": 23.58129998901859,
+        "version": 0.005099980626255274,
+        "generate": 3679.9700999981724,
+        "validate": 0.1427999814040959,
+        "total": 3703.9179000421427
+      },
+      "answer_text": "Online kurs alırsanız, öğrenme bütçesinden $4.000 tutarında harcama yapabilirsiniz. Bu bütçe, kurs ücretleri, kitaplar, programlar ve diğer öğrenme faaliyetleri için kullanılabilir. Bu harcama, birebir görüşmelerde konuşulmalı ve bağlı olduğunuz kurucu tarafından onaylanmalıdır.",
+      "passage_ids": [
+        "referral-bonuses/process",
+        "referral-bonuses/bonus",
+        "working-remotely/loss-of-privilege",
+        "continuing-education/learning-budget",
+        "continuing-education/learning-hours",
+        "continuing-education/speaker-support"
+      ]
+    },
+    {
+      "question_id": "clef-dev-009",
+      "question": "arkadasimi tavsiye ettim, ise girdikten iki hafta sonra ben ayrilirsam o parayi yine alir miyim",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 24.87030002521351,
+        "version": 0.004100031219422817,
+        "generate": 7413.530500023626,
+        "validate": 0.5807999987155199,
+        "total": 7439.2662000027485
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "salary-equity/vesting",
+        "salary-equity/equity-guide",
+        "sourcing-candidates/p2-1",
+        "sourcing-candidates/p2-2",
+        "one-on-ones/p4",
+        "clef-offer-letter/p1-1",
+        "communication-and-transparency/p2-2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-010",
+      "question": "Konferansa gideceğim, yol ve konaklamayı şirket öder mi?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "continuing-education/speaker-support"
+      ],
+      "timings_ms": {
+        "retrieve": 281.28300001844764,
+        "version": 0.003800028935074806,
+        "generate": 4623.638299992308,
+        "validate": 0.11820002691820264,
+        "total": 4905.213300022297
+      },
+      "answer_text": "Evet, Clef çalışanları sektör konferanslarında konuşma yapmaya davet edildiğinde, şirket uçuş ve konaklama masraflarını $1.000'a kadar karşılar. Her çalışan bu haktan yılda 4 kez yararlanabilir. Ancak, bu destek konferans tarihlerinin önemli şirket tarihleriyle çakışmadığından emin olmak için bağlı oldukları kurucudan onay almalıdır.",
+      "passage_ids": [
+        "healthcare-and-disability-insurance/p2",
+        "new-parent-leave/california",
+        "continuing-education/speaker-support",
+        "clef-offer-letter/p1-3",
+        "clef-offer-letter/p1-4",
+        "policy-changes/p1",
+        "policy-changes/p2-1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-011",
+      "question": "Ekibe en az kaç gün önceden haber vermem gerekiyor?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "working-remotely/extended-notice"
+      ],
+      "timings_ms": {
+        "retrieve": 33.84170000208542,
+        "version": 0.004800036549568176,
+        "generate": 2776.942800031975,
+        "validate": 0.12240000069141388,
+        "total": 2811.0745000303723
+      },
+      "answer_text": "Ekibe en az 7 gün önceden haber vermeniz gerekiyor. Bu, herkesin toplantılarını ve işlerini buna göre planlayabilmesini sağlar.",
+      "passage_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/extended-notice",
+        "sabbatical/p2",
+        "new-parent-leave/entitlement",
+        "new-parent-leave/notice",
+        "effective-meetings/p2-1",
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting"
+      ]
+    },
+    {
+      "question_id": "clef-dev-012",
+      "question": "Yılda kaç gün ücretli izin hakkım var?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer",
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/vacation"
+      ],
+      "timings_ms": {
+        "retrieve": 23.90410000225529,
+        "version": 0.0038999714888632298,
+        "generate": 3559.7285999683663,
+        "validate": 0.11860002996399999,
+        "total": 3583.911199995782
+      },
+      "answer_text": "Clef, her çalışanına yılda 3 hafta (15 gün) ücretli yıllık izin verir. Bu izin, her çalışma ayı için 1,25 gün olarak birikir. Çalışanlar izinlerini en az bir hafta önceden planlamalı ve ekibe haber vermeli.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "clef-offer-letter/p1-2",
+        "clef-offer-letter/p1-3",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual",
+        "sabbatical/p2",
+        "sabbatical/p3",
+        "other-protected-absences/p1",
+        "other-protected-absences/p2"
+      ]
+    },
+    {
+      "question_id": "clef-dev-013",
+      "question": "Hastalığım uzun sürerse ne olacak?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer",
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/chronic-illness"
+      ],
+      "timings_ms": {
+        "retrieve": 21.76899998448789,
+        "version": 0.003999972250312567,
+        "generate": 3835.7885000295937,
+        "validate": 0.11710001854225993,
+        "total": 3857.832800014876
+      },
+      "answer_text": "Hastalığınız uzun sürerse, kronik veya ölümcül bir hastalığınız varsa, uzaktan çalışma, esnek çalışma saatleri, engellilik izni ve/veya diğer destek türlerine yönelik ihtiyaçlarınızı bağlı bulunduğunuz kurucuyla görüşmelisiniz. Bu tür durumlarda, kurucuyla birlikte uygun bir çözüm geliştirilebilir.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "vacation-sick/chronic-illness",
+        "sabbatical/p3",
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval"
+      ]
+    },
+    {
+      "question_id": "clef-dev-014",
+      "question": "bu yil simdiye kadar kac gun hastalik izni kullandim",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "personal_record",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/reporting"
+      ],
+      "timings_ms": {
+        "retrieve": 22.051200037822127,
+        "version": 0.004199973773211241,
+        "generate": 2898.857299995143,
+        "validate": 0.10199996177107096,
+        "total": 2921.168100030627
+      },
+      "answer_text": "Kullanmış olduğunuz hastalık izni günlerini görmek için bordro sistemine başvurmanız gerekir. Kurucu, bu günleri bordro sistemine işler ve her maaş bordrosunda gösterir.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "sabbatical/p3",
+        "vacation-sick/chronic-illness",
+        "acknowledgment-of-receipt/p2-2",
+        "acknowledgment-of-receipt/p2-3"
+      ]
+    },
+    {
+      "question_id": "clef-dev-015",
+      "question": "Öğle yemeği için yemek kartı veriliyor mu, günlük tutarı ne?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 29.52700003515929,
+        "version": 0.003700028173625469,
+        "generate": 2868.6389999929816,
+        "validate": 0.22009998792782426,
+        "total": 2898.616900027264
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "welcome-to-clef/p2-2",
+        "hack-weeks/p1",
+        "hack-weeks/p2",
+        "onboarding/p6",
+        "sourcing-candidates/p2-1"
+      ]
+    },
+    {
+      "question_id": "clef-dev-016",
+      "question": "Fazla mesai yaparsam ek ücret alır mıyım?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 24.653100001160055,
+        "version": 0.004500034265220165,
+        "generate": 2744.258799997624,
+        "validate": 0.2343999221920967,
+        "total": 2769.4094000034966
+      },
+      "answer_text": "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir.",
+      "passage_ids": [
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "continuing-education/learning-hours",
+        "continuing-education/mentorship",
+        "working-remotely/approach",
+        "continuing-education/learning-budget",
+        "product-manifesto/p3"
+      ]
+    }
+  ]
+}
