@@ -5,6 +5,7 @@ import pytest
 from elasticsearch import AsyncElasticsearch
 from httpx import ASGITransport, AsyncClient
 
+from handbook_rag.answer.prompts import PROMPT_VERSION
 from handbook_rag.api.app import create_app
 from handbook_rag.cli import ingest
 from handbook_rag.config import Settings
@@ -48,7 +49,7 @@ async def test_ask_returns_cited_answer(client: AsyncClient) -> None:
     assert "bordro/erisim" in {c for p in body["passages"] for c in p["clause_ids"]}
     assert (
         body["model"] == "stub"
-        and body["prompt_version"] == "p1"
+        and body["prompt_version"] == PROMPT_VERSION
         and "retrieve" in body["timings_ms"]
     )
 
