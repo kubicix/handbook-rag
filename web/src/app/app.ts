@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { AnswerView } from './ask/answer-view';
 import { AskForm } from './ask/ask-form';
 import { AskStore } from './ask/ask-store';
+import { ComparePanel } from './compare/compare-panel';
 import { SourceDrawer } from './source/source-drawer';
 
 @Component({
-  imports: [AskForm, AnswerView, SourceDrawer],
+  imports: [AskForm, AnswerView, ComparePanel, SourceDrawer],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

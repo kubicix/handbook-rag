@@ -1,5 +1,5 @@
 import { Observable, Subject } from 'rxjs';
-import { AskRequest, AskResponse, ClauseView, CollectionInfo } from './models';
+import { AskRequest, AskResponse, ClauseView, CollectionInfo, CompareRequest, CompareResponse, Hit } from './models';
 
 export function askResponse(overrides: Partial<AskResponse> = {}): AskResponse {
   return {
@@ -14,6 +14,25 @@ export function askResponse(overrides: Partial<AskResponse> = {}): AskResponse {
     trace_id: null,
     model: 'stub',
     prompt_version: 'p4',
+    ...overrides,
+  };
+}
+
+export function hit(overrides: Partial<Hit> = {}): Hit {
+  return {
+    rank: 1,
+    passage_id: 'p1',
+    clause_ids: ['egitim/2025/limit'],
+    score: 1,
+    doc_id: 'egitim/2025',
+    doc_title: 'Eğitim',
+    heading: 'Limit',
+    text: '',
+    version: null,
+    valid_from: null,
+    valid_to: null,
+    validity_basis: null,
+    basis_question: null,
     ...overrides,
   };
 }
@@ -112,6 +131,17 @@ export class FakeHandbookApi {
   ask(req: AskRequest): Observable<AskResponse> {
     this.askCalls.push(req);
     return this.ask$;
+  }
+
+  // One subject per compare() call, in call order.
+  readonly compareCalls: CompareRequest[] = [];
+  readonly compareSubjects: Subject<CompareResponse>[] = [];
+
+  compare(req: CompareRequest): Observable<CompareResponse> {
+    this.compareCalls.push(req);
+    const subject = new Subject<CompareResponse>();
+    this.compareSubjects.push(subject);
+    return subject;
   }
 
   // One subject per clause() call, in call order.
