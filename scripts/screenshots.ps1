@@ -37,12 +37,16 @@ Write-Host "Model: $($response.model)"
 
 Write-Host "Running the screenshot spec"
 Push-Location (Join-Path $PSScriptRoot "..\web")
+$previousLive = $env:E2E_LIVE
+$previousBaseUrl = $env:E2E_BASE_URL
 try {
     $env:E2E_LIVE = "1"
     $env:E2E_BASE_URL = $BaseUrl
     npx playwright test e2e/screenshots.spec.ts
     if ($LASTEXITCODE -ne 0) { Stop-Screenshots "the screenshot spec failed (exit code $LASTEXITCODE)" }
 } finally {
+    $env:E2E_LIVE = $previousLive
+    $env:E2E_BASE_URL = $previousBaseUrl
     Pop-Location
 }
 Write-Host "SCREENSHOTS OK: see docs/img/"

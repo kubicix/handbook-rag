@@ -30,6 +30,8 @@ describe('AskForm', () => {
     store = TestBed.inject(AskStore);
     store.load();
     fake.collections$.next(collections());
+    // The API lists collections by id, so clef is the default; these specs read ornek-sirket.
+    store.selectCollection('ornek-sirket');
     fixture = TestBed.createComponent(AskForm);
     el = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
@@ -81,6 +83,11 @@ describe('AskForm', () => {
     expect((q('collection-select') as HTMLSelectElement).value).toBe('clef');
     expect(input().value).toBe('İzinler nasıl birikiyor?');
     expect(q('collection-kind')?.textContent?.trim()).toBe('archive');
+  });
+
+  it('marks the sample chips and the question input as Turkish', () => {
+    expect(chips().every(c => c.getAttribute('lang') === 'tr')).toBe(true);
+    expect(input().getAttribute('lang')).toBe('tr');
   });
 
   it('shows the collection kind next to the selector', () => {

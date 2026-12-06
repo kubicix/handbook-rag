@@ -34,7 +34,7 @@ const BADGES: Record<ClauseView['translation_status'], string> = {
       aria-labelledby="source-drawer-title"
     >
       <header>
-        <h2 id="source-drawer-title">{{ view()?.doc_title ?? 'Source' }}</h2>
+        <h2 id="source-drawer-title" [attr.lang]="view()?.lang">{{ view()?.doc_title ?? 'Source' }}</h2>
         <button #closeButton type="button" data-testid="drawer-close" (click)="closed.emit()">Close</button>
       </header>
 
@@ -69,7 +69,7 @@ const BADGES: Record<ClauseView['translation_status'], string> = {
         }
 
         @for (c of v.document; track c.clause_id) {
-          <section [attr.data-testid]="c.clause_id === v.clause_id ? 'clause-active' : 'clause-other'">
+          <section [attr.lang]="v.lang" [attr.data-testid]="c.clause_id === v.clause_id ? 'clause-active' : 'clause-other'">
             <h3>{{ c.heading }}</h3>
             <p>{{ c.text }}</p>
           </section>

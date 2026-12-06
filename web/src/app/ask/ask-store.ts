@@ -14,6 +14,8 @@ export class AskStore {
   private readonly _status = signal<AskStatus>('idle');
   private readonly _response = signal<AskResponse | null>(null);
   private readonly _error = signal<ApiError | null>(null);
+  // Which call produced the error, so the error panel can word its message.
+  private readonly _errorOrigin = signal<'load' | 'ask'>('ask');
   // Notifies on every set, even with the same text, so the form re-shows the
   // original question after a clarification round.
   private readonly _question = signal('', { equal: () => false });
@@ -28,6 +30,7 @@ export class AskStore {
   readonly status = this._status.asReadonly();
   readonly response = this._response.asReadonly();
   readonly error = this._error.asReadonly();
+  readonly errorOrigin = this._errorOrigin.asReadonly();
   readonly question = this._question.asReadonly();
 
   load(): void {
@@ -42,7 +45,7 @@ export class AskStore {
           this._activeId.set(list[0]?.id ?? null);
         }
       },
-      error: (e: ApiError) => this.fail(e),
+      error: (e: ApiError) => this.fail(e, 'load'),
     });
   }
 
@@ -110,12 +113,13 @@ export class AskStore {
         this._response.set(response);
         this._status.set('done');
       },
-      error: (e: ApiError) => this.fail(e),
+      error: (e: ApiError) => this.fail(e, 'ask'),
     });
   }
 
-  private fail(e: ApiError): void {
+  private fail(e: ApiError, origin: 'load' | 'ask'): void {
     this._error.set(e);
+    this._errorOrigin.set(origin);
     this._status.set('error');
   }
 

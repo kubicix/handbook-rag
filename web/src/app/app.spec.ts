@@ -20,7 +20,7 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('[data-testid="question-input"]')).not.toBeNull();
-    expect((el.querySelector('[data-testid="collection-select"]') as HTMLSelectElement).value).toBe('ornek-sirket');
+    expect((el.querySelector('[data-testid="collection-select"]') as HTMLSelectElement).value).toBe('clef');
     expect(el.querySelectorAll('[data-testid="sample-chip"]').length).toBe(8);
   });
 
@@ -30,6 +30,7 @@ describe('App', () => {
     await fixture.whenStable();
     http.expectOne('/api/collections').flush(collections());
     await fixture.whenStable();
+    TestBed.inject(AskStore).selectCollection('ornek-sirket');
     TestBed.inject(AskStore).submit('Eğitim bütçesi ne kadar?');
     http.expectOne('/api/ask').flush(
       askResponse({
@@ -55,6 +56,7 @@ describe('App', () => {
     await fixture.whenStable();
     http.expectOne('/api/collections').flush(collections());
     await fixture.whenStable();
+    TestBed.inject(AskStore).selectCollection('ornek-sirket');
     TestBed.inject(AskStore).submit('Eğitim bütçesi ne kadar?');
     http.expectOne('/api/ask').flush(
       askResponse({

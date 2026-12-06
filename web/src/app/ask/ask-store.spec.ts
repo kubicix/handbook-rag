@@ -23,7 +23,7 @@ describe('AskStore', () => {
 
   it('load makes the first collection active', () => {
     expect(store.collections().length).toBe(2);
-    expect(store.activeCollection()?.id).toBe('ornek-sirket');
+    expect(store.activeCollection()?.id).toBe('clef');
     expect(store.status()).toBe('idle');
   });
 
@@ -44,6 +44,7 @@ describe('AskStore', () => {
   });
 
   it('chooseOption resends the original question with the clause ids', () => {
+    store.selectCollection('ornek-sirket');
     store.submit('Promosyon ne zaman?');
     fake.ask$.next(clarifyResponse());
     store.chooseOption({ label: 'Terfi', clause_ids: ['kariyer/terfi'] });
@@ -99,6 +100,7 @@ describe('AskStore', () => {
   });
 
   it('switching the collection drops the open exchange', () => {
+    store.selectCollection('ornek-sirket');
     store.submit('Promosyon ne zaman?');
     fake.ask$.next(clarifyResponse());
     store.selectCollection('clef');
@@ -134,7 +136,7 @@ describe('AskStore', () => {
       f.collections$.next(collections());
       expect(s.status()).toBe('idle');
       expect(s.error()).toBeNull();
-      expect(s.activeCollection()?.id).toBe('ornek-sirket');
+      expect(s.activeCollection()?.id).toBe('clef');
     });
 
     it('ignores load and retry while a load is in flight', () => {

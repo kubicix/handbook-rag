@@ -63,19 +63,6 @@ export function clauseView(overrides: Partial<ClauseView> = {}): ClauseView {
 export function collections(): CollectionInfo[] {
   return [
     {
-      id: 'ornek-sirket',
-      name: 'Örnek Şirket',
-      kind: 'fictional',
-      license: 'CC BY 4.0',
-      languages: ['tr'],
-      sample_questions: [
-        'Promosyon ne zaman?',
-        'Maaş bordromu nereden indirebilirim?',
-        'Eğitim bütçesi ne kadar?',
-        'Uzaktan çalışma kuralları nelerdir?',
-      ],
-    },
-    {
       id: 'clef',
       name: 'Clef',
       kind: 'archive',
@@ -86,6 +73,19 @@ export function collections(): CollectionInfo[] {
         'İzinler nasıl birikiyor?',
         'Yan haklar nelerdir?',
         'Performans değerlendirmesi nasıl yapılır?',
+      ],
+    },
+    {
+      id: 'ornek-sirket',
+      name: 'Örnek Şirket',
+      kind: 'fictional',
+      license: 'CC BY 4.0',
+      languages: ['tr'],
+      sample_questions: [
+        'Promosyon ne zaman?',
+        'Maaş bordromu nereden indirebilirim?',
+        'Eğitim bütçesi ne kadar?',
+        'Uzaktan çalışma kuralları nelerdir?',
       ],
     },
   ];

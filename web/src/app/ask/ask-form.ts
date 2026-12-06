@@ -31,6 +31,7 @@ function notBlank(control: AbstractControl<string>): ValidationErrors | null {
           @for (sample of c.sample_questions; track sample) {
             <button
               type="button"
+              lang="tr"
               data-testid="sample-chip"
               [attr.data-collection]="c.id"
               (click)="store.pickSample(c.id, sample)"
@@ -45,6 +46,7 @@ function notBlank(control: AbstractControl<string>): ValidationErrors | null {
       <input
         id="question-input"
         data-testid="question-input"
+        lang="tr"
         type="text"
         autocomplete="off"
         formControlName="question"

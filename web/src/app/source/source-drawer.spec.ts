@@ -132,6 +132,8 @@ describe('SourceDrawer', () => {
     fake.clauseSubjects[2].next(view({ clause_id: 'egitim/2025/c', lang: 'en', text: en[1].text, document: en }));
     await fixture.whenStable();
     expect(q('clause-active')?.textContent).toContain('The annual budget is 5,000.');
+    expect(q('clause-active')?.getAttribute('lang')).toBe('en');
+    expect(q('source-drawer')?.querySelector('h2')?.getAttribute('lang')).toBe('en');
     expect(q('lang-toggle')).not.toBeNull();
     q('lang-toggle')!.click();
     await fixture.whenStable();

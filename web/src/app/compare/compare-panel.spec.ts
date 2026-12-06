@@ -50,6 +50,8 @@ describe('ComparePanel', () => {
     store = TestBed.inject(AskStore);
     store.load();
     fake.collections$.next(collections());
+    // The API lists collections by id, so clef is the default; these specs read ornek-sirket.
+    store.selectCollection('ornek-sirket');
     store.submit('Eğitim bütçesi ne kadar?');
     fake.ask$.next(askResponse());
     fixture = TestBed.createComponent(ComparePanel);
@@ -93,6 +95,40 @@ describe('ComparePanel', () => {
     expect(cited[0].dataset['rank']).toBe('2');
   });
 
+  it('shows and opens the cited clause of a multi-clause hit and keeps it marked as cited', async () => {
+    store.submit('Eğitim bütçesi ne kadar?');
+    fake.ask$.next(
+      askResponse({ citations: [{ clause_id: 'bordro/itiraz', doc_title: 'Bordro', heading: 'İtiraz', version: null }] }),
+    );
+    const selected: string[] = [];
+    fixture.componentInstance.rowSelected.subscribe(id => selected.push(id));
+    await open();
+    await settle(
+      comparison({
+        bm25: [hit({ clause_ids: ['bordro/erisim', 'bordro/itiraz', 'bordro/odeme-gunu'], heading: 'Bordro' })],
+      }),
+    );
+    const row = column('bm25').querySelector<HTMLElement>('[data-testid="compare-row"]')!;
+    expect(row.dataset['cited']).toBe('true');
+    expect(row.textContent).toContain('bordro/itiraz');
+    expect(row.textContent).not.toContain('bordro/erisim');
+    expect(row.textContent).toContain('+2 more');
+    row.click();
+    expect(selected).toEqual(['bordro/itiraz']);
+  });
+
+  it('shows the first clause of an uncited multi-clause hit', async () => {
+    const selected: string[] = [];
+    fixture.componentInstance.rowSelected.subscribe(id => selected.push(id));
+    await open();
+    await settle(comparison({ bm25: [hit({ clause_ids: ['bordro/erisim', 'bordro/itiraz'] })] }));
+    const row = column('bm25').querySelector<HTMLElement>('[data-testid="compare-row"]')!;
+    expect(row.dataset['cited']).toBe('false');
+    expect(row.textContent).toContain('bordro/erisim');
+    row.click();
+    expect(selected).toEqual(['bordro/erisim']);
+  });
+
   it('shows a version badge and the validity interval for versioned passages', async () => {
     await open();
     await settle(
@@ -130,7 +166,7 @@ describe('ComparePanel', () => {
 
   it('opens the source drawer when a row is clicked', async () => {
     const selected: string[] = [];
-    fixture.componentInstance.rowSelected.subscribe(h => selected.push(h.clause_ids[0]));
+    fixture.componentInstance.rowSelected.subscribe(id => selected.push(id));
     await open();
     await settle(comparison());
     column('dense').querySelectorAll<HTMLElement>('[data-testid="compare-row"]')[1].click();

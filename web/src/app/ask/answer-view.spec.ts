@@ -35,6 +35,8 @@ describe('AnswerView', () => {
     store = TestBed.inject(AskStore);
     store.load();
     fake.collections$.next(collections());
+    // The API lists collections by id, so clef is the default; these specs read ornek-sirket.
+    store.selectCollection('ornek-sirket');
     fixture = TestBed.createComponent(AnswerView);
     el = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
@@ -139,9 +141,31 @@ describe('AnswerView', () => {
     fake.ask$.error({ status: 503, code: 'llm_unavailable', detail: 'Model is busy.', retryAfter: 5 });
     await fixture.whenStable();
     expect(q('error-panel')?.textContent).toContain('Model is busy.');
+    expect(q('error-panel')?.textContent).toContain('The question could not be answered.');
     q('retry-button')?.click();
     expect(fake.askCalls.length).toBe(2);
     expect(fake.askCalls[1]).toBe(fake.askCalls[0]);
+  });
+
+  it('words the error panel for a failed collections load and retries the load', async () => {
+    store.load();
+    fake.collections$.error({ status: 0, code: 'network', detail: 'API unreachable.', retryAfter: null });
+    await fixture.whenStable();
+    expect(q('error-panel')?.textContent).toContain('The collections could not be loaded.');
+    expect(q('error-panel')?.textContent).not.toContain('The question could not be answered.');
+    q('retry-button')!.click();
+    expect(fake.collectionsCalls).toBe(3);
+  });
+
+  it('marks the Turkish content with lang="tr"', async () => {
+    await respond(
+      askResponse({
+        answer_text: 'Bütçe 5.000 TL.',
+        citations: [{ clause_id: 'egitim/2025/limit', doc_title: 'Eğitim', heading: 'Limit', version: null }],
+      }),
+    );
+    expect(q('answer-text')?.getAttribute('lang')).toBe('tr');
+    expect(q('citation')?.getAttribute('lang')).toBe('tr');
   });
 
   it('shows the stub badge when response.model is "stub"', async () => {

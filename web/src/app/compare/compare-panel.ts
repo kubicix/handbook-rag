@@ -42,16 +42,20 @@ const COLUMNS: { method: Method; title: string }[] = [
               <div data-testid="compare-column" [attr.data-method]="col.method">
                 <h3>{{ col.title }}</h3>
                 @for (h of r[col.method]; track h.passage_id) {
+                  @let clauseId = shownClause(h);
                   <button
                     type="button"
                     data-testid="compare-row"
                     [attr.data-rank]="h.rank"
                     [attr.data-cited]="isCited(h)"
-                    (click)="rowSelected.emit(h)"
+                    (click)="rowSelected.emit(clauseId)"
                   >
                     <span>{{ h.rank }}.</span>
-                    <span>{{ h.doc_title }} - {{ h.heading }}</span>
-                    <small>{{ h.clause_ids[0] }}</small>
+                    <span lang="tr">{{ h.doc_title }} - {{ h.heading }}</span>
+                    <small lang="tr">{{ clauseId }}</small>
+                    @if (h.clause_ids.length > 1) {
+                      <small>+{{ h.clause_ids.length - 1 }} more</small>
+                    }
                     @if (h.version) {
                       <span data-testid="version-badge">{{ h.version }}</span>
                       @if (validity(h); as v) {
@@ -95,7 +99,8 @@ export class ComparePanel {
   protected readonly store = inject(AskStore);
   private readonly api = inject(HandbookApi);
 
-  readonly rowSelected = output<Hit>();
+  // Emits the clause id the row shows, which is the one the source drawer opens.
+  readonly rowSelected = output<string>();
 
   protected readonly columns = COLUMNS;
   protected readonly open = signal(false);
@@ -141,6 +146,13 @@ export class ComparePanel {
   protected isCited(h: Hit): boolean {
     const cited = this.store.response()?.citations ?? [];
     return h.clause_ids.some(id => cited.some(c => c.clause_id === id));
+  }
+
+  // A hit is a window over several clauses; show the first cited one so the label,
+  // the cited mark and the opened source always name the same clause.
+  protected shownClause(h: Hit): string {
+    const cited = this.store.response()?.citations ?? [];
+    return h.clause_ids.find(id => cited.some(c => c.clause_id === id)) ?? h.clause_ids[0];
   }
 
   // Open intervals show only the bound that exists.

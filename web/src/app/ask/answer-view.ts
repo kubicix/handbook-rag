@@ -20,7 +20,11 @@ const KIND_LABELS: Record<Kind, string> = {
         }
         @case ('error') {
           <div data-testid="error-panel" role="alert">
-            <p>The question could not be answered.</p>
+            @if (store.errorOrigin() === 'load') {
+              <p>The collections could not be loaded.</p>
+            } @else {
+              <p>The question could not be answered.</p>
+            }
             @if (store.error(); as err) {
               <p>{{ err.detail || err.code }}</p>
               @if (err.retryAfter !== null) {
@@ -38,14 +42,14 @@ const KIND_LABELS: Record<Kind, string> = {
             }
 
             @if (r.kind !== 'clarify') {
-              <p data-testid="answer-text">{{ r.answer_text }}</p>
+              <p lang="tr" data-testid="answer-text">{{ r.answer_text }}</p>
             }
 
             @if (r.citations.length > 0) {
               <ul>
                 @for (c of r.citations; track c.clause_id) {
                   <li>
-                    <button type="button" data-testid="citation" (click)="citationSelected.emit(c)">
+                    <button type="button" lang="tr" data-testid="citation" (click)="citationSelected.emit(c)">
                       {{ c.doc_title }} - {{ c.heading }}
                     </button>
                   </li>
@@ -54,7 +58,7 @@ const KIND_LABELS: Record<Kind, string> = {
             }
 
             @if (r.clarification; as clarification) {
-              <p data-testid="clarify-question">{{ clarification.question }}</p>
+              <p lang="tr" data-testid="clarify-question">{{ clarification.question }}</p>
               @if (clarification.expects === 'date') {
                 <input
                   type="date"
@@ -72,7 +76,7 @@ const KIND_LABELS: Record<Kind, string> = {
                 </button>
               } @else {
                 @for (o of clarification.options ?? []; track o.label) {
-                  <button type="button" data-testid="clarify-option" (click)="store.chooseOption(o)">
+                  <button type="button" lang="tr" data-testid="clarify-option" (click)="store.chooseOption(o)">
                     {{ o.label }}
                   </button>
                 }
@@ -88,6 +92,7 @@ const KIND_LABELS: Record<Kind, string> = {
                   <li>
                     <button
                       type="button"
+                      lang="tr"
                       data-testid="passage-row"
                       [disabled]="p.clause_ids.length === 0"
                       (click)="passageSelected.emit(p)"
