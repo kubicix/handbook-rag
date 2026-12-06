@@ -165,7 +165,8 @@ def test_claims_never_say_production():
   2. **What this is and is not**: the block of design section 1.
   3. **Contents**: one line of anchor links.
   4. **Demo**: the two-minute video link (after O6) and three screenshots
-     (`ask-answer.png`, `clarify.png`, `compare.png`).
+     (`ask-answer.png`, `date-clarify.png`, `compare.png`; `clarify.png` was not
+     captured in M4, see `docs/results/M4-ui.md`).
   5. **Status**: the milestone table, each row linking its results file.
   6. **Quick start**: requirements; stub mode without a GPU and what it shows
      (wiring and UI, scripted answers); live mode with Ollama on the host or in
