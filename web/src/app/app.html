@@ -1,12 +1,27 @@
-<main>
-  <h1>Handbook questions</h1>
-  <app-ask-form />
-  <app-answer-view
-    (citationSelected)="openSource($event.clause_id)"
-    (passageSelected)="openSource($event.clause_ids[0])"
-  />
-  <app-compare-panel (rowSelected)="openSource($event.clause_ids[0])" />
-</main>
+<div class="page">
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>Handbook RAG</h1>
+      @if (store.activeCollection(); as active) {
+        <p class="masthead-collection">
+          Reading <span data-testid="header-collection">{{ active.name }}</span>
+        </p>
+      }
+    </div>
+    <p class="masthead-note">Demo over a fictional company and a 2016 archive. Not HR or legal advice.</p>
+  </header>
+
+  <main>
+    <app-ask-form />
+    <app-answer-view
+      (citationSelected)="openSource($event.clause_id)"
+      (passageSelected)="openSource($event.clause_ids[0])"
+    />
+    <app-compare-panel (rowSelected)="openSource($event.clause_ids[0])" />
+  </main>
+
+  <app-run-footer />
+</div>
 @if (source(); as s) {
   <app-source-drawer [collectionId]="s.collectionId" [clauseId]="s.clauseId" (closed)="source.set(null)" />
 }

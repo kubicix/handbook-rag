@@ -72,8 +72,13 @@ const COLUMNS: { method: Method; title: string }[] = [
   styles: `
     .columns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
+    }
+    @media (max-width: 719.98px) {
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     [data-testid='compare-row'] {
       display: block;
