@@ -107,14 +107,69 @@ describe('AskStore', () => {
     expect(store.status()).toBe('idle');
   });
 
-  it('a failed collection load is an error', () => {
-    const f = new FakeHandbookApi();
-    TestBed.resetTestingModule();
-    TestBed.configureTestingModule({ providers: [{ provide: HandbookApi, useValue: f }] });
-    const s = TestBed.inject(AskStore);
-    s.load();
-    f.collections$.error({ status: 0, code: 'network', detail: 'down', retryAfter: null });
-    expect(s.status()).toBe('error');
-    expect(s.error()?.code).toBe('network');
+  describe('collection load', () => {
+    let f: FakeHandbookApi;
+    let s: AskStore;
+
+    beforeEach(() => {
+      f = new FakeHandbookApi();
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [{ provide: HandbookApi, useValue: f }] });
+      s = TestBed.inject(AskStore);
+    });
+
+    it('a failed load is an error', () => {
+      s.load();
+      expect(s.status()).toBe('loading');
+      f.collections$.error({ status: 0, code: 'network', detail: 'down', retryAfter: null });
+      expect(s.status()).toBe('error');
+      expect(s.error()?.code).toBe('network');
+    });
+
+    it('a successful retry after a failed load clears the error', () => {
+      s.load();
+      f.collections$.error({ status: 0, code: 'network', detail: 'down', retryAfter: null });
+      s.retry();
+      expect(s.status()).toBe('loading');
+      f.collections$.next(collections());
+      expect(s.status()).toBe('idle');
+      expect(s.error()).toBeNull();
+      expect(s.activeCollection()?.id).toBe('ornek-sirket');
+    });
+
+    it('ignores load and retry while a load is in flight', () => {
+      s.load();
+      s.load();
+      s.retry();
+      expect(f.collectionsCalls).toBe(1);
+    });
+  });
+
+  describe('editQuestion', () => {
+    it('discards an open clarification when the text differs, without a request', () => {
+      store.submit('Promosyon ne zaman?');
+      fake.ask$.next(clarifyResponse());
+      store.editQuestion('Maaş bordromu nereden indirebilirim?');
+      expect(store.response()).toBeNull();
+      expect(store.status()).toBe('idle');
+      expect(fake.askCalls.length).toBe(1);
+      store.submit('Maaş bordromu nereden indirebilirim?');
+      expect('clarification' in fake.askCalls[1]).toBe(false);
+    });
+
+    it('keeps the clarification when the text equals the current question', () => {
+      store.submit('Promosyon ne zaman?');
+      fake.ask$.next(clarifyResponse());
+      store.editQuestion('Promosyon ne zaman?');
+      expect(store.response()?.kind).toBe('clarify');
+      expect(store.status()).toBe('done');
+    });
+
+    it('keeps an answer that is not a clarification', () => {
+      store.submit('Promosyon ne zaman?');
+      fake.ask$.next(askResponse({ answer_text: 'x' }));
+      store.editQuestion('something else');
+      expect(store.response()?.kind).toBe('answer');
+    });
   });
 });

@@ -97,11 +97,15 @@ export function dateClarifyResponse(overrides: Partial<AskResponse> = {}): AskRe
 
 // Stand-in for HandbookApi with controllable subjects; ask calls are recorded.
 export class FakeHandbookApi {
-  readonly collections$ = new Subject<CollectionInfo[]>();
+  // A fresh subject per collections() call, so a retry can succeed after a failure.
+  collections$ = new Subject<CollectionInfo[]>();
+  collectionsCalls = 0;
   readonly ask$ = new Subject<AskResponse>();
   readonly askCalls: AskRequest[] = [];
 
   collections(): Observable<CollectionInfo[]> {
+    this.collectionsCalls++;
+    this.collections$ = new Subject<CollectionInfo[]>();
     return this.collections$;
   }
 

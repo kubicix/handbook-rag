@@ -97,13 +97,46 @@ describe('AskForm', () => {
     expect(q('collection-kind')?.textContent?.trim()).toBe('archive');
   });
 
-  it('shows the original question again after a clarification round', async () => {
+  it('keeps the original question in the input after a clarify follow-up', async () => {
     await type('Promosyon ne zaman?');
     button().click();
     fake.ask$.next(clarifyResponse());
-    await type('something I started typing');
+    await fixture.whenStable();
     store.chooseOption({ label: 'Terfi', clause_ids: ['kariyer/terfi'] });
     await fixture.whenStable();
     expect(input().value).toBe('Promosyon ne zaman?');
+    expect(store.status()).toBe('loading');
+    fake.ask$.next(clarifyResponse({ kind: 'answer', clarification: null }));
+    await fixture.whenStable();
+    expect(input().value).toBe('Promosyon ne zaman?');
+    expect(store.response()?.kind).toBe('answer');
+  });
+
+  it('a sample pick does not discard anything and shows its question', async () => {
+    await type('Promosyon ne zaman?');
+    button().click();
+    fake.ask$.next(clarifyResponse());
+    await fixture.whenStable();
+    chips().find(c => c.textContent?.includes('Eğitim bütçesi ne kadar?'))?.click();
+    await fixture.whenStable();
+    expect(input().value).toBe('Eğitim bütçesi ne kadar?');
+    expect(fake.askCalls[1]).toEqual({ collection_id: 'ornek-sirket', question: 'Eğitim bütçesi ne kadar?' });
+  });
+
+  it('typing a different question while a clarification is open discards it', async () => {
+    await type('Promosyon ne zaman?');
+    button().click();
+    fake.ask$.next(clarifyResponse());
+    await fixture.whenStable();
+    expect(store.response()?.kind).toBe('clarify');
+    await type('Maaş bordromu nereden indirebilirim?');
+    expect(store.response()).toBeNull();
+    expect(fake.askCalls.length).toBe(1);
+    button().click();
+    expect(fake.askCalls[1]).toEqual({
+      collection_id: 'ornek-sirket',
+      question: 'Maaş bordromu nereden indirebilirim?',
+    });
+    expect('clarification' in fake.askCalls[1]).toBe(false);
   });
 });

@@ -79,6 +79,9 @@ export class AskForm {
     this.form.controls.collectionId.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe(id => this.store.selectCollection(id));
+    this.form.controls.question.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(text => this.store.editQuestion(text));
   }
 
   protected submit(): void {

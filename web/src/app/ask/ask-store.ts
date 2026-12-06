@@ -31,8 +31,12 @@ export class AskStore {
   readonly question = this._question.asReadonly();
 
   load(): void {
+    if (this.isLoading()) return;
+    this._error.set(null);
+    this._status.set('loading');
     this.api.collections().pipe(take(1)).subscribe({
       next: list => {
+        this._status.set('idle');
         this._collections.set(list);
         if (!list.some(c => c.id === this._activeId())) {
           this._activeId.set(list[0]?.id ?? null);
@@ -46,6 +50,15 @@ export class AskStore {
     if (id === this._activeId() || !this._collections().some(c => c.id === id)) return;
     this.inFlight?.unsubscribe();
     this._activeId.set(id);
+    this.lastRequest = null;
+    this._response.set(null);
+    this._error.set(null);
+    this._status.set('idle');
+  }
+
+  // Editing the question while a clarification is open discards it; no request is sent.
+  editQuestion(text: string): void {
+    if (this._response()?.kind !== 'clarify' || text.trim() === this._question().trim()) return;
     this.lastRequest = null;
     this._response.set(null);
     this._error.set(null);
