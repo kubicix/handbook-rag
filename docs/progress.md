@@ -17,6 +17,14 @@
 - M1 Task 7: test set frozen by hash (manifest version 1), guard test in CI, ADR 0008
   ([results](results/M1-corpus.md)).
 
+- M2: indexer, BM25, dense and hybrid (RRF) retrieval, the compare endpoint and the retrieval
+  evaluation harness. Serving configuration: `bge-m3:567m`, the `fixed` chunker and candidate
+  depth 20 (ADR 0004, ADR 0005, ADR 0012) ([results](results/M2-retrieval.md)).
+- M3: clause expansion, the answer contract and prompt, validation with one retry and a fixed
+  fallback, version selection, the `/api/ask` pipeline, tracing and the answer evaluation
+  harness. Published configuration: prompt p4 with `gemma4:12b` (ADR 0006, ADR 0007,
+  ADR 0009, ADR 0010) ([results](results/M3-answers.md)). Faithfulness labels are pending (O4).
+
 ## Deferred from M0
 
 - Readiness does not check the index yet (design section 9 names it). When M3 adds the
