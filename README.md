@@ -22,7 +22,7 @@ how they scale.
 | M1 Corpus and questions | Implemented and locally verified ([results](docs/results/M1-corpus.md)) |
 | M2 Retrieval | Implemented and measured on dev and test ([results](docs/results/M2-retrieval.md)) |
 | M3 Grounded answers | Implemented and measured on dev and test ([results](docs/results/M3-answers.md)); faithfulness labels pending (O4) |
-| M4 Angular demo | planned |
+| M4 Angular demo | Implemented and locally verified; 5 of 6 browser flows pass with the live model ([results](docs/results/M4-ui.md)) |
 | M5 Showcase | planned |
 | M6 MCP server | planned |
 
