@@ -25,6 +25,9 @@
   harness. Published configuration: prompt p4 with `gemma4:12b` (ADR 0006, ADR 0007,
   ADR 0009, ADR 0010) ([results](results/M3-answers.md)). Faithfulness labels are pending (O4).
 - M4 Task 1: Angular workspace (`web/`, Angular 22.3.0, unit tests on Vitest 5.1) and typed API client.
+- M4: ask form, signal store and answer view for the four kinds, source drawer, compare panel,
+  run footer, web container, Playwright flows in CI and live screenshots; the clarify flow fails
+  with the live model ([results](results/M4-ui.md)).
 
 ## Deferred from M0
 
