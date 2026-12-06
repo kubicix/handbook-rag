@@ -38,6 +38,7 @@ services:
       K_CONTEXT: ${K_CONTEXT:-5}
       CHUNKER: ${CHUNKER:-fixed}
       CANDIDATE_DEPTH: ${CANDIDATE_DEPTH:-20}
+      VERSION_TRIGGER_RANK: ${VERSION_TRIGGER_RANK:-2}
       RETRIEVAL_METHOD: ${RETRIEVAL_METHOD:-hybrid}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
     extra_hosts:
@@ -58,6 +59,15 @@ services:
       timeout: 10s
       retries: 20
       start_period: 10s
+
+  web:
+    build: ./web
+    profiles: ["app"]
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
 
   lgtm:
     image: grafana/otel-lgtm:0.42.0
