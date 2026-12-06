@@ -58,12 +58,12 @@ element a test touches has a `data-testid`; no UI component library is added.
   `clause(collectionId: string, clauseId: string, lang?: 'tr' | 'en'): Observable<ClauseView>`.
   Every method maps an `HttpErrorResponse` to `ApiError`; status 0 becomes code `network`.
 
-- [ ] **Step 1: Create the workspace.** In the repository root:
+- [x] **Step 1: Create the workspace.** In the repository root:
   `npx @angular/cli@22 new web --style=scss --ssr=false --routing=false --skip-git`.
   Check `ng version` against ADR 0000. Add `proxy.conf.json` sending `/api` to
   `http://localhost:8000` and wire it into the `serve` target. Run `npm test -- --watch=false`
   once to confirm the generated test passes and note the runner name in `docs/progress.md`.
-- [ ] **Step 2: Write the failing client tests** (`provideHttpClientTesting`)
+- [x] **Step 2: Write the failing client tests** (`provideHttpClientTesting`)
 
 ```ts
 it('posts an ask request and returns the typed body', () => {
@@ -99,8 +99,8 @@ it('maps a network failure to code "network"', () => {
 });
 ```
 
-- [ ] **Step 3: Run, implement `models.ts` and `handbook-api.ts`, run again.** Expected: 4 passed.
-- [ ] **Step 4: Commit.** `git commit -m "feat(web): Angular workspace and typed API client"`
+- [x] **Step 3: Run, implement `models.ts` and `handbook-api.ts`, run again.** Expected: 4 passed.
+- [x] **Step 4: Commit.** `git commit -m "feat(web): Angular workspace and typed API client"`
 
 ---
 
@@ -126,7 +126,7 @@ it('maps a network failure to code "network"', () => {
   `clarify` → "Needs clarification", `personal_record` → "Personal record needed",
   `no_basis` → "Not in the documents".
 
-- [ ] **Step 1: Write the failing store tests** (`HandbookApi` replaced by a fake with controllable subjects)
+- [x] **Step 1: Write the failing store tests** (`HandbookApi` replaced by a fake with controllable subjects)
 
 ```ts
 it('submit goes loading then done and keeps the question', () => {
@@ -174,8 +174,8 @@ it('a new question discards an open clarification', () => {
 });
 ```
 
-- [ ] **Step 2: Run, implement `AskStore`, run again.** Expected: 7 passed.
-- [ ] **Step 3: Write the failing component tests**
+- [x] **Step 2: Run, implement `AskStore`, run again.** Expected: 7 passed.
+- [x] **Step 3: Write the failing component tests**
 
 ```ts
 // ask-form.spec.ts
@@ -196,13 +196,13 @@ it('shows the error panel with a retry button when status is error', ...);
 it('shows the stub badge when response.model is "stub"', ...);
 ```
 
-- [ ] **Step 4: Run, implement the two components, run again.** If the generated
+- [x] **Step 4: Run, implement the two components, run again.** If the generated
   runner has no `it.each`, write those cases as a loop. `AskForm` is a
   Reactive Form with controls `collectionId` and `question`
   (`Validators.required`, `Validators.maxLength(500)`, and a validator rejecting
   whitespace-only text). `AnswerView` has an `aria-live="polite"` region around the
   answer. Expected: all pass.
-- [ ] **Step 5: Commit.** `git commit -m "feat(web): ask form, store and answer view for the four kinds"`
+- [x] **Step 5: Commit.** `git commit -m "feat(web): ask form, store and answer view for the four kinds"`
 
 ---
 
@@ -222,7 +222,7 @@ it('shows the stub badge when response.model is "stub"', ...);
 - Badge text: `original` → "Original", `reviewed` → "Reviewed translation",
   `machine` → "Machine translation".
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('loads the clause and highlights it inside its document', ...);
@@ -235,8 +235,8 @@ it('closes on Escape', ...);
 it('shows an inline error with a retry when the clause request fails', ...);
 ```
 
-- [ ] **Step 2: Run, implement, run again.** Expected: 7 passed.
-- [ ] **Step 3: Commit.** `git commit -m "feat(web): source drawer with clause highlight and original text"`
+- [x] **Step 2: Run, implement, run again.** Expected: 7 passed.
+- [x] **Step 3: Commit.** `git commit -m "feat(web): source drawer with clause highlight and original text"`
 
 ---
 
@@ -254,7 +254,7 @@ it('shows an inline error with a retry when the clause request fails', ...);
   `compare-row` (attributes `data-rank` and `data-cited`), `version-badge`, `compare-empty`.
 - Column titles: "BM25 (keyword)", "Dense (vector)", "Hybrid (RRF)".
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('makes no request until it is opened', ...);
@@ -267,8 +267,8 @@ it('requests again when the question changes while the panel is open', ...);
 it('opens the source drawer when a row is clicked', ...);
 ```
 
-- [ ] **Step 2: Run, implement, run again.** Expected: 7 passed.
-- [ ] **Step 3: Commit.** `git commit -m "feat(web): side-by-side comparison of the three retrieval methods"`
+- [x] **Step 2: Run, implement, run again.** Expected: 7 passed.
+- [x] **Step 3: Commit.** `git commit -m "feat(web): side-by-side comparison of the three retrieval methods"`
 
 ---
 
@@ -284,7 +284,7 @@ it('opens the source drawer when a row is clicked', ...);
   trace ID of the current response. Test IDs: `timing` (attribute `data-stage`),
   `footer-model`, `footer-prompt`, `footer-trace`.
 
-- [ ] **Step 1: Write the failing footer tests**
+- [x] **Step 1: Write the failing footer tests**
 
 ```ts
 it('renders one timing per stage in the order retrieve, version, generate, validate, total', ...);
@@ -292,17 +292,17 @@ it('formats milliseconds without decimals and omits stages that are absent', ...
 it('renders nothing before the first response', ...);
 ```
 
-- [ ] **Step 2: Run, implement, run again.** Expected: 3 passed.
-- [ ] **Step 3: Design the page.** Use the `frontend-design` skill. Fixed points: one
+- [x] **Step 2: Run, implement, run again.** Expected: 3 passed.
+- [x] **Step 3: Design the page.** Use the `frontend-design` skill. Fixed points: one
   column up to 960 px, the header names the project and the active collection, the
   form sits above the answer, the compare panel below it, the drawer on the right
   (full width under 720 px). A header note reads "Demo over a fictional company and
   a 2016 archive. Not HR or legal advice." Light and dark colour schemes follow the
   system setting. No horizontal scroll at 375 px with a 500-character question and a
   five-sentence answer; check with the browser at that width.
-- [ ] **Step 4: Run the unit tests and a production build.** `npm test -- --watch=false`
+- [x] **Step 4: Run the unit tests and a production build.** `npm test -- --watch=false`
   and `npx ng build`. Expected: all pass, build without warnings about budgets.
-- [ ] **Step 5: Commit.** `git commit -m "feat(web): page layout, run footer and visual design"`
+- [x] **Step 5: Commit.** `git commit -m "feat(web): page layout, run footer and visual design"`
 
 ---
 
@@ -323,12 +323,12 @@ it('renders nothing before the first response', ...);
   `E2E_BASE_URL` (default `http://localhost:8080`); `screenshots.spec.ts` runs only
   when `E2E_LIVE=1`.
 
-- [ ] **Step 1: Write the container files.** `web/Dockerfile`: Node 24 build stage,
+- [x] **Step 1: Write the container files.** `web/Dockerfile`: Node 24 build stage,
   `nginx:alpine` runtime with the build output. `nginx.conf`: serve the application
   with `try_files … /index.html`, proxy `/api/` to `http://api:8000`,
   `proxy_read_timeout 200s` (one date extraction and two generation attempts can
   each take up to the 60-second model timeout).
-- [ ] **Step 2: Write the failing browser tests**
+- [x] **Step 2: Write the failing browser tests**
 
 ```ts
 test('ambiguous question, choose promotion review, source opens', async ({ page }) => {
@@ -387,7 +387,7 @@ test('no horizontal scroll at 375 px', async ({ page }) => {
 });
 ```
 
-- [ ] **Step 3: Run against the stub stack.**
+- [x] **Step 3: Run against the stub stack.**
   `LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 RETRIEVAL_METHOD=hybrid VERSION_TRIGGER_RANK=4 STUB_SCRIPT_FILE=./api/tests/fixtures/stub_script_samples.json docker compose --profile app up --build -d --wait`,
   ingest, then `cd web && npx playwright test e2e/flows.spec.ts`. Fix what fails.
   Why these two settings: the API integration tests run stub mode with BM25 (stub
@@ -409,23 +409,23 @@ test('no horizontal scroll at 375 px', async ({ page }) => {
   The compare test's `data-cited` count depends on stub ranking; if the cited clause
   is not in the hybrid top three, assert on the row count only and note it.
   Expected: 6 passed. Add stub-script entries when a flow needs one that is missing.
-- [ ] **Step 4: Write the screenshot spec and scripts.** With `E2E_LIVE=1` and the
+- [x] **Step 4: Write the screenshot spec and scripts.** With `E2E_LIVE=1` and the
   live stack, the spec walks the same flows at 1280×800 and saves
   `docs/img/ask-answer.png`, `clarify.png`, `date-clarify.png`, `source-drawer.png`,
   `compare.png` and `personal-record.png`. The scripts start nothing; they check that
   `/api/health/ready` answers and that the model is not `stub`, then run the spec.
-- [ ] **Step 5: Run the live flows on the owner's machine.** Start the live stack and
+- [x] **Step 5: Run the live flows on the owner's machine.** Start the live stack and
   run `./scripts/screenshots.ps1`. Also run `flows.spec.ts` once against the live
   stack and record which of the six pass with the real model; a failure here is an
   evaluation finding, not a reason to change the test.
-- [ ] **Step 6: Extend CI.** Job `web`: `npm ci`, unit tests, `ng build`. Job `e2e`:
+- [x] **Step 6: Extend CI.** Job `web`: `npm ci`, unit tests, `ng build`. Job `e2e`:
   the stub stack of Step 3 with the same environment (including `RETRIEVAL_METHOD=hybrid`
   and `VERSION_TRIGGER_RANK=4`; the existing `compose` job keeps `bm25`), ingest, Playwright with the Chromium browser, traces
   uploaded as artifacts on failure.
-- [ ] **Step 7: Write `docs/results/M4-ui.md`.** The six screenshots with one line
+- [x] **Step 7: Write `docs/results/M4-ui.md`.** The six screenshots with one line
   each, the stub-mode test output, the live-mode result of Step 5, model and commit.
   Update the README Status row for M4.
-- [ ] **Step 8: Commit.** `git commit -m "feat(web): container, browser tests and scripted screenshots"`
+- [x] **Step 8: Commit.** `git commit -m "feat(web): container, browser tests and scripted screenshots"`
 
 ---
 
@@ -437,7 +437,7 @@ part of the UI code himself before the project lists Angular as something it sho
 **Files:**
 - Create: `docs/angular-notes.md`
 
-- [ ] **Step 1: Prepare the reading guide.** In `docs/angular-notes.md`, one short
+- [x] **Step 1: Prepare the reading guide.** In `docs/angular-notes.md`, one short
   section per concept, each pointing at the file and symbol in `web/src/app/` where
   this project uses it, with the React or Next.js equivalent in one line:
   standalone components and the application bootstrap; signals and computed state
@@ -446,8 +446,8 @@ part of the UI code himself before the project lists Angular as something it sho
   mapping; change detection and why signals matter for it; component inputs and
   outputs (`SourceDrawer`); the test setup (`TestBed`, `provideHttpClientTesting`).
   End with eight questions an Angular reviewer could ask about this code.
-- [ ] **Step 2: Owner (O8).** Kubilay reads the guide next to the code and answers the
+- [x] **Step 2: Owner (O8).** Kubilay reads the guide next to the code and answers the
   eight questions in his own words, aloud or in writing. Where he cannot, the guide
   is improved, not the claim. Until this step is done, `docs/claims.md` lists
   Angular under "Not claimed".
-- [ ] **Step 3: Commit.** `git commit -m "docs: add Angular reading guide for the owner"`
+- [x] **Step 3: Commit.** `git commit -m "docs: add Angular reading guide for the owner"`

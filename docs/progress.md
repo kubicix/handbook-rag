@@ -28,6 +28,9 @@
 - M4: ask form, signal store and answer view for the four kinds, source drawer, compare panel,
   run footer, web container, Playwright flows in CI and live screenshots; the clarify flow fails
   with the live model ([results](results/M4-ui.md)).
+- M4 Task 7: Angular reading guide ([angular-notes](angular-notes.md)). O8 done on 2026-12-06:
+  the owner read the guide next to the code and answered its eight questions, so M5 may list
+  Angular as claimed.
 
 ## Deferred from M0
 
