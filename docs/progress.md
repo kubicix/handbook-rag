@@ -24,6 +24,7 @@
   fallback, version selection, the `/api/ask` pipeline, tracing and the answer evaluation
   harness. Published configuration: prompt p4 with `gemma4:12b` (ADR 0006, ADR 0007,
   ADR 0009, ADR 0010) ([results](results/M3-answers.md)). Faithfulness labels are pending (O4).
+- M4 Task 1: Angular workspace (`web/`, Angular 22.3.0, unit tests on Vitest 5.1) and typed API client.
 
 ## Deferred from M0
 
