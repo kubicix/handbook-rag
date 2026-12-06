@@ -1,4 +1,5 @@
-import { AskResponse, ClauseView } from './models';
+import { Observable, Subject } from 'rxjs';
+import { AskRequest, AskResponse, ClauseView, CollectionInfo } from './models';
 
 export function askResponse(overrides: Partial<AskResponse> = {}): AskResponse {
   return {
@@ -38,4 +39,74 @@ export function clauseView(overrides: Partial<ClauseView> = {}): ClauseView {
     original: null,
     ...overrides,
   };
+}
+
+export function collections(): CollectionInfo[] {
+  return [
+    {
+      id: 'ornek-sirket',
+      name: 'Örnek Şirket',
+      kind: 'fictional',
+      license: 'CC BY 4.0',
+      languages: ['tr'],
+      sample_questions: [
+        'Promosyon ne zaman?',
+        'Maaş bordromu nereden indirebilirim?',
+        'Eğitim bütçesi ne kadar?',
+        'Uzaktan çalışma kuralları nelerdir?',
+      ],
+    },
+    {
+      id: 'clef',
+      name: 'Clef',
+      kind: 'archive',
+      license: 'CC0',
+      languages: ['tr', 'en'],
+      sample_questions: [
+        'Bugün kaç gün iznim kaldı?',
+        'İzinler nasıl birikiyor?',
+        'Yan haklar nelerdir?',
+        'Performans değerlendirmesi nasıl yapılır?',
+      ],
+    },
+  ];
+}
+
+export function clarifyResponse(overrides: Partial<AskResponse> = {}): AskResponse {
+  return askResponse({
+    kind: 'clarify',
+    clarification: {
+      question: 'Which one do you mean?',
+      expects: 'option',
+      options: [
+        { label: 'Terfi', clause_ids: ['kariyer/terfi'] },
+        { label: 'Banka promosyonu', clause_ids: ['yan-hak/banka-promosyonu'] },
+      ],
+    },
+    ...overrides,
+  });
+}
+
+export function dateClarifyResponse(overrides: Partial<AskResponse> = {}): AskResponse {
+  return askResponse({
+    kind: 'clarify',
+    clarification: { question: 'As of which date?', expects: 'date' },
+    ...overrides,
+  });
+}
+
+// Stand-in for HandbookApi with controllable subjects; ask calls are recorded.
+export class FakeHandbookApi {
+  readonly collections$ = new Subject<CollectionInfo[]>();
+  readonly ask$ = new Subject<AskResponse>();
+  readonly askCalls: AskRequest[] = [];
+
+  collections(): Observable<CollectionInfo[]> {
+    return this.collections$;
+  }
+
+  ask(req: AskRequest): Observable<AskResponse> {
+    this.askCalls.push(req);
+    return this.ask$;
+  }
 }
