@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, inject, output, signal, untracked } from '@angular/core';
-import { Citation, Kind } from '../api/models';
+import { Citation, Hit, Kind } from '../api/models';
 import { AskStore } from './ask-store';
 
 const KIND_LABELS: Record<Kind, string> = {
@@ -86,8 +86,15 @@ const KIND_LABELS: Record<Kind, string> = {
               <ul data-testid="passage-list">
                 @for (p of r.passages; track p.passage_id) {
                   <li>
-                    <strong>{{ p.doc_title }} - {{ p.heading }}</strong>
-                    <p>{{ p.text }}</p>
+                    <button
+                      type="button"
+                      data-testid="passage-row"
+                      [disabled]="p.clause_ids.length === 0"
+                      (click)="passageSelected.emit(p)"
+                    >
+                      <strong>{{ p.doc_title }} - {{ p.heading }}</strong>
+                      <span>{{ p.text }}</span>
+                    </button>
                   </li>
                 }
               </ul>
@@ -102,8 +109,9 @@ export class AnswerView {
   protected readonly store = inject(AskStore);
   protected readonly date = signal('');
 
-  // Task 3 opens the source drawer from this output.
+  // The app shell opens the source drawer from these outputs.
   readonly citationSelected = output<Citation>();
+  readonly passageSelected = output<Hit>();
 
   constructor() {
     // A date typed for one clarification must not carry over to the next.

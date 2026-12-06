@@ -113,4 +113,15 @@ export class FakeHandbookApi {
     this.askCalls.push(req);
     return this.ask$;
   }
+
+  // One subject per clause() call, in call order.
+  readonly clauseCalls: { collectionId: string; clauseId: string; lang?: 'tr' | 'en' }[] = [];
+  readonly clauseSubjects: Subject<ClauseView>[] = [];
+
+  clause(collectionId: string, clauseId: string, lang?: 'tr' | 'en'): Observable<ClauseView> {
+    this.clauseCalls.push({ collectionId, clauseId, lang });
+    const subject = new Subject<ClauseView>();
+    this.clauseSubjects.push(subject);
+    return subject;
+  }
 }
