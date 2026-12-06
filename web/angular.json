@@ -34,7 +34,7 @@
             ]
           },
           "configurations": {
-            "production": {
+            "release": {
               "budgets": [
                 {
                   "type": "initial",
@@ -55,7 +55,7 @@
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "release"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
@@ -63,8 +63,8 @@
             "proxyConfig": "proxy.conf.json"
           },
           "configurations": {
-            "production": {
-              "buildTarget": "web:build:production"
+            "release": {
+              "buildTarget": "web:build:release"
             },
             "development": {
               "buildTarget": "web:build:development"
