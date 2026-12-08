@@ -48,11 +48,34 @@ measured answer: every follow-up in the question sets carries clause IDs or a da
 Kind accuracy per repeat: 66, 68, 67 of 96. The same kind came back in every repeat for
 94 of 96 questions.
 
-**Faithfulness: pending.** The label sheet `docs/results/labels-m3-test.csv` (one row per
-test question, repeat 1) is exported and waits for the owner's labels (owner task O4,
-rubric in `eval/rubric.md`). When it is filled, `handbook-rag eval report --in
-docs/results/data/m3-test-final.json --labels docs/results/labels-m3-test.csv` adds the
-faithfulness counts to the report and this section is updated.
+**Faithfulness: 84 of 96 supported (87.5%, 79.4% to 92.7%), 9 partly, 3 unsupported.**
+Labels in `docs/results/labels-m3-test.csv` (one row per test question, repeat 1), rubric in
+`eval/rubric.md`, counts rendered by `handbook-rag eval report --in
+docs/results/data/m3-test-final.json --labels docs/results/labels-m3-test.csv`.
+
+The labels were set by Claude (Opus 5.5) on the owner's delegation on 2026-12-09, not by
+the owner (owner task O4 was delegated). One labeller, no second rater, so there is no
+agreement figure. Every `partly` and `unsupported` row carries its reason in `note`.
+
+| Kind | Supported | Partly | Unsupported |
+|---|---|---|---|
+| `answer` (48) | 45 | 3 | 0 |
+| `no_basis` (27) | 27 | 0 | 0 |
+| `personal_record` (12) | 7 | 5 | 0 |
+| `clarify` (9) | 5 | 1 | 3 |
+
+How to read it:
+
+- Every `no_basis` row is `supported` because the rubric counts a refusal that invents
+  nothing as supported; this includes the fixed fallback text. The share therefore says
+  nothing about whether `no_basis` was the right kind (the kind accuracy above does).
+- `answer`: the three `partly` rows are a misstated example (`clef-test-010`), an inverted
+  comparison (`clef-test-027`) and a claim that no maximum is given while the cited text
+  shows one (`clef-test-029`). No answer contradicts its main cited statement.
+- `personal_record`: the five `partly` rows add a pointer the cited text does not give
+  ("check the system", "contact the unit", "see the equity guide").
+- `clarify`: the three `unsupported` rows are date clarifications on questions that do not
+  depend on a date (`os-test-012`, `os-test-016`, `os-test-026`).
 
 ## Confusion matrix (test, repeat 1)
 
@@ -172,7 +195,6 @@ date gaps listed in ADR 0007), not version selection.
 
 ## Not done in M3
 
-- Faithfulness labels (owner task O4), see above.
 - The Grafana trace screenshot of M3 Task 5 Step 3 (`docs/img/trace-ask.png`) needs the
   `grafana/otel-lgtm` image pulled and the `obs` profile started; it was not taken.
 - Hosted-model reference row (owner task O5, optional): not requested.

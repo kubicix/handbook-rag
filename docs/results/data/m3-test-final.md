@@ -208,6 +208,15 @@ Rows: first expected kind. Columns: returned kind.
 | version | 288 | 0 | 428 |
 | total | 288 | 2130 | 5411 |
 
+## Faithfulness (manual labels)
+
+Labelled answers: 96
+
+- supported: 84
+- partly: 9
+- unsupported: 3
+- supported share: 84/96 (87.5%) [79.4%, 92.7%]
+
 ## Failed questions
 
 - os-test-011 (repeat 1): kind, citation_hit, must_include

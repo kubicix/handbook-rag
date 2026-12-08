@@ -23,7 +23,8 @@
 - M3: clause expansion, the answer contract and prompt, validation with one retry and a fixed
   fallback, version selection, the `/api/ask` pipeline, tracing and the answer evaluation
   harness. Published configuration: prompt p4 with `gemma4:12b` (ADR 0006, ADR 0007,
-  ADR 0009, ADR 0010) ([results](results/M3-answers.md)). Faithfulness labels are pending (O4).
+  ADR 0009, ADR 0010) ([results](results/M3-answers.md)). Faithfulness labels (O4) were set by
+  Claude on the owner's delegation on 2026-12-09: 84 of 96 supported, 9 partly, 3 unsupported.
 - M4 Task 1: Angular workspace (`web/`, Angular 22.3.0, unit tests on Vitest 5.1) and typed API client.
 - M4: ask form, signal store and answer view for the four kinds, source drawer, compare panel,
   run footer, web container, Playwright flows in CI and live screenshots; the clarify flow fails
@@ -60,6 +61,7 @@
 - [M2 or later] Required front-matter keys accept empty strings.
 - [M2 or later] `.gitattributes` rules have no test (a fresh clone with autocrlf reproduced the corpus hash on 2026-12-04).
 - [M5] README and claims must state that the six reviewed Clef translations were reviewed by Claude on the owner's delegation, not by the owner; `docs/design.md` §5.1 and `docs/plans/M5-showcase.md` still say "reviewed by the owner".
+- [M5] README and claims must state that the M3 faithfulness labels (O4) were set by Claude on the owner's delegation, with one labeller and no agreement figure.
 
 ## Deferred from M2
 
