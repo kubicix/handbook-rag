@@ -64,9 +64,6 @@ sys.exit(0 if sys.argv[1] in names else 1)
 ' "$model" || fail "model $model is not present at $OLLAMA_URL; run: ollama pull $model"
     echo "found $model"
   done
-  warm embedding /v1/embeddings "{\"model\":\"$EMBED_MODEL\",\"input\":\"warm-up\"}"
-  warm generation /v1/chat/completions \
-    "{\"model\":\"$LLM_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ok\"}],\"max_tokens\":8,\"reasoning_effort\":\"none\"}"
 fi
 
 echo "== Starting the stack ($MODE mode)"
@@ -96,6 +93,8 @@ if [ "$MODE" = stub ]; then
   exit 0
 fi
 
+# Warm each model right before its first use: Ollama unloads an idle model after 5 minutes.
+warm embedding /v1/embeddings "{\"model\":\"$EMBED_MODEL\",\"input\":\"warm-up\"}"
 echo "== Ingesting the Turkish corpus (fixed chunker)"
 run docker compose exec -T api handbook-rag ingest --lang tr --chunker fixed
 echo "+ GET $BASE_URL/api/health/ready"
@@ -103,12 +102,14 @@ curl -fsS -o /dev/null "$BASE_URL/api/health/ready" || fail "the API was not rea
 
 # The evaluation runs on the host, as the M2 and M3 runs did: Elasticsearch on localhost:9200
 # (published by Compose) and Ollama on localhost:11434.
-export ES_URL=http://localhost:9200 LLM_BASE_URL="$OLLAMA_URL/v1" EMBED_BASE_URL=
+export ES_URL=http://localhost:9200 LLM_BASE_URL="$OLLAMA_URL/v1" EMBED_BASE_URL="$OLLAMA_URL/v1"
 cli() { echo "+ uv run --project api handbook-rag $*"; uv run --project api handbook-rag "$@"; }
 
 mkdir -p "$RUNS"
 echo "== Retrieval evaluation, dev split"
 cli eval retrieval --split dev --lang tr --chunker fixed --depth 10 --out "$RETRIEVAL_JSON"
+warm generation /v1/chat/completions \
+  "{\"model\":\"$LLM_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ok\"}],\"max_tokens\":8,\"reasoning_effort\":\"none\"}"
 echo "== Answer evaluation, dev split, one repeat"
 cli eval answers --split dev --repeats 1 --out "$ANSWERS_JSON"
 

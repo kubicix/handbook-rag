@@ -94,9 +94,6 @@ try {
             if ($names -notcontains $model) { Stop-Reproduce "model $model is not present at $OllamaUrl; run: ollama pull $model" }
             Write-Host "found $model"
         }
-        Send-Warmup "embedding" "/v1/embeddings" "{`"model`":`"$EmbedModel`",`"input`":`"warm-up`"}"
-        Send-Warmup "generation" "/v1/chat/completions" `
-            "{`"model`":`"$LlmModel`",`"messages`":[{`"role`":`"user`",`"content`":`"ok`"}],`"max_tokens`":8,`"reasoning_effort`":`"none`"}"
     }
 
     Write-Host "== Starting the stack ($Mode mode)"
@@ -136,6 +133,8 @@ try {
         return
     }
 
+    # Warm each model right before its first use: Ollama unloads an idle model after 5 minutes.
+    Send-Warmup "embedding" "/v1/embeddings" "{`"model`":`"$EmbedModel`",`"input`":`"warm-up`"}"
     Write-Host "== Ingesting the Turkish corpus (fixed chunker)"
     Invoke-Step docker compose exec -T api handbook-rag ingest --lang tr --chunker fixed
     Write-Host "+ GET $BaseUrl/api/health/ready"
@@ -147,11 +146,13 @@ try {
 
     # The evaluation runs on the host, as the M2 and M3 runs did: Elasticsearch on localhost:9200
     # (published by Compose) and Ollama on localhost:11434.
-    $env:ES_URL = "http://localhost:9200"; $env:LLM_BASE_URL = "$OllamaUrl/v1"; $env:EMBED_BASE_URL = ""
+    $env:ES_URL = "http://localhost:9200"; $env:LLM_BASE_URL = "$OllamaUrl/v1"; $env:EMBED_BASE_URL = "$OllamaUrl/v1"
 
     $null = New-Item -ItemType Directory -Force -Path $Runs
     Write-Host "== Retrieval evaluation, dev split"
     Invoke-Step uv run --project api handbook-rag eval retrieval --split dev --lang tr --chunker fixed --depth 10 --out $RetrievalJson
+    Send-Warmup "generation" "/v1/chat/completions" `
+        "{`"model`":`"$LlmModel`",`"messages`":[{`"role`":`"user`",`"content`":`"ok`"}],`"max_tokens`":8,`"reasoning_effort`":`"none`"}"
     Write-Host "== Answer evaluation, dev split, one repeat"
     Invoke-Step uv run --project api handbook-rag eval answers --split dev --repeats 1 --out $AnswersJson
 
