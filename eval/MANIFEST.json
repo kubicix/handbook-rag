@@ -17,6 +17,17 @@
       "corpus_tree_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
       "reason": "v2: neutral wording in three notes fields and the REVIEW.md header; owner approved the final question text",
       "approved_by": "Kubilay Birer (approved v2 in chat)"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-09",
+      "test_sha256": "db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6",
+      "dev_sha256": "837a51642a92ed650f4fc02d61b0ad60735b7a6ce871e023237e17f4ca4fb1fe",
+      "corpus_tree_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+      "dev_en_sha256": "3c3cefdefd66775f3ce06710f82452bc230dcaf2e74904de9ae57ebcf58a2ff2",
+      "test_en_sha256": "4e9f325aa8534e979c53d9bfac30b8e7d205350860b02a234b73f677a66ab6a5",
+      "reason": "v3: add the English dev and test question sets (M7); Turkish files unchanged",
+      "approved_by": "Kubilay Birer (read the English sets side by side in chat; task review of patterns and parity delegated to Claude)"
     }
   ]
 }
