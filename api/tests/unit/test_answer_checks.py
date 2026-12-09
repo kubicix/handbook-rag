@@ -87,3 +87,42 @@ def test_clarify_response_is_not_scored_on_answer_text() -> None:
     )
     assert c.kind_ok and c.must_include_ok is None and c.must_not_match_ok is None
     assert c.failed() == []
+
+
+def test_english_must_include_matches_numbers_by_value() -> None:
+    c = check_answer(
+        ["answer"],
+        ["egitim/2025/limit"],
+        ["6.000"],
+        [r"(?<![\d.,])9[.,]?000"],
+        None,
+        resp("answer", "The cap is 6,000 TL.", ["egitim/2025/limit"]),
+        lang="en",
+    )
+    assert c.must_include_ok and c.must_not_match_ok
+
+
+def test_turkish_must_include_still_reads_a_comma_as_a_decimal() -> None:
+    c = check_answer(
+        ["answer"],
+        ["egitim/2025/limit"],
+        ["6.000"],
+        [],
+        None,
+        resp("answer", "The cap is 6,000 TL.", ["egitim/2025/limit"]),
+    )
+    assert c.must_include_ok is False
+
+
+def test_english_fold_keeps_a_capital_i_an_i() -> None:
+    answer = resp("answer", "Internet access is covered.", ["a/b"])
+    args = (["answer"], ["a/b"], ["internet"], [], None, answer)
+    assert check_answer(*args, lang="en").must_include_ok is True
+    # The Turkish fold maps "I" to "ı", so the Turkish path keeps today's result.
+    assert check_answer(*args).must_include_ok is False
+
+
+def test_english_fold_still_matches_turkish_names() -> None:
+    answer = resp("answer", "Open İşlemler under Belgelerim.", ["a/b"])
+    c = check_answer(["answer"], ["a/b"], ["belgelerim", "işlemler"], [], None, answer, lang="en")
+    assert c.must_include_ok is True

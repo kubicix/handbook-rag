@@ -33,6 +33,17 @@ the allowed set is the numerals of the cited hits' `heading` and `text`, plus th
 that make up their `valid_from` and `valid_to` dates (year, month and day as integers),
 plus four-digit numbers from 1900 to 2100 that occur in the question. For `clarify` the cited set is all retrieved passages; with no citations only question years are allowed. When every citation is unknown the number check is skipped and the bad citation is reported alone; with some known citations both codes are reported.
 
+English answers (M7): for a question detected as English, the numerals of the answer are read
+the English way, and the passages are still parsed as above. A numeral with one separator
+and exactly three digits after it (`6,000`, `6.000`) has two readings, 6000 and 6.000. A numeral
+with another separator pattern is read as a decimal (`1.5`, and `1,5` with a decimal comma), a
+numeral with grouped thousands (`1,250,000`, `1.250.000`) as one whole number, and a number with
+both separators takes the last one as the decimal mark (`1,250.50`, `1.250,50`). An English
+numeral is grounded when any of its readings is in the allowed set, and the violation code
+names it as written (`ungrounded_number:9,000`). The parser for passages, for Turkish answers
+and for `must_include` items is unchanged, so the Turkish path is the one that was measured in
+M3. The eval harness reads numeric `must_include` items of English answers by the same readings.
+
 Known gaps: dot decimals such as "6.5" are read as "6" and "5" (Turkish uses a decimal comma; "31.12.2025" stays three numbers on purpose). Numbers written as words ("altı bin lira") are not checked. Unit and meaning
 are not checked either: a grounded number in the wrong sentence passes.
 
@@ -43,8 +54,7 @@ Further gaps, found in the final M3 review and not fixed in M3:
   are integers ("1"), so it fails with `ungrounded_number:01`.
 - A `k` suffix is not expanded: "$50k" in a passage yields "50", so an answer that writes
   "50.000" fails.
-- Space-separated thousands ("6 000") are read as "6" and "000", and English "6,000" as the
-  decimal 6.000; neither matches 6000.
+- Space-separated thousands ("6 000") are read as "6" and "000", which does not match 6000.
 - Numbers the user wrote in the question are not allowed, only four-digit years. An answer
   that repeats "7.500 TL" or "16 şubat" from the question fails, and so does arithmetic on
   such numbers. Allowing every numeral of the question is not the fix: an instruction in the

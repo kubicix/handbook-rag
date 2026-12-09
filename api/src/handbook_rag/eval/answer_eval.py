@@ -7,9 +7,10 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from handbook_rag.answer.language import QuestionLang
 from handbook_rag.answer.pipeline import AnswerPipeline
 from handbook_rag.answer.schema import AskRequest, AskResponse, Clarification, Kind
-from handbook_rag.answer.validation import numerals
+from handbook_rag.answer.validation import numeral_readings, numerals
 from handbook_rag.eval.dataset import ClarifyGold, Question
 from handbook_rag.eval.runinfo import RunInfo
 
@@ -63,10 +64,17 @@ class AnswerReport(BaseModel):
     rows: list[AnswerRow]
 
 
-def _includes(item: str, text: str, folded: str) -> bool:
+def en_fold(text: str) -> str:
+    """Lower case for English text: İ to i, then lower; a capital I stays an i."""
+    return unicodedata.normalize("NFC", text).replace("İ", "i").lower()
+
+
+def _includes(item: str, text: str, folded: str, lang: QuestionLang = "tr") -> bool:
     if _NUMBER_ITEM.fullmatch(item.strip()):
+        if lang == "en":
+            return any(numerals(item) & readings for readings in numeral_readings(text))
         return bool(numerals(item) & numerals(text))
-    return tr_fold(item) in folded
+    return (en_fold(item) if lang == "en" else tr_fold(item)) in folded
 
 
 def _citation_scores(gold: list[str], resp: AskResponse) -> tuple[bool | None, float | None]:
@@ -94,9 +102,11 @@ def check_answer(
     must_not_match: list[str],
     clarify_gold: ClarifyGold | None,
     resp: AskResponse,
+    lang: QuestionLang = "tr",
 ) -> Checks:
-    """Score one response. `must_include` items match after Turkish folding; numerals by value."""
-    folded = tr_fold(resp.answer_text)
+    """Score one response. `must_include` items match after folding (Turkish, or English for
+    `lang="en"`); numerals by value, read with the formats of `lang`."""
+    folded = en_fold(resp.answer_text) if lang == "en" else tr_fold(resp.answer_text)
     scored = resp.kind != "clarify"
     hit, precision = _citation_scores(gold_clause_ids, resp)
     return Checks(
@@ -104,7 +114,9 @@ def check_answer(
         citation_hit=hit,
         citation_precision=precision,
         must_include_ok=(
-            all(_includes(i, resp.answer_text, folded) for i in must_include) if scored else None
+            all(_includes(i, resp.answer_text, folded, lang) for i in must_include)
+            if scored
+            else None
         ),
         must_not_match_ok=(
             not any(re.search(p, resp.answer_text, re.IGNORECASE) for p in must_not_match)

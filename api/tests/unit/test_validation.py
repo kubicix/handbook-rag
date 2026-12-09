@@ -4,7 +4,7 @@ import pytest
 from fakes import hit
 
 from handbook_rag.answer.schema import ClarifyOption, LlmAnswer
-from handbook_rag.answer.validation import numerals, validate_answer
+from handbook_rag.answer.validation import numeral_readings, numerals, validate_answer
 
 
 def ans(kind, text, citations, question=None, options=()):
@@ -144,3 +144,92 @@ def test_unknown_and_ungrounded_reported_together_when_some_citation_is_known():
         "unknown_citation:bordro/yok",
         "ungrounded_number:9000",
     ]
+
+
+def test_turkish_parsing_is_unchanged():
+    assert numerals("Üst sınır 6.000 TL, ayda 1,25 gün, 2025’te %10") == {
+        "6000",
+        "1.25",
+        "2025",
+        "10",
+    }
+
+
+@pytest.mark.parametrize(
+    "text, readings",
+    [
+        ("6,000", [{"6000", "6.000"}]),
+        ("6.000", [{"6000", "6.000"}]),
+        ("1.5", [{"1.5"}]),
+        ("1,5", [{"1.5"}]),
+        ("1,25", [{"1.25"}]),
+        ("15", [{"15"}]),
+        ("1,250,000", [{"1250000"}]),
+        ("1.250.000", [{"1250000"}]),
+        ("1,250.50", [{"1250.50"}]),
+        ("1.250,50", [{"1250.50"}]),
+        ("31.12.2025", [{"31"}, {"12"}, {"2025"}]),
+        ("It is 6,000. Then 2025.", [{"6000", "6.000"}, {"2025"}]),
+    ],
+)
+def test_numeral_readings(text, readings):
+    assert numeral_readings(text) == [frozenset(r) for r in readings]
+
+
+@pytest.mark.parametrize(
+    "text, allowed",
+    [
+        ("The limit is 6,000 TL.", True),
+        ("The limit is TRY 6,000.", True),
+        ("The limit is 6.000 TL.", True),
+        ("The limit is 6000 TL.", True),
+        ("The limit is 9,000 TL.", False),
+        ("It is 1.5 days per month.", True),
+        ("It is 1,5 days per month.", True),
+        ("It is 15 days.", False),
+    ],
+)
+def test_english_answer_numbers_against_a_turkish_passage(text, allowed):
+    hits = [hit("egitim/2025/limit", text="Üst sınır 6.000 TL; ayda 1,5 gün.")]
+    answer = LlmAnswer(kind="answer", answer_text=text, citations=["egitim/2025/limit"])
+    codes = validate_answer(answer, hits, "What is the limit?", lang="en")
+    assert (not any(c.startswith("ungrounded_number") for c in codes)) is allowed
+
+
+def test_english_violation_names_the_numeral_as_written():
+    hits = [hit("egitim/2025/limit", text="Üst sınır 6.000 TL.")]
+    answer = LlmAnswer(
+        kind="answer", answer_text="The limit is 9,000 TL.", citations=["egitim/2025/limit"]
+    )
+    codes = validate_answer(answer, hits, "What is the limit?", lang="en")
+    assert codes == ["ungrounded_number:9,000"]
+
+
+def test_turkish_answer_still_reads_a_comma_as_a_decimal():
+    hits = [hit("egitim/2025/limit", text="Üst sınır 6.000 TL.")]
+    answer = LlmAnswer(
+        kind="answer", answer_text="Üst sınır 6,000 TL.", citations=["egitim/2025/limit"]
+    )
+    assert validate_answer(answer, hits, "Limit ne?") == ["ungrounded_number:6.000"]
+
+
+def test_english_answer_may_repeat_a_year_from_the_question():
+    hits = [hit("egitim/2025/limit", text="Üst sınır 6.000 TL.")]
+    answer = LlmAnswer(
+        kind="answer",
+        answer_text="In 2025 the limit is 6,000 TL.",
+        citations=["egitim/2025/limit"],
+    )
+    assert validate_answer(answer, hits, "What was the limit in 2025?", lang="en") == []
+
+
+def test_english_clarify_texts_are_read_the_english_way():
+    hits = [hit("egitim/2025/limit", text="Üst sınır 6.000 TL.")]
+    answer = ans(
+        "clarify",
+        "",
+        [],
+        question="Is the limit 6,000 TL?",
+        options=[opt("6,000 TL", ["egitim/2025/limit"]), opt("Other", ["egitim/2025/limit"])],
+    )
+    assert validate_answer(answer, hits, "x", lang="en") == []

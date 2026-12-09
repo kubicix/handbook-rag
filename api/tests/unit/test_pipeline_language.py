@@ -88,6 +88,8 @@ async def test_english_fallback_text(pipeline_with):
     pipe, _ = pipeline_with([bad, bad])
     resp = await pipe.ask(AskRequest(collection_id="ornek-sirket", question="What is my limit?"))
     assert resp.fallback and resp.answer_text == FALLBACK_TEXT_EN
+    assert resp.kind == "no_basis" and resp.passages
+    assert resp.prompt_version == "p7" and resp.answer_lang == "en"
 
 
 async def test_english_versioned_question_without_year_gets_an_english_date_question(
@@ -105,11 +107,9 @@ async def test_english_versioned_question_without_year_gets_an_english_date_ques
 
 
 async def test_english_dated_question_selects_the_version(pipeline_with):
-    # The answer copies the passage's Turkish number format: English number formats are
-    # read only from Task 4 on.
     answer = {
         "kind": "answer",
-        "answer_text": "The 2025 limit is 6.000 TL.",
+        "answer_text": "The 2025 limit is 6,000 TL.",
         "citations": ["egitim/2025/limit"],
     }
     pipe, chat = pipeline_with([{"date": "2025-12-31"}, answer], hits=[versioned_limit_hit])

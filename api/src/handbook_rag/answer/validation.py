@@ -17,6 +17,8 @@ FALLBACK_TEXT_EN = (
 )
 MAX_ATTEMPTS = 2
 _NUMERAL = re.compile(r"\d{1,3}(?:\.\d{3})+(?!\d)(?:,\d+)?|\d+(?:,\d+)?")
+_EN_NUMERAL = re.compile(r"\d+(?:[.,]\d+)*")
+_SEPARATOR = re.compile(r"[.,]")
 _YEAR = re.compile(r"\b(?:19\d\d|20\d\d|2100)\b")
 
 
@@ -34,6 +36,44 @@ class Generated:
 def numerals(text: str) -> set[str]:
     """Numbers in `text`, normalised: thousand dots removed, decimal comma to a dot."""
     return {m.replace(".", "").replace(",", ".") for m in _NUMERAL.findall(text)}
+
+
+def _en_token_readings(token: str) -> list[tuple[str, frozenset[str]]]:
+    """(as written, possible normalised values) for each numeral inside one English token."""
+    seps = set(_SEPARATOR.findall(token))
+    if not seps:
+        return [(token, frozenset({token}))]
+    if len(seps) == 1:
+        sep = seps.pop()
+        parts = token.split(sep)
+        if len(parts) == 2:
+            whole, frac = parts
+            decimal = f"{whole}.{frac}"
+            if len(frac) == 3 and len(whole) <= 3:  # 6,000 and 6.000 are each way round
+                return [(token, frozenset({whole + frac, decimal}))]
+            return [(token, frozenset({decimal}))]
+        if len(parts[0]) <= 3 and all(len(p) == 3 for p in parts[1:]):
+            return [(token, frozenset({"".join(parts)}))]  # 1,250,000 and 1.250.000
+    else:
+        last = max(token.rfind("."), token.rfind(","))
+        group = "," if token[last] == "." else "."  # the other separator groups thousands
+        whole, frac = token[:last], token[last + 1 :]
+        if re.fullmatch(rf"\d{{1,3}}(?:{re.escape(group)}\d{{3}})+", whole):
+            return [(token, frozenset({f"{whole.replace(group, '')}.{frac}"}))]
+    return [(p, frozenset({p})) for p in _SEPARATOR.split(token)]  # 31.12.2025
+
+
+def _en_numerals(text: str) -> list[tuple[str, frozenset[str]]]:
+    return [r for m in _EN_NUMERAL.findall(text) for r in _en_token_readings(m)]
+
+
+def numeral_readings(text: str) -> list[frozenset[str]]:
+    """One entry per numeral of an English text: its possible normalised values.
+
+    `6,000` and `6.000` may be six thousand or six; a comma is also read as a decimal comma, so
+    `1,5` is 1.5. The values are in the form `numerals` gives for a Turkish passage.
+    """
+    return [readings for _, readings in _en_numerals(text)]
 
 
 def _date_numbers(hit: Hit) -> set[str]:
@@ -78,7 +118,9 @@ def _check_clarify(answer: LlmAnswer, known: set[str], selection_made: bool) -> 
     return codes
 
 
-def _check_numbers(answer: LlmAnswer, hits: list[Hit], question: str) -> list[str]:
+def _check_numbers(
+    answer: LlmAnswer, hits: list[Hit], question: str, lang: QuestionLang = "tr"
+) -> list[str]:
     """Numerals in every text the user will read must appear in the passages shown."""
     if answer.kind == "clarify":
         cited, texts = hits, [answer.answer_text, answer.clarify_question or ""]
@@ -88,14 +130,26 @@ def _check_numbers(answer: LlmAnswer, hits: list[Hit], question: str) -> list[st
         if answer.citations and not cited:
             return []  # only unknown citations: that violation is reported alone
         texts = [answer.answer_text]
+    allowed = _allowed_numerals(cited, question)
+    if lang == "en":  # grounded when any reading of the numeral is allowed
+        written = {w for t in texts for w, readings in _en_numerals(t) if not readings & allowed}
+        return [f"ungrounded_number:{w}" for w in sorted(written)]
     found = set().union(*(numerals(t) for t in texts))
-    return [f"ungrounded_number:{n}" for n in sorted(found - _allowed_numerals(cited, question))]
+    return [f"ungrounded_number:{n}" for n in sorted(found - allowed)]
 
 
 def validate_answer(
-    answer: LlmAnswer, hits: list[Hit], question: str, *, selection_made: bool = False
+    answer: LlmAnswer,
+    hits: list[Hit],
+    question: str,
+    *,
+    selection_made: bool = False,
+    lang: QuestionLang = "tr",
 ) -> list[str]:
-    """Violation codes for `answer`; an empty list means it may be returned."""
+    """Violation codes for `answer`; an empty list means it may be returned.
+
+    `lang` picks how the numerals of the answer are read: Turkish formats, or English ones.
+    """
     known = {c for h in hits for c in h.clause_ids}
     if answer.kind == "clarify":
         codes = _check_clarify(answer, known, selection_made)
@@ -103,7 +157,7 @@ def validate_answer(
         codes = _check_citations(answer, known)
         if not answer.answer_text.strip():
             codes.append("empty_answer_text")
-    return codes + _check_numbers(answer, hits, question)
+    return codes + _check_numbers(answer, hits, question, lang)
 
 
 def _retry_user(user: str, violations: list[str]) -> str:
@@ -122,6 +176,7 @@ async def _attempt(
     question: str,
     selection_made: bool,
     timings: dict[str, float] | None,
+    lang: QuestionLang,
 ) -> tuple[LlmAnswer | None, ChatResult | None, list[str]]:
     """One model call and its validation: the answer when valid, the raw result, the violations."""
     result: ChatResult | None = None
@@ -132,7 +187,9 @@ async def _attempt(
             )
         answer = LlmAnswer.model_validate(result.data)
         with stage("validate", timings):
-            found = validate_answer(answer, hits, question, selection_made=selection_made)
+            found = validate_answer(
+                answer, hits, question, selection_made=selection_made, lang=lang
+            )
     except LlmOutputError:
         return None, result, ["malformed_output"]
     except ValidationError:
@@ -159,7 +216,7 @@ async def generate_validated(
 
     With `timings`, the milliseconds of the model calls and of the validation are added to
     its `generate` and `validate` keys, summed over attempts; token counts are summed too.
-    `lang` picks the language of the fallback text.
+    `lang` picks the language of the fallback text and how numerals are read.
     """
     violations: list[str] = []
     model = ""
@@ -167,7 +224,7 @@ async def generate_validated(
     current = user
     for attempt in range(1, MAX_ATTEMPTS + 1):
         answer, result, found = await _attempt(
-            chat, system, current, hits, question, selection_made, timings
+            chat, system, current, hits, question, selection_made, timings, lang
         )
         if result is not None:
             model = result.model
