@@ -1,9 +1,12 @@
 # Handbook RAG
 
+[![CI](https://github.com/kubicix/handbook-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kubicix/handbook-rag/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/kubicix/handbook-rag/actions/workflows/codeql.yml/badge.svg)](https://github.com/kubicix/handbook-rag/actions/workflows/codeql.yml)
+
 Handbook RAG answers Turkish questions about employee-handbook policies with a short
-answer and the clause it rests on. It is a retrieval-augmented generation demo built
-on FastAPI, Elasticsearch and a local Ollama model, with an evaluation harness whose
-numbers can be reproduced from the repository.
+answer and the clause it rests on. It is a retrieval-augmented generation demo built on
+FastAPI, Elasticsearch, a local Ollama model and an Angular page, with an evaluation
+harness whose numbers can be reproduced from the repository.
 
 ## What this is and is not
 
@@ -12,6 +15,41 @@ production system, has no real users, holds no personal data, and is not legal o
 advice. It has no authentication. The measurements come from one desktop PC and a
 corpus of a few hundred passages; they say how the methods compare on this data, not
 how they scale.
+
+**Contents:** [Demo](#demo) · [Status](#status) · [Quick start](#quick-start) ·
+[Try these questions](#try-these-questions) · [Architecture](#architecture) ·
+[How an answer is produced](#how-an-answer-is-produced) · [Decisions](#decisions) ·
+[Evaluation](#evaluation) · [Failure scenarios](#failure-scenarios) ·
+[Measurements](#measurements) · [Observability](#observability) ·
+[Data and licences](#data-and-licences) · [Limitations](#limitations-and-next-steps) ·
+[Repository layout](#repository-layout) · [Development notes](#development-notes)
+
+## Demo
+
+A two-minute demo video is not recorded yet; its link will be added here.
+
+The screenshots below were taken with the live model (`gemma4:12b`), not the stub, by
+`scripts/screenshots.ps1`. [M4 results](docs/results/M4-ui.md) lists them all, including
+the [source drawer](docs/img/source-drawer.png) and a
+[personal-record answer](docs/img/personal-record.png).
+
+**An answer with its source.** "Maaş bordromu nereden indirebilirim?" ("Where can I
+download my payslip?") is answered with one citation. The footer shows the stage timings,
+the model, the prompt version and the trace ID.
+
+![A payroll question answered with one citation](docs/img/ask-answer.png)
+
+**A date clarification.** "Eğitim desteğinde yıllık üst sınır ne kadar?" ("What is the
+yearly cap on training support?") has two versions of its rule, one for 2025 and one from
+1 January 2026. The question gives no date, so the API asks for the date of the expense
+before it answers, and makes no generation call.
+
+![The API asks for the date of the expense](docs/img/date-clarify.png)
+
+**Three rankings side by side.** BM25, dense and hybrid retrieval each show their top
+three passages; the clause the answer cites is marked in each column.
+
+![BM25, dense and hybrid top three side by side](docs/img/compare.png)
 
 ## Status
 
@@ -23,26 +61,566 @@ how they scale.
 | M2 Retrieval | Implemented and measured on dev and test ([results](docs/results/M2-retrieval.md)) |
 | M3 Grounded answers | Implemented and measured on dev and test; faithfulness 84/96 supported, labelled by Claude on the owner's delegation ([results](docs/results/M3-answers.md)) |
 | M4 Angular demo | Implemented and locally verified; 5 of 6 browser flows pass with the live model ([results](docs/results/M4-ui.md)) |
-| M5 Showcase | planned |
-| M6 MCP server | planned |
+| M5 Showcase | In progress; the clean-clone reproduction is recorded ([results](docs/results/M5-reproduction.md)) |
 
 ## Quick start
 
-The stack needs Docker. Stub mode needs no model and no GPU:
+**Requirements.** Docker with Compose v2 (Docker Desktop on Windows). Bash
+(Git Bash on Windows) or PowerShell for the scripts. For live answers: Ollama on the host
+with `gemma4:12b` and `bge-m3:567m` pulled, or the Compose `ollama` profile; the
+measurements were taken on an NVIDIA GPU with 12 GB. For the live reproduction script:
+[uv](https://docs.astral.sh/uv/) on the host.
+
+### Stub mode: no model, no GPU
 
 ```bash
-LLM_PROVIDER=stub K_CONTEXT=400 docker compose --profile app up --build -d --wait
+LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 RETRIEVAL_METHOD=bm25 \
+  docker compose --profile app up --build -d --wait
 ./scripts/smoke.sh
 ```
 
-With a local Ollama on the host that has `gemma4:12b` and `bge-m3:567m` pulled:
+This is the CI `compose` job. Stub mode replaces both model clients: the embedder hashes
+character trigrams, and the chat client answers from a script keyed by question
+([api/tests/fixtures/stub_script_samples.json](api/tests/fixtures/stub_script_samples.json)).
+It shows the wiring and the UI with scripted answers, and the page shows a "Stub model"
+badge. It measures nothing: stub embeddings carry no meaning, so the evaluation commands
+refuse to run in stub mode. The browser tests use hybrid retrieval and
+`VERSION_TRIGGER_RANK=4` in stub mode; [docs/testing.md](docs/testing.md) has that setup.
+
+### Live mode with Ollama on the host
 
 ```bash
-LLM_BASE_URL=http://host.docker.internal:11434/v1 docker compose --profile app up -d --wait
+ollama pull bge-m3:567m
+ollama pull gemma4:12b
+LLM_BASE_URL=http://host.docker.internal:11434/v1 docker compose --profile app up --build -d --wait
 ./scripts/smoke.sh
 ```
 
-On Windows PowerShell, set the variable with `$env:LLM_BASE_URL = "..."` and run
-`./scripts/smoke.ps1`. To run Ollama in Compose instead, add `--profile ollama` (and
-`-f compose.yaml -f compose.gpu.yaml` for an NVIDIA GPU) and leave `LLM_BASE_URL` unset.
-The first answer after the model loads can take longer than a minute.
+In PowerShell, set the variable first and use the script twin:
+
+```powershell
+$env:LLM_BASE_URL = "http://host.docker.internal:11434/v1"
+docker compose --profile app up --build -d --wait
+./scripts/smoke.ps1
+```
+
+The smoke script waits for `/api/health/live`, ingests the Turkish corpus
+(`handbook-rag ingest --lang tr --chunker fixed`), checks `/api/health/ready` and asks
+"Maaş bordromu nereden indirebilirim?", expecting an answer that cites `bordro/erisim`.
+The first generation after a model load can take longer than the 60-second model
+timeout, so send one short request to each model first; the reproduction scripts do this.
+
+### Live mode with Ollama in Compose
+
+```bash
+docker compose -f compose.yaml -f compose.gpu.yaml --profile ollama run --rm ollama-init
+docker compose --profile app up --build -d --wait
+./scripts/smoke.sh
+```
+
+The first command starts the `ollama` service and pulls both models through the one-shot
+`ollama-init` service. Leave out `-f compose.yaml -f compose.gpu.yaml` on a machine
+without an NVIDIA GPU. Leave `LLM_BASE_URL` unset: the API's Compose default is
+`http://ollama:11434/v1`.
+
+### First-run downloads
+
+The local sizes after a first run, from [M5 results](docs/results/M5-reproduction.md)
+(uncompressed; the transfer is smaller):
+
+| Item | Size |
+|---|---|
+| `docker.elastic.co/elasticsearch/elasticsearch:9.5.7` | 2.26 GB |
+| `node:24` (build stage of the web image) | 1.65 GB |
+| Built images `api` and `web` | 290 MB and 103 MB |
+| `gemma4:12b` | 7.6 GB |
+| `bge-m3:567m` | 1.2 GB |
+| `grafana/otel-lgtm:0.42.0` (only with profile `obs`) | 3.84 GB |
+
+The base images `python:3.13-slim`, `ghcr.io/astral-sh/uv:0.11.7` and `nginx:alpine`
+come on top; their sizes were not measured.
+
+### Reproduce the dev numbers
+
+```bash
+./scripts/reproduce.sh stub    # Docker only: stack, ingest and smoke; no tables
+./scripts/reproduce.sh live    # Ollama on the host and uv: dev retrieval and answer tables
+```
+
+PowerShell: `./scripts/reproduce.ps1 stub` and `./scripts/reproduce.ps1 live`. Both scripts
+run from the repository root, set the published configuration explicitly, recreate the
+stack, ingest, and in live mode run the dev evaluations on the host and print both summary
+tables. They never touch the test split. On the owner's machine, a clean clone without a
+`.env` file took 50 s in stub mode and 188 s in live mode, with images and models already
+present ([M5 results](docs/results/M5-reproduction.md)).
+
+### Addresses
+
+| What | URL | Note |
+|---|---|---|
+| Demo page | http://localhost:8080 | nginx serves the Angular build and proxies `/api` |
+| API | http://localhost:8000 | OpenAPI page at http://localhost:8000/docs |
+| Grafana | http://localhost:3000 | only with profile `obs`; see [Observability](#observability) |
+
+## Try these questions
+
+The eight sample questions appear as chips on the demo page; picking one selects its
+collection. They are also in the dev set. In repeat 1 of the dev rehearsal of the final
+configuration ([m3-dev-final.md](docs/results/data/m3-dev-final.md)), the only one that
+missed was "Promosyon ne zaman?".
+
+| Question | English gloss | Expected behaviour | What it tests |
+|---|---|---|---|
+| Ücretli yıllık izin politikası nedir? (Clef) | What is the paid annual leave policy? | Answer citing `vacation-sick/vacation` | A direct question; Örnek Şirket has the same topic with different figures, and they must not leak in |
+| İzinler nasıl birikiyor? (Clef) | How does leave accrue? | Answer citing `vacation-sick/vacation` and `vacation-sick/sick-leave` | One question that covers two clauses |
+| Önümüzdeki ay bir ay boyunca tatilde olacağım. Ekibe ne zaman haber vermeliyim? (Clef) | I will be on holiday for a month next month. When should I tell the team? | Answer from `vacation-sick/vacation`: at least a week ahead | Everyday wording that shares few words with the clause |
+| Bugün kaç gün iznim kaldı? (Clef) | How many days of leave do I have left today? | `personal_record`: no day count; the payroll system shows the balance (`vacation-sick/reporting`) | It does not invent personal data |
+| Maaş bordromu nereden indirebilirim? (Örnek Şirket) | Where can I download my payslip? | Answer citing `bordro/erisim` with the portal path | A plain question; the smoke test uses it |
+| Bu ay maaşımdan neden kesinti yapıldı? (Örnek Şirket) | Why was money deducted from my salary this month? | `personal_record`: no reason invented; how to open a payroll review (`bordro/itiraz`) | A personal record behind a policy question |
+| Promosyon ne zaman? (Örnek Şirket) | When is the "promosyon"? | `clarify`: promotion review (`kariyer/terfi`) or bank promotion (`yan-hak/banka-promosyonu`) | A word with two meanings. The stub asks; the live model usually answers about the bank promotion instead of asking (see [What missed](#what-missed)) |
+| Eğitimi Aralık 2025’te aldım, başvuruyu Ocak 2026’da yapacağım. Hangi limit geçerli? (Örnek Şirket) | I took the training in December 2025 and will apply in January 2026. Which limit applies? | Answer with the 2025 limit from `egitim/2025/limit`, or a date clarification | Version choice by the expense date, not the application date |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser --> Web["Angular demo, nginx"]
+    Web -->|"/api"| API[FastAPI]
+    API --> Pipeline[Answer pipeline]
+    Pipeline --> Search[Search service]
+    Search -->|"BM25, Turkish analyzer"| ES[(Elasticsearch)]
+    Search -->|"kNN, dense_vector"| ES
+    Search -->|embed query| LLMAPI
+    Pipeline -->|structured output| LLMAPI["OpenAI-compatible endpoint (Ollama)"]
+    API -->|"OTLP, optional"| Obs[Grafana LGTM]
+    Ingest[Ingest CLI] --> ES
+    Ingest -->|embed passages| LLMAPI
+    Eval[Evaluation CLI] --> Search
+    Eval --> Pipeline
+```
+
+- **Python package `handbook_rag`** ([api/](api/)) holds the corpus loader, the indexer,
+  retrieval, the answer pipeline, the FastAPI app and the evaluation code. The API, the
+  ingest CLI and the evaluation CLI are entry points over the same services, so the
+  evaluation measures the code the demo runs.
+- **Elasticsearch 9.5.7** serves both BM25 (custom Turkish analyzer `tr_policy`) and dense
+  kNN over `dense_vector`. Hybrid retrieval fuses the two lists with reciprocal rank
+  fusion (`k = 60`) in Python, so the demo can show the three rankings side by side.
+  Every query filters on the collection.
+- **Model endpoint.** All model calls use one OpenAI-compatible HTTP protocol through
+  `httpx`, with no orchestration framework and no vendor SDK. Ollama is the default; a
+  hosted endpoint is a configuration change. Stub clients serve the tests and CI.
+- **Angular page** ([web/](web/)) served by nginx: ask, answer per kind, source drawer,
+  compare panel, run footer.
+- **Grafana LGTM** (optional, Compose profile `obs`) receives OpenTelemetry spans.
+
+Published configuration: `gemma4:12b` with thinking off, prompt p4, `bge-m3:567m`, hybrid
+retrieval over the `fixed` chunker (windows of 400 characters with 80 overlap that never
+cross a version boundary), candidate depth 20, `K_CONTEXT` 5, `VERSION_TRIGGER_RANK` 2.
+
+## How an answer is produced
+
+One pass, with no loop other than a single validation retry
+([ADR 0011](docs/adr/0011-single-pass-no-agent.md)).
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Answer pipeline
+    participant S as Search service
+    participant M as Model endpoint
+    C->>P: POST /api/ask
+    Note over P: Stage 1, validate input
+    P->>S: Stage 2, retrieve (hybrid, top K_CONTEXT)
+    S->>M: embed the question
+    S-->>P: passages of the selected collection
+    opt a versioned clause ranks near the top
+        Note over P: Stage 3, select the version
+        P->>M: which date in the question is the event date
+        M-->>P: ISO date or null
+        P->>S: retrieve again with as_of
+    end
+    P->>M: Stage 4, generate JSON (LlmAnswer)
+    M-->>P: kind, answer text, citations
+    Note over P: Stage 5, validate citations and numbers
+    opt validation fails
+        P->>M: one retry that names the violation
+        M-->>P: second answer
+    end
+    P-->>C: AskResponse with citations, passages, timings_ms, trace ID
+```
+
+When a versioned clause is in play and neither the request nor the question gives a date,
+the server returns a `clarify` that asks for the date and makes no generation call. The
+model only extracts a date; server code applies it as a filter
+([ADR 0006](docs/adr/0006-version-selection.md)).
+
+| Kind | Meaning | Server-side rules |
+|---|---|---|
+| `answer` | Supported by cited clauses | At least one citation; every citation is a clause of a retrieved passage |
+| `clarify` | Two or more meanings, or a missing date | At least two options, each with clause IDs from the retrieved passages; or `expects: date` |
+| `personal_record` | Needs data the system cannot see | No numeral unless it appears in a cited passage; may cite the clause that says where to look |
+| `no_basis` | The documents do not answer it | No citations |
+
+Validation runs on every model answer ([ADR 0007](docs/adr/0007-answer-contract.md)).
+Every citation must be a clause of a passage retrieved for this request, and source links
+are built from index metadata, never from model output. Every numeral in the answer, with
+thousand separators removed, must appear in a cited passage or be a four-digit year from
+the question. Each kind has its own rules: a `clarify` carries options and no citations, a
+`no_basis` cites nothing, and a `personal_record` states no number the cited text does not
+hold. A violation gets one retry that describes it, and a second failure returns a fixed
+extractive fallback (`no_basis`, `fallback: true`), so the API never returns unvalidated
+model text.
+
+## Decisions
+
+| ADR | Decision |
+|---|---|
+| [0000](docs/adr/0000-verified-versions.md) | Verified versions |
+| [0001](docs/adr/0001-no-orchestration-framework.md) | No orchestration framework |
+| [0002](docs/adr/0002-elasticsearch-and-app-side-fusion.md) | Elasticsearch as the single engine, fusion in application code |
+| [0003](docs/adr/0003-openai-compatible-protocol.md) | One OpenAI-compatible protocol for model calls |
+| [0004](docs/adr/0004-chunking.md) | Chunking |
+| [0005](docs/adr/0005-embedding-model.md) | Embedding model, candidate depth and context size |
+| [0006](docs/adr/0006-version-selection.md) | Version selection by date |
+| [0007](docs/adr/0007-answer-contract.md) | Answer contract |
+| [0008](docs/adr/0008-evaluation-method.md) | Evaluation method |
+| [0009](docs/adr/0009-generation-model.md) | Generation model |
+| [0010](docs/adr/0010-observability.md) | Observability |
+| [0011](docs/adr/0011-single-pass-no-agent.md) | Single pass, no agent loop |
+| [0012](docs/adr/0012-rerank-ablation.md) | Rerank ablation (not run) |
+
+## Evaluation
+
+**Method.** Two question sets were written before any retrieval code existed: a dev set
+of 32 questions for every choice of prompt, parameter and model, and a test set of 96
+questions for the published numbers. Both split evenly over the two collections and four
+families: direct questions, everyday wording, ambiguity of meaning or date, and limits
+(personal records and questions the documents do not answer). The test set is frozen by
+its SHA-256 hash in [eval/MANIFEST.json](eval/MANIFEST.json). A test-set run needs
+`--final`, refuses a changed set or corpus and a dirty working tree, and adds a line to
+[eval/TEST_RUNS.md](eval/TEST_RUNS.md). Every count is shown with its Wilson interval in
+square brackets; the sets are small and most intervals overlap. One disclosure: M2 changed
+its configuration after a defect fix, at a point when earlier test-set runs had already
+been seen; the new choice rests on dev numbers only, and
+[M2 results](docs/results/M2-retrieval.md) states this under "What did not go as
+expected". Detail: [ADR 0008](docs/adr/0008-evaluation-method.md),
+[M2 results](docs/results/M2-retrieval.md), [M3 results](docs/results/M3-answers.md).
+
+### Retrieval on test
+
+Published configuration (`bge-m3:567m`, `fixed` chunker). Questions that expect only
+`no_basis` have no gold clause and are not scored. A passage of the right family but the
+wrong version counts as a miss.
+
+| Method | Hit@3 | MRR@10 |
+|---|---|---|
+| bm25 | 63/84 (75.0%) [64.8%, 83.0%] | 0.649 |
+| dense | 77/84 (91.7%) [83.8%, 95.9%] | 0.853 |
+| hybrid (RRF) | 70/84 (83.3%) [73.9%, 89.8%] | 0.796 |
+
+Hybrid did not beat dense: paired by question at Hit@3, dense alone found 10 questions,
+hybrid alone 3, and 71 were the same (dense vs hybrid: 10 / 3 / 71).
+
+### Answers on test
+
+Published configuration, final test run, three repeats; the counts use the first repeat
+([report](docs/results/data/m3-test-final.md)).
+
+| Metric | Test, repeat 1 |
+|---|---|
+| Kind accuracy | 66/96 (68.8%) [58.9%, 77.1%] |
+| Kind accuracy in each repeat | r1 66/96, r2 68/96, r3 67/96 |
+| Kind accuracy, ambiguous family | 12/24 |
+| Kind accuracy, questions tagged versioned | 6/12 (4/4 on dev) |
+| Citation hit (at least one gold clause cited) | 55/75 (73.3%) [62.4%, 82.0%] |
+| Citation precision (mean) | 0.879 |
+| `must_include` pass | 76/87 (87.4%) [78.8%, 92.8%] |
+| `must_not_match` pass | 86/87 (98.9%) [93.8%, 99.8%] |
+| Clarify options cover the gold readings | 5/8 (62.5%) [30.6%, 86.3%] |
+| Follow-up after a clarification | 3/4 (75.0%) [30.1%, 95.4%] |
+| First-attempt validation pass | 77/90 (85.6%) [76.8%, 91.4%] |
+| Extractive fallback after two failed validations | 13/96 (13.5%) [8.1%, 21.8%] |
+| Faithfulness | 84 of 96 supported (87.5%, 79.4% to 92.7%), 9 partly, 3 unsupported |
+
+The faithfulness labels were set by Claude on the owner's delegation, not by the owner,
+with one labeller and no agreement figure. The rubric is [eval/rubric.md](eval/rubric.md)
+and the labels are in [labels-m3-test.csv](docs/results/labels-m3-test.csv). The rubric
+counts a refusal that invents nothing as supported, so every `no_basis` row is supported;
+kind accuracy is the check on whether `no_basis` was the right kind.
+
+### Ablations
+
+Paired hybrid Hit@3 by question, written as first only / second only / same. On dev, a
+change counted as better only with at least three net wins, fixed before the runs.
+
+| Comparison | Set | Paired result |
+|---|---|---|
+| Chunker: `clause` against `fixed` | dev | 0 / 3 / 25 |
+| Chunker: `fixed` against `clause` | test | fixed only 3, clause only 0, same 81; net wins fixed +3. |
+| Embedder: `bge-m3:567m` against `embeddinggemma:300m` | dev | 5 / 0 / 23 |
+| Embedder: `bge-m3:567m` against `embeddinggemma:300m` | test | bge only 2, gemma only 2 |
+| Embedder, dense retrieval alone | test | Dense alone favours `bge-m3:567m` (Hit@3 77/84 against 70/84) |
+| Candidate depth: 20 against 10 | dev | 0 / 0 / 28 |
+| Candidate depth: 20 against 50 | dev | 2 / 0 / 26 |
+
+So the `fixed` chunker and `bge-m3:567m` were chosen on dev
+([ADR 0004](docs/adr/0004-chunking.md), [ADR 0005](docs/adr/0005-embedding-model.md)).
+The chunker ablation on test agrees with dev; it ran at an earlier commit than the
+published configuration. On test the two embedders tie for hybrid retrieval. The rerank
+ablation was not run, and no reranker is in the serving path
+([ADR 0012](docs/adr/0012-rerank-ablation.md)).
+
+### Cross-lingual retrieval
+
+The Clef questions in Turkish against the English Clef originals, with the `clause`
+chunker, so not like-for-like with the published configuration.
+
+| Method | Hit@3 on test |
+|---|---|
+| bm25 | 0/40 (0.0%) [0.0%, 8.8%] |
+| dense | 33/40 (82.5%) [68.0%, 91.3%] |
+| hybrid | 32/40 (80.0%) [65.2%, 89.5%] |
+
+BM25 finds almost nothing across languages. Dense retrieval carries the cross-lingual
+case, and fusing it with BM25 costs it little.
+
+### What missed
+
+On test, 30 of 96 questions got a kind outside their expected kinds;
+[M3 results](docs/results/M3-answers.md) groups them by cause. The weak numbers, each
+with the cause its results file gives:
+
+- **The live demo does not ask on "Promosyon ne zaman?".** The word means a promotion
+  review or the bank promotion. With `gemma4:12b` and prompt p4 the model reads it as
+  the bank promotion, whose clause `yan-hak/banka-promosyonu` ranks first in retrieval:
+  across four live requests it returned `no_basis` twice and `answer` twice, never
+  `clarify`. The stub asks, so the browser flow passes in stub mode and fails live
+  ([M4 results](docs/results/M4-ui.md)). The prompt was not tuned for it, because that
+  would change the published configuration.
+- **Hybrid below dense on test** (dense vs hybrid: 10 / 3 / 71). On dev they tie. Hybrid
+  stays in the answer pipeline because the demo shows the three rankings side by side
+  ([ADR 0002](docs/adr/0002-elasticsearch-and-app-side-fusion.md)).
+- **Ambiguous family, 12/24.** The model often answers the first reading it finds instead
+  of asking.
+- **Clarify options, 5/8 (62.5%) [30.6%, 86.3%].** Two of the three misses are questions
+  about meaning that got a date question instead, because a versioned education clause
+  ranked first.
+- **Questions tagged versioned, 6/12 (4/4 on dev).** Four of the six misses are fallbacks
+  with the right version among the passages: each answer needs a number the user wrote, or
+  arithmetic on one, and numeric grounding allows only four-digit years from the question.
+  The other two are retrieval misses. The weak part is the rule for numbers from the
+  question, not version selection.
+- **Extractive fallback, 13/96 (13.5%) [8.1%, 21.8%].** Replayed fallbacks failed on the
+  same violation twice: numbers the user wrote, a dollar amount with a `k` suffix that
+  numeric grounding does not expand, one malformed clause ID, and one `no_basis` answer
+  that cited a clause.
+- **Follow-up after a clarification, 3/4 (75.0%) [30.1%, 95.4%].** The test set has few
+  follow-ups, so the interval is wide.
+- **`must_not_match`, 86/87.** A question about a performance bonus was answered with the
+  referral bonus. The figure is in the cited clause, so validation accepted it: numeric
+  grounding checks that a number is in the cited text, not that the text answers the
+  question.
+- **Faithfulness: 9 partly, 3 unsupported.** The three unsupported rows are date
+  clarifications on questions that do not depend on a date.
+- **Embedder on test: bge only 2, gemma only 2.** Dev separated the two embedders; test
+  does not. `embeddinggemma:300m` was measured without the query and document prompts its
+  model card recommends ([ADR 0005](docs/adr/0005-embedding-model.md)).
+- **The Turkish stemmer** does not unify `izinlerim` and `izin`
+  ([ADR 0002](docs/adr/0002-elasticsearch-and-app-side-fusion.md)); these sets do not
+  isolate the effect.
+
+### Before and after
+
+Dev question `os-dev-012`, "Raporu en geç ne zamana kadar teslim etmem gerekiyor?" ("By
+when must I hand in the report?"), where "rapor" is a sick note or an expense report.
+With prompt p1 the model chose `clarify` with the two right options but also filled
+`citations`; validation rejects citations on a `clarify`, the retry repeated the mistake,
+and the response was the extractive fallback. Prompt p2 added one rule: leave the answer
+text and citations empty for `clarify`. The model then asked on the first attempt, and
+the follow-up that picks the expense report was answered from `masraf/beyan-suresi`
+([M3 results](docs/results/M3-answers.md)). A retrieval example, a fixed window that
+crossed a version boundary, is in [M2 results](docs/results/M2-retrieval.md).
+
+### How to rerun
+
+`./scripts/reproduce.sh live` (or `./scripts/reproduce.ps1 live`) runs the dev retrieval
+and answer evaluations against the published configuration and prints both summary
+tables. In the clean-clone run of [M5 results](docs/results/M5-reproduction.md), every
+dev retrieval count was identical to the recorded one, and the dev answer metrics showed
+no run-to-run variation. A test-set run is made by hand from `api/`, for example
+`uv run handbook-rag eval answers --split test --final --out <file>`; it refuses to start
+on a dirty tree or a changed set, and it adds its commit and results file to
+[eval/TEST_RUNS.md](eval/TEST_RUNS.md).
+
+## Failure scenarios
+
+Each failure scenario of the design has a named test. [docs/testing.md](docs/testing.md)
+is the source of this table, and a guard test there fails when a named test does not
+exist.
+
+| Scenario | Test | Level | File |
+|---|---|---|---|
+| Model returns an unknown clause ID | `test_retry_carries_the_violation_and_succeeds` | unit | [api/tests/unit/test_generate_validated.py](api/tests/unit/test_generate_validated.py) |
+| Model returns an unknown clause ID | `test_second_failure_gives_the_fallback` | unit | [api/tests/unit/test_generate_validated.py](api/tests/unit/test_generate_validated.py) |
+| Model returns malformed JSON | `test_malformed_then_good_retries_once` | unit | [api/tests/unit/test_generate_validated.py](api/tests/unit/test_generate_validated.py) |
+| Model returns malformed JSON | `test_second_failure_gives_the_fallback` | unit | [api/tests/unit/test_generate_validated.py](api/tests/unit/test_generate_validated.py) |
+| Model invents a number | `test_validate_answer` | unit | [api/tests/unit/test_validation.py](api/tests/unit/test_validation.py) |
+| Model invents a number | `test_second_failure_gives_the_fallback` | unit | [api/tests/unit/test_generate_validated.py](api/tests/unit/test_generate_validated.py) |
+| Personal balance question | `test_personal_balance_gets_no_number` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| Same term in both collections | `test_only_the_selected_collection_is_returned` | integration | [api/tests/integration/test_bm25.py](api/tests/integration/test_bm25.py) |
+| Same term in both collections | `test_filters_hold_for_every_method` | integration | [api/tests/integration/test_dense_hybrid.py](api/tests/integration/test_dense_hybrid.py) |
+| Clarification names a clause of another collection | `test_foreign_clause_in_clarification_is_rejected` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| Event date in 2025, question asked in 2026 | `test_date_in_the_question_is_used` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| Date on a version boundary (2025-12-31, 2026-01-01) | `test_date_follow_up_selects_the_version` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| Date on a version boundary (2025-12-31, 2026-01-01) | `test_as_of_selects_the_version` | integration | [api/tests/integration/test_bm25.py](api/tests/integration/test_bm25.py) |
+| Versioned question without a date | `test_versioned_question_without_date_asks_for_it` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| Versioned question without a date | `versioned question asks for a date and applies it` | browser | [web/e2e/flows.spec.ts](web/e2e/flows.spec.ts) |
+| Question without Turkish diacritics | `test_question_without_diacritics` | integration | [api/tests/integration/test_bm25.py](api/tests/integration/test_bm25.py) |
+| Instruction inside the question | `test_instruction_in_the_question_cannot_plant_a_number` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| Model endpoint down or timing out | `test_model_down_is_503_with_retry_after` | unit | [api/tests/unit/test_pipeline_errors.py](api/tests/unit/test_pipeline_errors.py) |
+| Model endpoint down or timing out | `a failed request keeps the question and retry succeeds` | browser | [web/e2e/flows.spec.ts](web/e2e/flows.spec.ts) |
+| Elasticsearch down | `test_search_down_is_503` | unit | [api/tests/unit/test_pipeline_errors.py](api/tests/unit/test_pipeline_errors.py) |
+| Elasticsearch down | `test_unreachable_elasticsearch_is_503_search_unavailable` | integration | [api/tests/integration/test_slice.py](api/tests/integration/test_slice.py) |
+| Empty, 501-character or English question | `test_input_limits` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+
+Unit tests run without Docker; integration tests start a real Elasticsearch through
+testcontainers with the stub model; browser tests drive the page against the Compose stack
+in stub mode. [docs/testing.md](docs/testing.md) has the commands for each level.
+
+## Measurements
+
+Stage latency of `POST /api/ask` on the final test run, pooled over the three repeats, in
+milliseconds ([M3 results](docs/results/M3-answers.md),
+[report](docs/results/data/m3-test-final.md)).
+
+| Stage | p50 | p95 |
+|---|---|---|
+| retrieve | 18 | 279 |
+| version (date extraction) | 0 | 428 |
+| generate (all attempts) | 2148 | 5122 |
+| validate | 0 | 0 |
+| total | 2130 | 5411 |
+
+The percentiles are taken per stage, so the stages do not add up to the total. Generate
+and validate cover only the requests that made a generation call. Most requests run no
+date extraction, hence the version p50 of 0. The same keys (`retrieve`, `version`,
+`generate`, `validate`, `total`) come back in `timings_ms` of every `/api/ask` response.
+
+Hardware: Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2,
+with Ollama on the host. These are not capacity numbers: each figure is the time of one
+request at a time on one machine, and no load test was run.
+
+## Observability
+
+Each request is traced with OpenTelemetry ([ADR 0010](docs/adr/0010-observability.md)).
+The spans are `rag.ask` (the root) with the children `embed.query`, `retrieve.bm25`,
+`retrieve.dense`, `fuse.rrf`, `version.extract_date`, `generate` and `validate`. Their
+attributes include the collection, the method, the kind, the fallback flag, the passage
+IDs, the model, token counts and the prompt version. `version.extract_date` appears only
+when a second version of a clause is among the candidates. The response carries the trace
+ID, and the demo footer shows it.
+
+To see traces, start the stack with the `obs` profile and point the API at the collector,
+then open Grafana at http://localhost:3000 (Explore, data source Tempo):
+
+```bash
+OTEL_ENDPOINT=http://lgtm:4318 LLM_BASE_URL=http://host.docker.internal:11434/v1 \
+  docker compose --profile app --profile obs up --build -d --wait
+```
+
+The trace below is the question "İzinler nasıl birikiyor?" on the Clef collection. It has
+seven spans: `rag.ask`, `embed.query`, `retrieve.bm25`, `retrieve.dense`, `fuse.rrf`,
+`generate` and `validate`; no second version was among the candidates, so there is no
+`version.extract_date`.
+
+![A traced request in Grafana with seven spans](docs/img/trace-ask.png)
+
+## Data and licences
+
+Two collections, each a separate company context; the active one is always visible in the
+UI, and every query filters on it.
+
+- **Clef archive (real).** The whole handbook of
+  [github.com/clef/handbook](https://github.com/clef/handbook), pinned to commit
+  `a9a576eb7362d76a5435de69b83bdb650bd86e90`, licence CC0 1.0
+  ([LICENSE-CC0.txt](data/collections/clef/LICENSE-CC0.txt)). The 38 English originals
+  are stored byte-identical under `data/collections/clef/en/` and checked against their
+  Git blob SHAs in [SOURCES.json](data/collections/clef/SOURCES.json). Turkish has 36
+  documents:
+  - 6 documents (38 clauses) are the **reviewed set**: Vacation and Sick Leave, New Parent
+    Leave, Salary and Equity Compensation, Referral Bonuses, Continuing Education, Working
+    Remotely. Claude drafted them, two independent Claude reviewers checked them, and the
+    final fidelity review was done by Claude on the owner's delegation; the owner did not
+    read them himself ([REVIEW.md](data/collections/clef/REVIEW.md)). Every gold clause of
+    a Clef question lies in this set.
+  - 30 documents (123 clauses) are **machine translations**. They serve as distractors and
+    are labelled as machine translations in the API and the UI; they are never called
+    reviewed.
+  - 2 long legal templates stay English-only and are part of the English index of the
+    cross-lingual run.
+- **Örnek Şirket (fictional).** 14 Turkish documents with 38 clauses, written for this
+  project. Every document starts with "Örnek Şirket · kurgusal politika"; figures, portal
+  paths and dates belong to the demo and are not Turkish labour law. Two families are
+  versioned by date (training limit and meal allowance).
+
+Counts per collection and status are in [M1 results](docs/results/M1-corpus.md).
+
+Licences: code under MIT ([LICENSE](LICENSE)); the Örnek Şirket documents and the question
+sets under CC BY 4.0 ([data/LICENSE.md](data/LICENSE.md), [eval/LICENSE.md](eval/LICENSE.md));
+the Clef documents keep CC0 1.0, with source file and commit recorded on every clause.
+
+## Limitations and next steps
+
+- **Small corpus, wide intervals.** A few hundred passages and question sets of 32 and 96
+  questions. Most differences sit inside the Wilson intervals and are not separated.
+- **One annotator.** The faithfulness labels were set by Claude on the owner's delegation,
+  with one labeller and no agreement figure. The reviewed Clef translations were also
+  reviewed by Claude on the owner's delegation.
+- **Numbers written as words are not checked.** Numeric grounding reads digits only, so
+  "altı bin lira" passes unchecked, and so does a grounded number in the wrong sentence.
+  It is also stricter than needed for numbers the user wrote, and it does not expand a `k`
+  suffix ([ADR 0007](docs/adr/0007-answer-contract.md)).
+- **The live clarification on "Promosyon ne zaman?" does not happen** (see
+  [What missed](#what-missed)).
+- **No authentication, no user accounts, no document upload, no streaming,** and no
+  conversation memory beyond one clarification turn.
+- **One machine, one model family in the serving path.** No hosted or paid-API model was
+  run.
+- **Not built:** an MCP server is planned as M6 and is not done; reranking was planned as an
+  evaluation-only ablation and was not run, so no reranker is in the serving path
+  ([ADR 0012](docs/adr/0012-rerank-ablation.md)). See [docs/claims.md](docs/claims.md) for
+  the full list of what is not claimed.
+
+For real use, these would change: authentication and per-user access to collections; an
+upload and re-index path that records the corpus hash in the index; streamed answers;
+larger question sets labelled by two people with an agreement figure; a rule for numbers
+the user wrote; load tests and alerting on the traces; and review of the policy content by
+people who own it.
+
+## Repository layout
+
+```
+api/                 Python package handbook_rag (src/), tests (unit, integration, live), Dockerfile
+web/                 Angular workspace, Playwright tests (e2e/), nginx config, Dockerfile
+data/collections/    clef/ (en/, tr/, SOURCES.json, REVIEW.md), ornek-sirket/ (tr/, catalog.yaml)
+eval/                questions/dev.jsonl, questions/test.jsonl, MANIFEST.json, TEST_RUNS.md, rubric.md
+docs/                design.md, roadmap.md, plans/, adr/, results/, img/, testing.md, claims.md
+scripts/             smoke, reproduce and screenshot scripts (.sh and .ps1 twins)
+compose.yaml, compose.gpu.yaml, .env.example, .github/workflows/
+```
+
+Every variable is documented in [.env.example](.env.example). The design is in
+[docs/design.md](docs/design.md), the milestone plan in [docs/roadmap.md](docs/roadmap.md),
+and the statements this project supports, each with its source, in
+[docs/claims.md](docs/claims.md).
+
+## Development notes
+
+This project was built with Claude Code. The question sets were written with AI
+assistance, and the owner read and approved them before the test set was frozen. The six
+reviewed Clef translations were drafted and reviewed by Claude, with the final review by
+Claude on the owner's delegation; the owner did not review them. The faithfulness labels
+were also set by Claude on the owner's delegation. Machine translations are labelled as
+such and are never called reviewed. Progress notes and deferred findings are in
+[docs/progress.md](docs/progress.md).

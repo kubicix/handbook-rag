@@ -102,8 +102,9 @@ The whole handbook is imported: 38 Markdown files (all except `LICENSE` and
   checked against their Git blob SHA in `data/collections/clef/SOURCES.json`.
 - Six documents are the **reviewed set**: Vacation and Sick Leave, New Parent Leave,
   Salary and Equity Compensation, Referral Bonuses, Continuing Education, Working
-  Remotely. Their Turkish translations are reviewed by the owner
-  (`translation_status: reviewed`) and share clause IDs with the English original.
+  Remotely. Their Turkish translations were reviewed by Claude on the owner's
+  delegation, not by the owner (`translation_status: reviewed`; see
+  `data/collections/clef/REVIEW.md`), and share clause IDs with the English original.
   Every gold clause of a Clef question lies in this set.
 - Thirty more documents are machine-translated (`translation_status: machine`) and
   serve as distractors. The UI and README label them as machine translations.

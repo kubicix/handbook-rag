@@ -41,6 +41,7 @@ here; the README lists them under "What missed".
 | Cross-lingual retrieval on test (40 Clef questions in Turkish against the English Clef index, `clause` chunker, so not like-for-like with the published configuration): dense Hit@3. | 33/40 (82.5%) [68.0%, 91.3%] | results/data/m2-test-xling.md |
 | Cross-lingual retrieval on test: BM25 finds almost nothing across languages (Hit@3). | 0/40 (0.0%) [0.0%, 8.8%] | results/M2-retrieval.md |
 | Cross-lingual retrieval on test: fusing dense with BM25 costs little at Hit@3. | hybrid Hit@3 32/40 against dense 33/40 | results/M2-retrieval.md |
+| Cross-lingual retrieval on test (same run as the dense row above): hybrid Hit@3. | 32/40 (80.0%) [65.2%, 89.5%] | results/data/m2-test-xling.md |
 | Answers on test (repeat 1, prompt p4, `gemma4:12b`): kind accuracy. | Kind accuracy: 66/96 (68.8%) [58.9%, 77.1%] | results/data/m3-test-final.md |
 | Answers on test: kind accuracy in each of the three repeats at temperature 0. | Kind accuracy per repeat: r1 66/96, r2 68/96, r3 67/96 | results/data/m3-test-final.md |
 | Answers on test (repeat 1): citation hit, at least one gold clause cited. | Citation hit: 55/75 (73.3%) [62.4%, 82.0%] | results/data/m3-test-final.md |
@@ -51,6 +52,7 @@ here; the README lists them under "What missed".
 | Answers on test (repeat 1): the follow-up after a clarification is answered correctly. | Follow-up pass: 3/4 (75.0%) [30.1%, 95.4%] | results/data/m3-test-final.md |
 | Answers on test (repeat 1): first-attempt validation pass rate. | First-attempt validation pass: 77/90 (85.6%) [76.8%, 91.4%] | results/data/m3-test-final.md |
 | Answers on test (repeat 1): fixed extractive fallback after two failed validations. | Fallback rate: 13/96 (13.5%) [8.1%, 21.8%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): 30 questions got a kind outside their expected kinds. | 30 of 96 questions got a kind outside their expected kinds | results/M3-answers.md |
 | Answers on test (repeat 1): kind accuracy for the ambiguous family, the weakest family. | is the weakest family (12/24) | results/M3-answers.md |
 | Answers on test (repeat 1): kind accuracy on questions tagged versioned, with 4 of 4 on dev. | questions are 6/12 (4/4 on dev) | results/M3-answers.md |
 | Faithfulness on test (repeat 1): supported, partly supported and unsupported counts. The labels were set by Claude on the owner's delegation, with one labeller and no agreement figure. | 84 of 96 supported (87.5%, 79.4% to 92.7%), 9 partly, 3 unsupported | results/M3-answers.md |
@@ -58,6 +60,13 @@ here; the README lists them under "What missed".
 | The faithfulness labels have one labeller and therefore no agreement figure. | One labeller, no second rater | results/M3-answers.md |
 | Latency on test, total per request, p50 in milliseconds, pooled over all 288 rows of the three repeats. | 2130 | results/M3-answers.md |
 | Latency on test, total per request, p95 in milliseconds, pooled over all 288 rows of the three repeats. | 5411 | results/M3-answers.md |
+| Latency on test, retrieve stage, p50 in milliseconds, pooled over all 288 rows of the three repeats. | 18 | results/M3-answers.md |
+| Latency on test, retrieve stage, p95 in milliseconds, pooled over all 288 rows of the three repeats. | 279 | results/M3-answers.md |
+| Latency on test, version stage (date extraction), p50 in milliseconds: 0, because most of the 288 rows run no date extraction. | hence p50 0 | results/M3-answers.md |
+| Latency on test, version stage (date extraction), p95 in milliseconds, pooled over all 288 rows of the three repeats. | 428 | results/M3-answers.md |
+| Latency on test, generate stage (all attempts of a request), p50 in milliseconds, over the 270 rows of the three repeats that made a generation call. | 2148 | results/data/m3-test-final.md |
+| Latency on test, generate stage (all attempts of a request), p95 in milliseconds, over the 270 rows of the three repeats that made a generation call. | 5122 | results/data/m3-test-final.md |
+| Latency on test, validate stage, p50 and p95 in milliseconds (the report rounds to whole milliseconds), over the 270 rows of the three repeats that made a generation call. | 0 | results/data/m3-test-final.md |
 | Hardware of the M2 and M3 measurement runs, including the latency figures. | Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2 | results/M3-answers.md |
 | Prompt iteration on dev: kind accuracy rose from prompt p1 to p4. | (p1 21/32 to p4 25/32 kind accuracy) | results/M3-answers.md |
 | Generation model choice on dev: `gemma4:12b` (prompt p4, `K_CONTEXT` 5). | Kind accuracy: 27/32 (84.4%) [68.2%, 93.1%] | results/data/m3-dev-p4-k5.md |
