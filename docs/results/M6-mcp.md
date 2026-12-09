@@ -87,8 +87,8 @@ machine, not a measurement.
 
 Screenshot: [`docs/img/mcp-claude-code.png`](../img/mcp-claude-code.png), cropped to the
 conversation. It comes from a separate, interactive Claude Code session in Windows Terminal,
-110 columns wide, at commit `1d08b39` (the server code is the same as at `f6a0437`; only docs
-changed in between), with the same configuration and question (the owner confirmed the folder
+110 columns wide, at commit `1d08b39` (the server code is the same as at `f6a0437`; only docs and the
+README guard test changed in between), with the same configuration and question (the owner confirmed the folder
 trust prompt). It shows "Called handbook-rag 2 times" and an answer of 6.000 TL per year that
 cites `egitim/2025/limit`. Its wording differs from the headless transcript above because each
 run is a separate model call; it also names the 2026 limit of 9.000 TL from `egitim/2026/limit`,
