@@ -423,8 +423,8 @@ case, and fusing it with BM25 costs it little.
 
 The 96 test questions translated into English, against the Turkish index
 ([M7 results](docs/results/M7-english.md)). English questions use prompt p7 and dense
-retrieval: on English dev, dense beat hybrid by more than the rule fixed before the run
-(dense vs hybrid: 5 / 1 / 22), and the owner chose dense for English questions. Final test
+retrieval: on English dev, dense beat hybrid by 4 net wins, past the 3 the rule fixed before
+the run (dense vs hybrid: 5 / 1 / 22), and the owner chose dense for English questions. Final test
 runs, logged in [eval/TEST_RUNS.md](eval/TEST_RUNS.md); answer counts use the first of
 three repeats ([report](docs/results/data/m7-test-en-final.md)).
 

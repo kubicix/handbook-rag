@@ -264,7 +264,8 @@ Repeat 1 of each run on `dev-en.jsonl`; values copied from the three reports.
 
 The final configuration gave kind accuracy 25/32 in each of its three repeats, and the same
 kind in every repeat for 32 of 32 questions. Paired by question, hybrid alone got the right
-kind on `clef-dev-003`, and dense alone on `clef-dev-011` and `os-dev-010`.
+kind on `clef-dev-003`, and dense alone on `clef-dev-011` and `os-dev-010` (computed from
+the two JSON files as for the Turkish regression above).
 
 The answer numbers do not separate the two methods: one question of kind accuracy is within
 run-to-run variation. The dense run and repeat 1 of the final run have the same commit and
@@ -356,7 +357,10 @@ not a holiday abroad), `clef-test-027` (unvested shares, not a pending referral 
 `translation:` note, and all but `os-test-026` also missed in the Turkish M3 run.
 
 **Retrieval misses.** `clef-test-033` and `clef-test-036` are the two questions that every
-method missed at Hit@3 in `m7-test-en-retrieval`; both also missed in the Turkish M3 run.
+method missed at Hit@3 in `m7-test-en-retrieval`; `clef-test-033` was also missed by every
+method in the Turkish M2 run; `clef-test-036` was found by Turkish hybrid (rank 2) and cited
+in the Turkish M3 run, which missed only its kind, so its retrieval miss comes with the
+English question.
 
 **The date question on `os-test-002`.** The question asks for the application window of
 training support, which does not depend on a date, but `egitim/2026/limit` ranked second
@@ -375,7 +379,8 @@ answered with the $5,000 referral bonus from `referral-bonuses/bonus`, which is 
 - `must_include`: `os-test-010` answered the travel part and left out the 9.000 TL limit;
   `os-test-017` wrote "trial period" where the check wants "probation"; `os-test-038` pointed
   to "personal records" and did not say "payslip"; `clef-test-028` took the California
-  pregnancy reading, an allowed kind, while the check wants the chronic-illness reading
+  pregnancy reading, an allowed kind, and so cited `other-protected-absences/p1` and the
+  offer letter instead of the gold clause, while the check wants the chronic-illness reading
   ("founder"). The single-word `must_include` items ("probation", "payslip") are choices the
   owner approved for the English sets; they miss synonyms.
 - Citation hit only: `clef-test-040` cited the offer letter instead of the vesting clause or
@@ -439,7 +444,12 @@ unusual negative subjects and let two rare wrong forms through; the personal-fac
 `os-test-041`, `os-test-044`, `clef-test-038`). The single-word `must_include` items, such as
 "payslip", "advance", "payroll" and "balance", are narrower than their Turkish items: a
 Turkish answer that gives only the menu name "Bordrolar" passes, and the English one fails.
-The owner approved these choices and limits before the freeze.
+The bare "is" personal-fact pattern stops at a sentence end only, so an invented claim
+followed by a comma or "and" ("Your application is approved, and HR will pay it.") does not
+fire; the perfect forms ("has been", "was") remain the main check. For `must_include`,
+English answers are folded with "İ" → "i" and `lower()` instead of the Turkish folding, so a
+rare word with "I" or "ı" can score differently from the Turkish run. The owner approved
+these choices and limits before the freeze.
 
 **Demo page.** The answer view marks an English answer with `lang="en"` from
 `answer_lang`, but the question input of the ask form still carries `lang="tr"`

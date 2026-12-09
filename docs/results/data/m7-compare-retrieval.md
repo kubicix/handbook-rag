@@ -1,6 +1,6 @@
 # M7 retrieval: English questions against the Turkish M2 runs
 
-Rendered on 2026-12-09 from `api/` with `uv run handbook-rag eval compare --a <Turkish M2 file> --b <English M7 file> --method <method> --pair-by-id`. Each block below is the command output, unchanged except that its heading is one level lower.
+Rendered on 2026-12-09 from `api/` with `uv run handbook-rag eval compare --a <Turkish M2 file> --b <English M7 file> --method <method> --pair-by-id`. Each block below is the command output, unchanged except that its heading is one level lower. The run headers (commit, corpus hash, question-file hash, models) are in the four input files named in each block.
 
 ### Comparison: dense, Hit@3
 

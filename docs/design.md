@@ -539,11 +539,10 @@ questions against the Turkish corpus (M7).
 
 Every results file states commit, corpus hash, question-file hash, question language,
 model tags and digests, prompt version, hardware and repeat count. Numbers that miss
-expectations are
-published with the reason, as in Ledgerline. No milestone has a metric threshold as
-an exit criterion: the exit criteria are that the harness is reproducible and the
-results are recorded. One failing example is kept with its passages before and after
-the fix that addressed it.
+expectations are published with the reason, as in Ledgerline. No milestone has a metric
+threshold as an exit criterion: the exit criteria are that the harness is reproducible
+and the results are recorded. One failing example is kept with its passages before and
+after the fix that addressed it.
 
 ## 11. Failure scenarios
 
