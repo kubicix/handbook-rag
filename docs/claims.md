@@ -3,7 +3,7 @@
 This page lists the statements this personal project can support, each with the value that
 backs it and the dated results file that holds that value. `Source` is a path relative to
 `docs/`, and `Value` is a string copied from that file, so the README quotes only numbers
-that are recorded there. A guard test,
+that are recorded there. A `|` inside a Value is written `\|`. A guard test,
 [api/tests/unit/test_docs_claims.py](../api/tests/unit/test_docs_claims.py), fails when a
 value does not occur in its source file or when a source file does not exist.
 
@@ -60,13 +60,10 @@ here; the README lists them under "What missed".
 | The faithfulness labels have one labeller and therefore no agreement figure. | One labeller, no second rater | results/M3-answers.md |
 | Latency on test, total per request, p50 in milliseconds, pooled over all 288 rows of the three repeats. | 2130 | results/M3-answers.md |
 | Latency on test, total per request, p95 in milliseconds, pooled over all 288 rows of the three repeats. | 5411 | results/M3-answers.md |
-| Latency on test, retrieve stage, p50 in milliseconds, pooled over all 288 rows of the three repeats. | 18 | results/M3-answers.md |
-| Latency on test, retrieve stage, p95 in milliseconds, pooled over all 288 rows of the three repeats. | 279 | results/M3-answers.md |
-| Latency on test, version stage (date extraction), p50 in milliseconds: 0, because most of the 288 rows run no date extraction. | hence p50 0 | results/M3-answers.md |
-| Latency on test, version stage (date extraction), p95 in milliseconds, pooled over all 288 rows of the three repeats. | 428 | results/M3-answers.md |
-| Latency on test, generate stage (all attempts of a request), p50 in milliseconds, over the 270 rows of the three repeats that made a generation call. | 2148 | results/data/m3-test-final.md |
-| Latency on test, generate stage (all attempts of a request), p95 in milliseconds, over the 270 rows of the three repeats that made a generation call. | 5122 | results/data/m3-test-final.md |
-| Latency on test, validate stage, p50 and p95 in milliseconds (the report rounds to whole milliseconds), over the 270 rows of the three repeats that made a generation call. | 0 | results/data/m3-test-final.md |
+| Latency on test, retrieve stage, p50 and p95 in milliseconds (18 and 279), pooled over all 288 rows of the three repeats. | \| retrieve \| 18 \| 279 \| | results/M3-answers.md |
+| Latency on test, version stage (date extraction), p50 and p95 in milliseconds (0 and 428), pooled over all 288 rows; the p50 is 0 because most rows run no date extraction. | \| version (date extraction; pooled over all 288 rows, most of which run none, hence p50 0) \| 0 \| 428 \| | results/M3-answers.md |
+| Latency on test, generate stage (all attempts of a request), p50 and p95 in milliseconds (2148 and 5122), over the 270 rows of the three repeats that made a generation call. | \| generate \| 270 \| 2148 \| 5122 \| | results/data/m3-test-final.md |
+| Latency on test, validate stage, p50 and p95 in milliseconds (0 and 0; the report rounds to whole milliseconds), over the 270 rows of the three repeats that made a generation call. | \| validate \| 270 \| 0 \| 0 \| | results/data/m3-test-final.md |
 | Hardware of the M2 and M3 measurement runs, including the latency figures. | Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2 | results/M3-answers.md |
 | Prompt iteration on dev: kind accuracy rose from prompt p1 to p4. | (p1 21/32 to p4 25/32 kind accuracy) | results/M3-answers.md |
 | Generation model choice on dev: `gemma4:12b` (prompt p4, `K_CONTEXT` 5). | Kind accuracy: 27/32 (84.4%) [68.2%, 93.1%] | results/data/m3-dev-p4-k5.md |

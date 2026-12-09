@@ -15,12 +15,18 @@ def claims_part(path: Path) -> str:
     return text.split(NOT_CLAIMED)[0]
 
 
+def row_cells(line: str) -> list[str]:
+    """Cells of a Markdown table row; an escaped `\\|` is a literal pipe inside a cell."""
+    inner = line.strip().removeprefix("|").removesuffix("|")
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", inner)]
+
+
 def claim_rows(path: Path) -> list[tuple[str, str, str]]:
     """Parse the claims table of `path` into (claim, value, source) tuples."""
     table: list[list[str]] = []
     for line in claims_part(path).splitlines():
         if line.startswith("|"):
-            table.append([c.strip() for c in line.strip().strip("|").split("|")])
+            table.append(row_cells(line))
         elif table:
             break
     assert table, "no table found"

@@ -148,9 +148,10 @@ come on top; their sizes were not measured.
 ```
 
 PowerShell: `./scripts/reproduce.ps1 stub` and `./scripts/reproduce.ps1 live`. Both scripts
-run from the repository root, set the published configuration explicitly, recreate the
-stack, ingest, and in live mode run the dev evaluations on the host and print both summary
-tables. They never touch the test split. On the owner's machine, a clean clone without a
+run from the repository root, recreate the stack and ingest. In live mode they set the
+published configuration explicitly, run the dev evaluations on the host and print both
+summary tables; in stub mode they set the stub settings (`K_CONTEXT=400`,
+`CANDIDATE_DEPTH=400`, BM25 retrieval) and run the smoke check. They never touch the test split. On the owner's machine, a clean clone without a
 `.env` file took 50 s in stub mode and 188 s in live mode, with images and models already
 present ([M5 results](docs/results/M5-reproduction.md)).
 
@@ -292,15 +293,15 @@ model text.
 
 ## Evaluation
 
-**Method.** Two question sets were written before any retrieval code existed: a dev set
-of 32 questions for every choice of prompt, parameter and model, and a test set of 96
+**Method.** Two question sets were written and frozen in M1, before any retrieval results
+existed or any tuning was done: a dev set of 32 questions for every choice of prompt, parameter and model, and a test set of 96
 questions for the published numbers. Both split evenly over the two collections and four
 families: direct questions, everyday wording, ambiguity of meaning or date, and limits
 (personal records and questions the documents do not answer). The test set is frozen by
 its SHA-256 hash in [eval/MANIFEST.json](eval/MANIFEST.json). A test-set run needs
 `--final`, refuses a changed set or corpus and a dirty working tree, and adds a line to
-[eval/TEST_RUNS.md](eval/TEST_RUNS.md). Every count is shown with its Wilson interval in
-square brackets; the sets are small and most intervals overlap. One disclosure: M2 changed
+[eval/TEST_RUNS.md](eval/TEST_RUNS.md). Rates carry their Wilson interval in square brackets
+where the results file gives one; the sets are small and most intervals overlap. One disclosure: M2 changed
 its configuration after a defect fix, at a point when earlier test-set runs had already
 been seen; the new choice rests on dev numbers only, and
 [M2 results](docs/results/M2-retrieval.md) states this under "What did not go as
@@ -327,12 +328,12 @@ hybrid alone 3, and 71 were the same (dense vs hybrid: 10 / 3 / 71).
 Published configuration, final test run, three repeats; the counts use the first repeat
 ([report](docs/results/data/m3-test-final.md)).
 
-| Metric | Test, repeat 1 |
+| Metric | Test (repeat 1 unless the row says otherwise) |
 |---|---|
 | Kind accuracy | 66/96 (68.8%) [58.9%, 77.1%] |
-| Kind accuracy in each repeat | r1 66/96, r2 68/96, r3 67/96 |
+| Kind accuracy in each of the three repeats | r1 66/96, r2 68/96, r3 67/96 |
 | Kind accuracy, ambiguous family | 12/24 |
-| Kind accuracy, questions tagged versioned | 6/12 (4/4 on dev) |
+| Kind accuracy, questions tagged versioned (and on dev) | 6/12 (4/4 on dev) |
 | Citation hit (at least one gold clause cited) | 55/75 (73.3%) [62.4%, 82.0%] |
 | Citation precision (mean) | 0.879 |
 | `must_include` pass | 76/87 (87.4%) [78.8%, 92.8%] |
@@ -396,8 +397,8 @@ with the cause its results file gives:
   the bank promotion, whose clause `yan-hak/banka-promosyonu` ranks first in retrieval:
   across four live requests it returned `no_basis` twice and `answer` twice, never
   `clarify`. The stub asks, so the browser flow passes in stub mode and fails live
-  ([M4 results](docs/results/M4-ui.md)). The prompt was not tuned for it, because that
-  would change the published configuration.
+  ([M4 results](docs/results/M4-ui.md)). M4 records this as an evaluation finding for the
+  clarify behaviour of the prompt, not a UI defect.
 - **Hybrid below dense on test** (dense vs hybrid: 10 / 3 / 71). On dev they tie. Hybrid
   stays in the answer pipeline because the demo shows the three rankings side by side
   ([ADR 0002](docs/adr/0002-elasticsearch-and-app-side-fusion.md)).
@@ -407,9 +408,10 @@ with the cause its results file gives:
   about meaning that got a date question instead, because a versioned education clause
   ranked first.
 - **Questions tagged versioned, 6/12 (4/4 on dev).** Four of the six misses are fallbacks
-  with the right version among the passages: each answer needs a number the user wrote, or
-  arithmetic on one, and numeric grounding allows only four-digit years from the question.
-  The other two are retrieval misses. The weak part is the rule for numbers from the
+  with the right version among the passages. Each answer needs a number the user wrote, or
+  arithmetic on one, and numeric grounding allows only four-digit years from the question;
+  replays confirmed this for two of them, and M3 calls it likely for the other two. The
+  other two misses are retrieval misses. The weak part is the rule for numbers from the
   question, not version selection.
 - **Extractive fallback, 13/96 (13.5%) [8.1%, 21.8%].** Replayed fallbacks failed on the
   same violation twice: numbers the user wrote, a dollar amount with a `k` suffix that
@@ -490,8 +492,8 @@ in stub mode. [docs/testing.md](docs/testing.md) has the commands for each level
 
 ## Measurements
 
-Stage latency of the answer pipeline on the final test run, as the evaluation CLI ran it on
-the host, pooled over the three repeats, in milliseconds ([M3 results](docs/results/M3-answers.md),
+Stage latency of the answer pipeline on the final test run, as the evaluation CLI ran it,
+pooled over the three repeats, in milliseconds ([M3 results](docs/results/M3-answers.md),
 [report](docs/results/data/m3-test-final.md)).
 
 | Stage | p50 | p95 |
@@ -504,12 +506,13 @@ the host, pooled over the three repeats, in milliseconds ([M3 results](docs/resu
 
 The percentiles are taken per stage, so the stages do not add up to the total. Generate
 and validate cover only the requests that made a generation call. Most requests run no
-date extraction, hence the version p50 of 0. The API uses the same stage names: every
-`/api/ask` response returns `retrieve`, `version`, `generate`, `validate` and `total` in
-`timings_ms`.
+date extraction, hence the version p50 of 0. The API uses the same stage names in
+`timings_ms`: every `/api/ask` response has `retrieve`, `version` and `total`, plus
+`generate` and `validate` when a generation call was made (a date clarification returns
+before them).
 
-Hardware: Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2,
-with Ollama on the host. These are not capacity numbers: each figure is the time of one
+Hardware: Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2.
+These are not capacity numbers: each figure is the time of one
 request at a time on one machine, and no load test was run.
 
 ## Observability
@@ -519,7 +522,8 @@ The spans are `rag.ask` (the root) with the children `embed.query`, `retrieve.bm
 `retrieve.dense`, `fuse.rrf`, `version.extract_date`, `generate` and `validate`. Their
 attributes include the collection, the method, the kind, the fallback flag, the passage
 IDs, the model, token counts and the prompt version. `version.extract_date` appears only
-when a second version of a clause is among the candidates. The response carries the trace
+when a versioned clause ranks within the top `VERSION_TRIGGER_RANK` hits (2) and the
+request carries no date. The response carries the trace
 ID, and the demo footer shows it.
 
 To see traces, start the stack with the `obs` profile and point the API at the collector,
@@ -532,7 +536,7 @@ OTEL_ENDPOINT=http://lgtm:4318 LLM_BASE_URL=http://host.docker.internal:11434/v1
 
 The trace below is the question "İzinler nasıl birikiyor?" on the Clef collection. It has
 seven spans: `rag.ask`, `embed.query`, `retrieve.bm25`, `retrieve.dense`, `fuse.rrf`,
-`generate` and `validate`; no second version was among the candidates, so there is no
+`generate` and `validate`. The Clef collection has no versioned clauses, so there is no
 `version.extract_date`.
 
 ![A traced request in Grafana with seven spans](docs/img/trace-ask.png)
