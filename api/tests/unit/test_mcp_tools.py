@@ -12,7 +12,7 @@ from mcp import Client
 from handbook_rag.api.models import CLEF_BLOB_URL
 from handbook_rag.config import Settings
 from handbook_rag.corpus.store import CorpusStore
-from handbook_rag.llm.client import LlmUnavailable
+from handbook_rag.llm.client import LlmOutputError, LlmUnavailable
 from handbook_rag.mcp_server import (
     ToolInputError,
     configure,
@@ -114,6 +114,11 @@ async def test_clef_rows_link_to_the_english_original(
         (dict(collection_id="clef", query="x", top_n=50), "top_n must be between 1 and 10"),
         (dict(collection_id="clef", query="x", as_of="yarın"), "as_of must be YYYY-MM-DD"),
         (dict(collection_id="clef", query="x", as_of="20251231"), "as_of must be YYYY-MM-DD"),
+        (dict(collection_id="clef", query=""), "query must be between 1 and 500 characters"),
+        (
+            dict(collection_id="clef", query="x" * 501),
+            "query must be between 1 and 500 characters",
+        ),
         (
             dict(collection_id="clef", query="x", method="magic"),
             "method must be one of bm25, dense, hybrid",
@@ -169,6 +174,19 @@ async def test_embedding_endpoint_down_gives_a_readable_error(fake_search: FakeS
     fake_search.fail_with(LlmUnavailable("ConnectError calling http://localhost:11434/v1"))
     with pytest.raises(RuntimeError, match="search backend is not reachable"):
         await search_handbook("clef", "x")
+
+
+async def test_invalid_embedding_answer_gets_its_own_message(fake_search: FakeSearch) -> None:
+    fake_search.fail_with(LlmOutputError("no vector in the answer"))
+    with pytest.raises(RuntimeError, match="embedding endpoint returned an invalid answer") as err:
+        await search_handbook("clef", "x")
+    assert "search backend is not reachable" not in str(err.value)
+    assert "no vector in the answer" in str(err.value)
+
+
+async def test_a_query_of_500_characters_is_accepted(fake_search: FakeSearch) -> None:
+    await search_handbook("ornek-sirket", "x" * 500)
+    assert len(fake_search.calls) == 1
 
 
 async def test_tools_are_registered_with_the_plain_functions_schemas(
