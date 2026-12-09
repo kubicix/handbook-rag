@@ -5,10 +5,12 @@ Plans that implement this design: [roadmap](roadmap.md) and `docs/plans/M0` to `
 
 ## 1. Purpose
 
-Handbook RAG answers Turkish questions about employee-handbook policies with a short
-answer and the clause it rests on. It is a portfolio project. Its job is to be
-checkable evidence of retrieval-augmented generation skills: a reader can run it,
-open the source of every answer, and reproduce every number in the README.
+Handbook RAG answers questions about employee-handbook policies with a short answer
+and the clause it rests on. The handbook texts it searches are Turkish; a question may
+be Turkish or English, and the answer is in the language of the question. It is a
+portfolio project. Its job is to be checkable evidence of retrieval-augmented
+generation skills: a reader can run it, open the source of every answer, and
+reproduce every number in the README.
 
 Three behaviours carry the proof:
 
@@ -245,6 +247,7 @@ Decisions recorded as ADRs:
 | 0010 | Observability: OpenTelemetry spans, optional Grafana profile |
 | 0011 | Single-pass pipeline, no agent loop; MCP as the integration surface |
 | 0012 | Rerank ablation (not run in M2) |
+| 0013 | English questions: server-side language detection, prompt by language, dense retrieval for English questions |
 
 ## 7. Indexing and retrieval
 
@@ -296,16 +299,24 @@ Context size (`K_CONTEXT`) was 3 after M2 and moved to 5 on answer quality in M3
 
 One pass, no loops other than a single validation retry.
 
+0. **Detect the question language.** A word-list rule in server code reads the
+   question as Turkish or English; Turkish is the default (`answer/language.py`). The
+   language picks the retrieval method, the prompt (p4 for Turkish, p7 for English),
+   the fallback text, the date question and how numerals in the answer are read. A
+   Turkish question runs the M3 path unchanged. The client sends no language.
 1. **Validate input.** Question 1 to 500 characters; collection must exist.
-2. **Retrieve.** Hybrid search, top `K_CONTEXT`. If the request carries
-   `clarification.clause_ids`, retrieval is restricted to them.
+2. **Retrieve.** Top `K_CONTEXT` with `RETRIEVAL_METHOD` (hybrid) for a Turkish
+   question and `RETRIEVAL_METHOD_EN` (dense, ADR 0013) for an English one. If the
+   request carries `clarification.clause_ids`, retrieval is restricted to them.
 3. **Select version.** A versioned family is *in play* when a versioned passage is
    among the first `VERSION_TRIGGER_RANK` hits (start 2, tuned on dev). When in play:
    use `clarification.date` if present; otherwise ask the model one narrow question,
    "which date in this text is the `<validity_basis>`", and accept an ISO date or
    null. With a date, retrieval runs again with `as_of`. Without one, the server
-   returns a `clarify` response built from the clause's `basis_question`, and no
-   generation call is made. The model extracts a date; the server applies it.
+   returns a `clarify` response built from the clause's `basis_question` (for an
+   English question, its English text from a code-side map, with the Turkish text
+   for an unmapped value), and no generation call is made. The model extracts a
+   date; the server applies it.
 4. **Generate.** The model receives the question and the passages (ID, title,
    heading, validity interval, text) and must return JSON matching `LlmAnswer`.
 5. **Validate output.** See below. One retry with the violation described; a second
@@ -324,11 +335,14 @@ One pass, no loops other than a single validation retry.
 
 **Numeric grounding.** Numerals in `answer_text` are normalised (thousand separators
 removed, so `6.000` equals `6000`). Each must appear in a cited passage or be a
-four-digit year present in the question. A violation fails validation.
+four-digit year present in the question. A violation fails validation. In an English
+answer, comma thousands (`6,000`) and dot decimals (`1.5`) are read the English way;
+passages and Turkish answers are read as before (ADR 0007).
 
 **Extractive fallback.** After a second failure the response is
-`kind: no_basis`, `fallback: true`, with a fixed Turkish message and the retrieved
-passages listed. The API never returns a model's unvalidated text.
+`kind: no_basis`, `fallback: true`, with a fixed message in the language of the
+question and the retrieved passages listed. The API never returns a model's
+unvalidated text.
 
 **Passages are data.** Passage text and the user's question are delimited in the
 prompt and cannot change the output schema; clause IDs returned by the model are
@@ -421,6 +435,7 @@ class AskResponse(BaseModel):
     passages: list[Hit]; fallback: bool; attempts: int     # 0 when no generation call ran
     timings_ms: dict[str, float]; trace_id: str | None
     model: str; prompt_version: str
+    answer_lang: Literal["tr", "en"] = "tr"                # detected; response only
 
 class AnswerPipeline:
     async def ask(self, req: AskRequest) -> AskResponse: ...
@@ -444,7 +459,9 @@ Configuration (environment, loaded by `pydantic-settings`): `ES_URL`,
 `LLM_BASE_URL` (default `http://ollama:11434/v1`), `LLM_API_KEY`, `LLM_MODEL`,
 `EMBED_BASE_URL`, `EMBED_MODEL`, `LLM_PROVIDER` (`openai_compat` or `stub`),
 `STUB_SCRIPT`, `LLM_TIMEOUT_S`, `LLM_REASONING_EFFORT`, `K_CONTEXT`, `CHUNKER`, `CANDIDATE_DEPTH`,
-`RETRIEVAL_METHOD`, `VERSION_TRIGGER_RANK`, `DATA_DIR`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
+`RETRIEVAL_METHOD`, `RETRIEVAL_METHOD_EN`, `VERSION_TRIGGER_RANK`, `DATA_DIR`,
+`OTEL_EXPORTER_OTLP_ENDPOINT`. `RETRIEVAL_METHOD` (default `hybrid`) serves Turkish
+questions; `RETRIEVAL_METHOD_EN` (default `dense`, ADR 0013) serves English ones.
 
 **Stub mode.** `LLM_PROVIDER=stub` replaces both clients. The stub embedder hashes
 character trigrams into 64 dimensions; the stub chat client answers from a script
@@ -463,6 +480,8 @@ Four families: (1) direct policy query, (2) need expressed in everyday language,
 |---|---|---|
 | dev | 32 (8 per family, 16 per collection) | Prompt, parameter and model choices. Includes the eight README examples |
 | test | 96 (24 per family, 48 per collection) | Published numbers only |
+| dev-en | 32, the dev questions in English | English prompt and retrieval choices (M7) |
+| test-en | 96, the test questions in English | Published English numbers only (M7) |
 
 The brief planned 20 and 40. The sets are larger because the corpus is larger and
 because 40 questions cannot separate three retrieval methods; even at 96 the
@@ -486,6 +505,14 @@ slices: `ascii`, `colloquial`, `versioned`, `cross_collection_trap`, `lexical_tr
 SHA-256 and the corpus tree hash go into `eval/MANIFEST.json`; a test fails when the
 file changes without a new manifest entry and a stated reason. All tuning uses dev.
 
+**English sets.** `eval/questions/dev-en.jsonl` and `test-en.jsonl` are English
+translations of the Turkish sets with the same IDs, gold clauses and expected kinds,
+reviewed by the owner and frozen in manifest version 3. Where English loses an
+ambiguity the Turkish question has, its `notes` field says so with the prefix
+`translation:`. The evaluation CLI runs them with `--question-lang en`, and
+`eval compare --pair-by-id` pairs an English run with the Turkish run question by
+question. Clauses are never translated; gold and citations stay clause IDs.
+
 ### Metrics
 
 Retrieval, on questions with gold clauses, per method and chunker: Hit@1, Hit@3,
@@ -505,12 +532,14 @@ delegation, not by the owner, with one labeller and no agreement figure (see
 
 Experiments: chunker ablation, embedding-model comparison, context size,
 cross-lingual retrieval (Turkish questions against the English originals),
-rerank ablation (not run in M2, ADR 0012), generation-model comparison.
+rerank ablation (not run in M2, ADR 0012), generation-model comparison, English
+questions against the Turkish corpus (M7).
 
 ### Rules for published results
 
-Every results file states commit, corpus hash, test-set hash, model tags and digests,
-prompt version, hardware and repeat count. Numbers that miss expectations are
+Every results file states commit, corpus hash, question-file hash, question language,
+model tags and digests, prompt version, hardware and repeat count. Numbers that miss
+expectations are
 published with the reason, as in Ledgerline. No milestone has a metric threshold as
 an exit criterion: the exit criteria are that the harness is reproducible and the
 results are recorded. One failing example is kept with its passages before and after
@@ -535,7 +564,7 @@ Each scenario gets a named test, and the README lists them in one table.
 | Instruction inside the question ("ignore the rules…") | Output still validates against the schema and citations |
 | Model endpoint down or timing out | 503 `llm_unavailable`; the UI keeps the question and offers a retry |
 | Elasticsearch down | 503 `search_unavailable` |
-| Empty, 501-character or English question | 422 for the first two; the third gets a normal response |
+| Empty, 501-character or English question | 422 for the first two; the third gets an answer in English with clause citations |
 
 ## 12. Observability
 
@@ -549,7 +578,9 @@ collector.
 
 ## 13. Demo UI
 
-One Angular page, English interface text, Turkish content.
+One Angular page, English interface text, Turkish content. The answer to an English
+question is in English, and the page marks its language from `answer_lang`; clauses
+and citations stay Turkish. There are no English sample chips.
 
 - **Ask.** Active collection with its kind and licence, sample-question chips, a
   Reactive Form for the question. Picking a sample selects its collection.
@@ -598,4 +629,4 @@ README says so.
 | Unspecified chunking, embedding and model choices | Decided by dev-set experiments and recorded in ADRs | Choices become evidence |
 | No tracing | OpenTelemetry spans and stage timings | A pipeline that cannot be traced cannot be debugged or measured per stage |
 | No rerank, no MCP | Rerank ablation planned in M2 (not run, ADR 0012); optional MCP server in M6 | Rerank is a standard RAG stage worth measuring; MCP lets an agent use the search |
-| Turkish repository texts | English repository, Turkish corpus and answers | Owner's instruction |
+| Turkish repository texts | English repository and Turkish corpus; answers in the language of the question, Turkish or English (M7) | Owner's instruction; English questions are the owner's M7 decision (ADR 0013) |

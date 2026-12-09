@@ -63,6 +63,17 @@ here gives a confident wrong figure.
 The server keeps no session. After a date question the client sends the original question
 again with `clarification.date` set to the selection.
 
+### English questions
+
+English questions (M7, ADR 0013) use the same trigger and the same year check. The date the
+model is asked for is named in English when the code-side map knows the `validity_basis`
+("the expense date"), and the date question is the English map value of the clause's
+`basis_question` (for example "On what date was the expense made?"), with the Turkish text
+for an unmapped value. On the English test run, 2 of the 84 questions without the
+`versioned` tag got a date question in every repeat, `os-test-002` and `os-test-036`
+(`docs/results/M7-english.md`); on English dev, `os-dev-014` did, where the Turkish
+question did not.
+
 ## Consequences
 
 One extra model call only when a versioned family is near the top and no date was supplied.

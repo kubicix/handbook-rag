@@ -48,6 +48,14 @@
   `search_handbook` and `get_clause`. Tried from Claude Code: it called `search_handbook` and
   cited `egitim/2025/limit` ([results](results/M6-mcp.md)). ADR 0011 says how the server
   relates to the single-pass pipeline.
+- M7: English questions. The server detects the question language with a word-list rule
+  (default Turkish); English questions get prompt p7, dense retrieval over the Turkish index
+  (`RETRIEVAL_METHOD_EN`, owner decision D12), English fallback and date-question texts, and
+  English numeral readings, and the response carries `answer_lang`. The Turkish path is
+  unchanged (prompt p4, hybrid). English dev and test sets, translated by Claude and approved
+  by the owner (O9), are frozen in manifest version 3. English test kind accuracy 78/96;
+  faithfulness 85 of 96 supported, labelled by Claude on the owner's delegation (ADR 0013)
+  ([results](results/M7-english.md)).
 
 ## Deferred from M0
 

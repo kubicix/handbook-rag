@@ -38,6 +38,7 @@ or the exact title string of a Playwright `test('...')`.
 | Elasticsearch down | `test_search_down_is_503` | unit | [api/tests/unit/test_pipeline_errors.py](../api/tests/unit/test_pipeline_errors.py) |
 | Elasticsearch down | `test_unreachable_elasticsearch_is_503_search_unavailable` | integration | [api/tests/integration/test_slice.py](../api/tests/integration/test_slice.py) |
 | Empty, 501-character or English question | `test_input_limits` | integration | [api/tests/integration/test_ask.py](../api/tests/integration/test_ask.py) |
+| English question gets an English answer with clause citations | `test_english_question_gets_an_english_answer_with_clause_citations` | integration | [api/tests/integration/test_ask.py](../api/tests/integration/test_ask.py) |
 
 ## Test levels
 

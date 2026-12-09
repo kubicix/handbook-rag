@@ -11,7 +11,8 @@ which the model decides to search again, read more clauses or call tools?
 
 One pass. The pipeline retrieves once (twice when a date selects a clause version, ADR 0006),
 generates once, and retries generation at most once when validation fails (ADR 0007). The
-model never chooses what to retrieve.
+model never chooses what to retrieve. English questions (M7, ADR 0013) take the same single
+pass: a server rule picks the language before retrieval, with no extra model call.
 
 The MCP server (`handbook_rag.mcp_server`, milestone M6) is how an agent uses this project.
 It offers read-only search and clause tools, and the agent that calls them brings its own

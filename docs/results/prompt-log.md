@@ -44,11 +44,26 @@ and `clef-dev-007` and `clef-dev-009` get the right kind but still miss the gold
 ## English prompt (M7)
 
 English questions (`eval/questions/dev-en.jsonl`) use p7: p4 with only the output language
-changed (Task 3 of the M7 plan). The Turkish prompt stays p4. Same setup as above with
-`K_CONTEXT` 5; each row names its retrieval method. Results files are
-`docs/results/data/m7-dev-en-*.json` with a rendered `.md` beside each.
+changed (Task 3 of the M7 plan). The Turkish prompt stays p4, byte for byte, and a hash test
+pins it. Same setup as above with `K_CONTEXT` 5; each row names its retrieval method.
+Results files are `docs/results/data/m7-dev-en-*.json` with a rendered `.md` beside each.
+
+The rule is the one at the top of this page, run on English dev only. An English iteration
+would be p8, then p9 and so on (p5 and p6 are taken), and a rejected iteration keeps its
+number. A new version was to be written only if the English dev answers showed a failure
+about the English instructions: an answer not in English, a Turkish system or menu name
+translated, or clarify options not in English.
 
 | Version | Change | Retrieval | Kind | must_not_match | must_include | Kept |
 |---|---|---|---:|---:|---:|---|
 | p7 | p4 with English output; system, menu and document names kept as the passages write them | hybrid | 24/32 | 30/30 | 27/30 | baseline |
 | p7 | Same prompt; English questions retrieve with dense (D12) | dense | 25/32 | 29/29 | 28/29 | yes |
+
+The second row changes the retrieval method, not the prompt. Dense was chosen by the
+retrieval rule of decision D12 on English dev (dense vs hybrid at Hit@3: 5 / 1 / 22), not by
+these answer numbers, which differ by one question of kind accuracy, within run-to-run
+variation ([M7 results](M7-english.md)).
+
+Final English prompt: **p7**. No p8 was written: every English dev answer was in English,
+Turkish system and menu names were kept as the passages write them, and the clarify option
+labels were English, so no failure pointed at the English instructions.

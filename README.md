@@ -3,8 +3,10 @@
 [![CI](https://github.com/kubicix/handbook-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kubicix/handbook-rag/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/kubicix/handbook-rag/actions/workflows/codeql.yml/badge.svg)](https://github.com/kubicix/handbook-rag/actions/workflows/codeql.yml)
 
-Handbook RAG answers Turkish questions about employee-handbook policies with a short
-answer and the clause it rests on. It is a retrieval-augmented generation demo built on
+Handbook RAG answers questions about employee-handbook policies with a short answer and
+the clause it rests on. The handbook texts it searches are Turkish; a question may be
+Turkish or English, and the answer is in the language of the question. It is a
+retrieval-augmented generation demo built on
 FastAPI, Elasticsearch, a local Ollama model and an Angular page, with an evaluation
 harness whose numbers can be reproduced from the repository.
 
@@ -63,6 +65,7 @@ three passages; the clause the answer cites is marked in each column.
 | M4 Angular demo | Implemented and locally verified; 5 of 6 browser flows pass with the live model ([results](docs/results/M4-ui.md)) |
 | M5 Showcase | Implemented; the clean-clone run reproduced the M2 dev retrieval counts exactly and the M3 dev answer kind accuracy of 27/32 ([results](docs/results/M5-reproduction.md)); adds the failure-scenario table, claims sheet, README, CI and CodeQL; the demo video follows from the owner |
 | M6 MCP server | Implemented and tried from Claude Code: the client called `search_handbook` and cited `egitim/2025/limit` ([results](docs/results/M6-mcp.md)) |
+| M7 English questions | Implemented and measured on English dev and test: English questions get English answers with Turkish clause citations; English test kind accuracy 78/96, faithfulness 85/96 supported, labelled by Claude on the owner's delegation ([results](docs/results/M7-english.md)) |
 
 ## Quick start
 
@@ -192,6 +195,18 @@ missed was "Promosyon ne zaman?".
 | Promosyon ne zaman? (Örnek Şirket) | When is the "promosyon"? | `clarify`: promotion review (`kariyer/terfi`) or bank promotion (`yan-hak/banka-promosyonu`) | A word with two meanings. The stub asks; the live model usually answers about the bank promotion instead of asking (see [What missed](#what-missed)) |
 | Eğitimi Aralık 2025’te aldım, başvuruyu Ocak 2026’da yapacağım. Hangi limit geçerli? (Örnek Şirket) | I took the training in December 2025 and will apply in January 2026. Which limit applies? | Answer with the 2025 limit from `egitim/2025/limit`, or a date clarification | Version choice by the expense date, not the application date |
 
+Questions can also be asked in English; the answer is then in English, and the citations
+are the same Turkish clause IDs. There are no English chips: type the question and pick
+the collection. The questions below are in the English dev set; each got the behaviour
+shown in repeat 1 of the English dev run of the final configuration
+([m7-dev-en-final.md](docs/results/data/m7-dev-en-final.md)).
+
+| Question | Expected behaviour | What it tests |
+|---|---|---|
+| Where can I download my payslip? (Örnek Şirket) | English answer citing `bordro/erisim`; the portal path stays in Turkish ("Çalışan Portalı → Belgelerim → Bordrolar") | An English question over a Turkish clause; system and menu names are kept as written |
+| What's the policy for paid annual leave? (Clef) | English answer citing `vacation-sick/vacation` | The first Turkish sample, asked in English |
+| How many days of leave do I have left today? (Clef) | `personal_record`: no day count; the payroll system shows the balance (`vacation-sick/reporting`) | It does not invent personal data in English either |
+
 ## Architecture
 
 ```mermaid
@@ -233,6 +248,8 @@ flowchart LR
 Published configuration: `gemma4:12b` with thinking off, prompt p4, `bge-m3:567m`, hybrid
 retrieval over the `fixed` chunker (windows of 400 characters with 80 overlap that never
 cross a version boundary), candidate depth 20, `K_CONTEXT` 5, `VERSION_TRIGGER_RANK` 2.
+English questions use prompt p7 and dense retrieval over the same Turkish index
+(`RETRIEVAL_METHOD_EN`, [ADR 0013](docs/adr/0013-english-questions.md)).
 
 ## How an answer is produced
 
@@ -246,8 +263,8 @@ sequenceDiagram
     participant S as Search service
     participant M as Model endpoint
     C->>P: POST /api/ask
-    Note over P: Stage 1, validate input
-    P->>S: Stage 2, retrieve (hybrid, top K_CONTEXT)
+    Note over P: Stage 0, detect the language; stage 1, validate input
+    P->>S: Stage 2, retrieve (hybrid for Turkish, dense for English, top K_CONTEXT)
     S->>M: embed the question
     S-->>P: passages of the selected collection
     opt a versioned clause ranks near the top
@@ -305,6 +322,7 @@ model text.
 | [0010](docs/adr/0010-observability.md) | Observability |
 | [0011](docs/adr/0011-single-pass-no-agent.md) | Single pass, no agent loop |
 | [0012](docs/adr/0012-rerank-ablation.md) | Rerank ablation (not run) |
+| [0013](docs/adr/0013-english-questions.md) | English questions: server-side language detection, prompt by language, dense retrieval for English questions |
 
 ## Evaluation
 
@@ -401,6 +419,34 @@ chunker, so not like-for-like with the published configuration.
 BM25 finds almost nothing across languages. Dense retrieval carries the cross-lingual
 case, and fusing it with BM25 costs it little.
 
+### English questions
+
+The 96 test questions translated into English, against the Turkish index
+([M7 results](docs/results/M7-english.md)). English questions use prompt p7 and dense
+retrieval: on English dev, dense beat hybrid by more than the rule fixed before the run
+(dense vs hybrid: 5 / 1 / 22), and the owner chose dense for English questions. Final test
+runs, logged in [eval/TEST_RUNS.md](eval/TEST_RUNS.md); answer counts use the first of
+three repeats ([report](docs/results/data/m7-test-en-final.md)).
+
+| Metric | English test (repeat 1 unless the row says otherwise) |
+|---|---|
+| Retrieval Hit@3, dense | 78/84 (92.9%) [85.3%, 96.7%] |
+| Retrieval Hit@3, hybrid | 53/84 (63.1%) [52.4%, 72.6%] |
+| Retrieval Hit@3, bm25 | 12/84 (14.3%) [8.4%, 23.3%] |
+| Kind accuracy | 78/96 (81.2%) [72.3%, 87.8%] |
+| Kind accuracy in each of the three repeats | r1 78/96, r2 78/96, r3 78/96 |
+| Citation hit (at least one gold clause cited) | 60/72 (83.3%) [73.1%, 90.2%] |
+| `must_include` pass | 74/84 (88.1%) [79.5%, 93.4%] |
+| `must_not_match` pass | 83/84 (98.8%) [93.6%, 99.8%] |
+| Extractive fallback after two failed validations | 13/96 (13.5%) [8.1%, 21.8%] |
+| Faithfulness | 85 of 96 supported (88.5%, 80.6% to 93.5%), 9 partly, 2 unsupported |
+
+Read these beside the Turkish numbers with care: the English runs differ from the Turkish
+ones in prompt, retrieval method and question wording at once, so the higher English kind
+accuracy does not show that English questions are answered better, and on dev the order is
+reversed. The faithfulness labels were again set by Claude on the owner's delegation, with
+one labeller and no agreement figure.
+
 ### What missed
 
 On test, 30 of 96 questions got a kind outside their expected kinds;
@@ -443,6 +489,12 @@ with the cause its results file gives:
 - **Embedder on test: bge only 2, gemma only 2.** Dev separated the two embedders; test
   does not. `embeddinggemma:300m` was measured without the query and document prompts its
   model card recommends ([ADR 0005](docs/adr/0005-embedding-model.md)).
+- **English questions: 18 of 96 test questions missed their kind.** The causes include
+  fallbacks that were not replayed, ambiguous questions answered for one reading, two
+  retrieval misses and one needless date question; [M7 results](docs/results/M7-english.md)
+  lists each miss with its cause. Hybrid retrieval loses English questions against the
+  Turkish index (53/84 on test against 70/84 for the Turkish questions); English questions
+  use dense, chosen on dev before the test run.
 - **The Turkish stemmer** does not unify `izinlerim` and `izin`
   ([ADR 0002](docs/adr/0002-elasticsearch-and-app-side-fusion.md)); these sets do not
   isolate the effect.
@@ -500,6 +552,7 @@ exist.
 | Elasticsearch down | `test_search_down_is_503` | unit | [api/tests/unit/test_pipeline_errors.py](api/tests/unit/test_pipeline_errors.py) |
 | Elasticsearch down | `test_unreachable_elasticsearch_is_503_search_unavailable` | integration | [api/tests/integration/test_slice.py](api/tests/integration/test_slice.py) |
 | Empty, 501-character or English question | `test_input_limits` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
+| English question gets an English answer with clause citations | `test_english_question_gets_an_english_answer_with_clause_citations` | integration | [api/tests/integration/test_ask.py](api/tests/integration/test_ask.py) |
 
 Unit tests run without Docker; integration tests start a real Elasticsearch through
 testcontainers with the stub model; browser tests drive the page against the Compose stack
@@ -645,6 +698,11 @@ the project; the demo's own pipeline stays single-pass
   suffix ([ADR 0007](docs/adr/0007-answer-contract.md)).
 - **The live clarification on "Promosyon ne zaman?" does not happen** (see
   [What missed](#what-missed)).
+- **Language detection is a word-list rule.** It knows Turkish and English only. ASCII-typed
+  Turkish with English HR words can be read as English, and an English question such as
+  "Is remote work allowed?" as Turkish; the answer then comes in the other language with the
+  same citations. English answers over the English Clef originals were not measured
+  ([ADR 0013](docs/adr/0013-english-questions.md)).
 - **No authentication, no user accounts, no document upload, no streaming,** and no
   conversation memory beyond one clarification turn.
 - **One machine, one model family in the serving path.** No hosted or paid-API model was
@@ -665,7 +723,7 @@ people who own it.
 api/                 Python package handbook_rag (src/), tests (unit, integration, live), Dockerfile
 web/                 Angular workspace, Playwright tests (e2e/), nginx config, Dockerfile
 data/collections/    clef/ (en/, tr/, SOURCES.json, REVIEW.md), ornek-sirket/ (tr/, catalog.yaml)
-eval/                questions/dev.jsonl, questions/test.jsonl, MANIFEST.json, TEST_RUNS.md, rubric.md
+eval/                questions/ (dev, test and their English twins), MANIFEST.json, TEST_RUNS.md, rubric.md
 docs/                design.md, roadmap.md, plans/, adr/, results/, img/, testing.md, claims.md
 scripts/             smoke, reproduce and screenshot scripts (.sh and .ps1 twins)
 compose.yaml, compose.gpu.yaml, .env.example, .github/workflows/

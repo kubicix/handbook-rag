@@ -79,6 +79,40 @@ here; the README lists them under "What missed".
 | Every failure scenario of design section 11 is mapped to a named test, and a guard test fails when a named test does not exist. | maps every failure scenario of [design section 11](design.md) to the test | testing.md |
 | An MCP server exposes three read-only tools (list collections, search a collection, read a clause) over the same search service. | exposes three read-only tools | results/M6-mcp.md |
 | Tried from Claude Code, the client answered the 2025 training-limit question through the server: it called `search_handbook` and cited the expected clause. | `egitim/2025/limit`. Result: as expected. | results/M6-mcp.md |
+| The English question sets (32 dev, 96 test) are translations of the frozen Turkish sets, written by Claude, with the same IDs, gold clauses and expected kinds. | written by Claude, with the same IDs, | results/M7-english.md |
+| The owner read the English sets beside the Turkish ones and approved their freeze (O9, manifest version 3). | The owner read both sets side by side with the Turkish ones and approved the | results/M7-english.md |
+| Language detection on English dev and Turkish dev: every question is detected in its own language. | all 32 Turkish questions are detected as Turkish and all 32 English | results/M7-english.md |
+| Language detection on test, run once with the final detector before the English test runs: every question is detected in its own language. | 96 of 96 Turkish test questions were detected as Turkish and 96 of 96 | results/M7-english.md |
+| On Turkish dev, the M7 code returns the same kinds and checks as the M3 rehearsal (repeat 1, paired by question). | the returned kind and 0 differ in any check | results/M7-english.md |
+| English retrieval on English dev, dense, Hit@3 over 28 scored questions (Turkish index, `fixed` chunker). | 25/28 (89.3%) [72.8%, 96.3%] | results/data/m7-dev-en-retrieval.md |
+| English retrieval on English dev, hybrid, Hit@3 over 28 scored questions. | 21/28 (75.0%) [56.6%, 87.3%] | results/data/m7-dev-en-retrieval.md |
+| On English dev, dense beat hybrid by 4 net paired wins at Hit@3, so the retrieval rule fixed before the run (at least 3) fired, and the owner chose dense for English questions. | dense vs hybrid: 5 / 1 / 22 | results/data/m7-dev-en-retrieval.md |
+| English retrieval on test, dense, Hit@3 over 84 scored questions (Turkish index, `fixed` chunker). | 78/84 (92.9%) [85.3%, 96.7%] | results/data/m7-test-en-retrieval.md |
+| English retrieval on test, hybrid, Hit@3 over 84 scored questions. | 53/84 (63.1%) [52.4%, 72.6%] | results/data/m7-test-en-retrieval.md |
+| English retrieval on test, BM25, Hit@3 over 84 scored questions. | 12/84 (14.3%) [8.4%, 23.3%] | results/data/m7-test-en-retrieval.md |
+| On English test, dense beat hybrid at Hit@3, paired by question. | dense vs hybrid: 26 / 1 / 57 | results/data/m7-test-en-retrieval.md |
+| Dense retrieval on test, Turkish questions (M2) against English questions (M7), paired by question ID: not separated. | Hit@3 a: 77/84, b: 78/84 | results/data/m7-compare-retrieval.md |
+| Hybrid retrieval on test, Turkish questions (M2) against English questions (M7), paired by question ID: English is lower and separated. | Hit@3 a: 70/84, b: 53/84 | results/data/m7-compare-retrieval.md |
+| English answers on test (repeat 1, prompt p7, dense retrieval, `gemma4:12b`): kind accuracy. | Kind accuracy: 78/96 (81.2%) [72.3%, 87.8%] | results/data/m7-test-en-final.md |
+| English answers on test: kind accuracy in each of the three repeats at temperature 0. | Kind accuracy per repeat: r1 78/96, r2 78/96, r3 78/96 | results/data/m7-test-en-final.md |
+| English answers on test: the same kind in every repeat. | 95/96 (99.0%) [94.3%, 99.8%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): citation hit, at least one gold clause cited. | Citation hit: 60/72 (83.3%) [73.1%, 90.2%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): mean citation precision. | Citation precision (mean): 0.874 | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): `must_include` pass rate. | must_include pass: 74/84 (88.1%) [79.5%, 93.4%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): `must_not_match` pass rate. | must_not_match pass: 83/84 (98.8%) [93.6%, 99.8%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): clarify options cover the gold readings. | Clarify options pass: 9/11 (81.8%) [52.3%, 94.9%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): the follow-up after a clarification is answered correctly. | Follow-up pass: 5/7 (71.4%) [35.9%, 91.8%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): first-attempt validation pass rate. | First-attempt validation pass: 74/89 (83.1%) [74.0%, 89.5%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): fixed extractive fallback after two failed validations. | Fallback rate: 13/96 (13.5%) [8.1%, 21.8%] | results/data/m7-test-en-final.md |
+| English answers on test (repeat 1): 18 questions got a kind outside their expected kinds. | 18 of 96 questions got a kind outside their expected kinds | results/M7-english.md |
+| English faithfulness on test (repeat 1): supported, partly supported and unsupported counts. The labels were set by Claude on the owner's delegation, with one labeller and no agreement figure. | 85 of 96 supported (88.5%, 80.6% to 93.5%), 9 partly, 2 unsupported | results/M7-english.md |
+| The English faithfulness labels were set by Claude on the owner's delegation, not by the owner. | The labels were set by Claude (Opus 5.5) on the owner's delegation (decision D9) | results/M7-english.md |
+| The English and Turkish test kind accuracies (78/96 and 66/96) do not compare the two languages: the runs differ in prompt, retrieval method and question wording at once. | This is not a comparison of languages. | results/M7-english.md |
+| English answers on English dev, hybrid retrieval, prompt p7 (one repeat). | Kind accuracy: 24/32 (75.0%) [57.9%, 86.7%] | results/data/m7-dev-en-p7.md |
+| English answers on English dev, dense retrieval, prompt p7 (one repeat). | Kind accuracy: 25/32 (78.1%) [61.2%, 89.0%] | results/data/m7-dev-en-p7-dense.md |
+| English answers on English dev, final configuration, kind accuracy in each of the three repeats. | Kind accuracy per repeat: r1 25/32, r2 25/32, r3 25/32 | results/data/m7-dev-en-final.md |
+| The English prompt p7 needed no further version on English dev. | No p8 was needed. | results/M7-english.md |
+| On English test, two questions without the `versioned` tag got the server's date question in every repeat. | `os-test-002` and `os-test-036`, in all three repeats | results/M7-english.md |
 
 ## Not claimed
 
@@ -117,3 +151,13 @@ Added from the results:
   file states these counts.
 - A hosted or paid-API model run. The optional reference run (owner task O5) was not
   requested.
+- English answers over the English Clef originals. English questions retrieve from the
+  Turkish index only; the M2 cross-lingual run is the only measurement across indexes.
+- A translation of the corpus. Clauses are never translated, and every citation of an
+  English answer is a Turkish clause ID.
+- That language detection works beyond Turkish and English. Any other language is treated as
+  Turkish, and the detector has known limits for mixed and very short questions
+  (`docs/results/M7-english.md`).
+- That English questions are answered better than Turkish ones. The English test kind
+  accuracy is higher, but the runs differ in prompt, retrieval method and question wording at
+  once, and on dev the order is reversed.
