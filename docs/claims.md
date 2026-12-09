@@ -78,7 +78,7 @@ here; the README lists them under "What missed".
 | In live mode one browser flow failed: the clarify sample "Promosyon ne zaman?" was read as the bank promotion and did not get a clarification in any of four live requests. | it returned `no_basis` twice and `answer` twice | results/M4-ui.md |
 | Every failure scenario of design section 11 is mapped to a named test, and a guard test fails when a named test does not exist. | maps every failure scenario of [design section 11](design.md) to the test | testing.md |
 | An MCP server exposes three read-only tools (list collections, search a collection, read a clause) over the same search service. | exposes three read-only tools | results/M6-mcp.md |
-| Tried from Claude Code, the server answered the 2025 training-limit question: the client called `search_handbook` and cited the expected clause. | `egitim/2025/limit`. Result: as expected. | results/M6-mcp.md |
+| Tried from Claude Code, the client answered the 2025 training-limit question through the server: it called `search_handbook` and cited the expected clause. | `egitim/2025/limit`. Result: as expected. | results/M6-mcp.md |
 
 ## Not claimed
 

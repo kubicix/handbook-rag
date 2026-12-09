@@ -85,10 +85,13 @@ The 6.000 TL figure and the quoted sentence match the clause text in
 headless run (`claude -p ... --output-format stream-json`). This is one request on one
 machine, not a measurement.
 
-A second, interactive Claude Code session in Windows Terminal with the same configuration and
-question (the owner confirmed the folder trust prompt) called `handbook-rag` twice and answered
-6.000 TL per year, citing `egitim/2025/limit`; its wording differed from the headless
-transcript above because each run is a separate model call. No screenshot is published.
+Screenshot: [`docs/img/mcp-claude-code.png`](../img/mcp-claude-code.png), cropped to the
+conversation. It comes from a separate, interactive Claude Code session in Windows Terminal,
+110 columns wide, with the same configuration and question (the owner confirmed the folder
+trust prompt). It shows "Called handbook-rag 2 times" and an answer of 6.000 TL per year that
+cites `egitim/2025/limit`. Its wording differs from the headless transcript above because each
+run is a separate model call; it also names the 2026 limit of 9.000 TL from `egitim/2026/limit`,
+which matches the clause text.
 
 ## What this shows and what it does not
 

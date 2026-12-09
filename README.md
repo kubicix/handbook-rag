@@ -623,10 +623,12 @@ To try it, start Elasticsearch and ingest as in [Live mode with Ollama on the ho
 copy [.mcp.json.example](.mcp.json.example) to `.mcp.json` and start Claude Code in the
 repository root. The server runs as `uv run --directory api --group mcp handbook-rag-mcp`.
 
+![Claude Code answers a question about the 2025 training limit through the MCP server and cites egitim/2025/limit](docs/img/mcp-claude-code.png)
+
 Asked "Örnek Şirket'te eğitim desteği üst sınırı 2025 için ne kadar? Kaynağı göster.",
 Claude Code called `list_collections` and then `search_handbook` with a date of its own
 choice, and answered 6.000 TL with the clause `egitim/2025/limit` as its source
-([M6 results](docs/results/M6-mcp.md), with the full transcript). This is how an agent uses
+([M6 results](docs/results/M6-mcp.md), with the calls and the answer). This is how an agent uses
 the project; the demo's own pipeline stays single-pass
 ([ADR 0011](docs/adr/0011-single-pass-no-agent.md)).
 
