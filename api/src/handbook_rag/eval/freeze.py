@@ -1,8 +1,10 @@
 """Pin the question sets and the corpus by hash.
 
 `eval/MANIFEST.json` is a JSON object `{"entries": [...]}`. Each entry is
-`{version, date, test_sha256, dev_sha256, corpus_tree_sha256, reason, approved_by}`.
-Versions start at 1 and grow by one. The last entry is the current freeze.
+`{version, date, test_sha256, dev_sha256, corpus_tree_sha256, reason, approved_by}`, plus
+`dev_en_sha256` and `test_en_sha256` for each English question file that existed at the
+freeze. Entries without the English keys stay valid. Versions start at 1 and grow by one.
+The last entry is the current freeze.
 """
 
 import hashlib
@@ -14,6 +16,9 @@ from typing import Any
 MANIFEST = "eval/MANIFEST.json"
 TEST = "eval/questions/test.jsonl"
 DEV = "eval/questions/dev.jsonl"
+DEV_EN = "eval/questions/dev-en.jsonl"
+TEST_EN = "eval/questions/test-en.jsonl"
+ENGLISH = (("dev_en_sha256", DEV_EN), ("test_en_sha256", TEST_EN))
 COLLECTIONS = "data/collections"
 
 
@@ -41,11 +46,16 @@ def corpus_tree_sha256(root: Path) -> str:
 
 
 def _hashes(repo: Path) -> dict[str, str]:
-    return {
+    """Hashes of the Turkish files and the corpus, and of each English file that exists."""
+    hashes = {
         "test_sha256": file_sha256(repo / TEST),
         "dev_sha256": file_sha256(repo / DEV),
         "corpus_tree_sha256": corpus_tree_sha256(repo / COLLECTIONS),
     }
+    for key, path in ENGLISH:
+        if (repo / path).is_file():
+            hashes[key] = file_sha256(repo / path)
+    return hashes
 
 
 def _entries(repo: Path) -> list[dict[str, Any]]:
@@ -76,7 +86,11 @@ def freeze(repo: Path, reason: str, approved_by: str) -> dict[str, Any]:
 
 
 def check_frozen(repo: Path) -> list[str]:
-    """Compare the current hashes with the last manifest entry; return one message per change."""
+    """Compare the current hashes with the last manifest entry; return one message per change.
+
+    An English file that exists but has no key in the last entry, and a key of the last entry
+    whose English file is gone, are reported too.
+    """
     if not (repo / MANIFEST).is_file():
         return [f"{MANIFEST} is missing"]
     entries = _entries(repo)
@@ -84,13 +98,20 @@ def check_frozen(repo: Path) -> list[str]:
         return [f"{MANIFEST} has no entries"]
     last = entries[-1]
     current = _hashes(repo)
+    version = last["version"]
     labels = (
         ("test_sha256", TEST),
         ("dev_sha256", DEV),
         ("corpus_tree_sha256", COLLECTIONS),
+        *ENGLISH,
     )
-    return [
-        f"{label} changed since manifest version {last['version']}"
-        for key, label in labels
-        if current[key] != last[key]
-    ]
+    errors = []
+    for key, label in labels:
+        if key in current and key in last:
+            if current[key] != last[key]:
+                errors.append(f"{label} changed since manifest version {version}")
+        elif key in current:
+            errors.append(f"{label} is not in manifest version {version}")
+        elif key in last:
+            errors.append(f"{label} is missing (manifest version {version} records it)")
+    return errors

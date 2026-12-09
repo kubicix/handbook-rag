@@ -244,6 +244,61 @@ def _sample_repeats(questions: list[Question], data_root: Path) -> list[str]:
     ]
 
 
+PINNED_FIELDS = (
+    "id",
+    "collection",
+    "family",
+    "tags",
+    "as_of",
+    "expected_kinds",
+    "gold_clause_ids",
+    "clarify_gold",
+)
+PINNED_FOLLOW_UP_FIELDS = ("clarification", "expected_kinds", "gold_clause_ids")
+
+
+def _pinned_errors(en: Question, tr: Question) -> list[str]:
+    errors = [
+        f"{field} differs from the Turkish question"
+        for field in PINNED_FIELDS
+        if getattr(en, field) != getattr(tr, field)
+    ]
+    if (en.follow_up is None) != (tr.follow_up is None):
+        errors.append("follow_up differs from the Turkish question")
+    elif en.follow_up is not None and tr.follow_up is not None:
+        errors.extend(
+            f"follow_up.{field} differs from the Turkish question"
+            for field in PINNED_FOLLOW_UP_FIELDS
+            if getattr(en.follow_up, field) != getattr(tr.follow_up, field)
+        )
+    if normalise(en.question) == normalise(tr.question):
+        errors.append("question is the Turkish text")
+    return errors
+
+
+def validate_translation(en: list[Question], tr: list[Question]) -> list[str]:
+    """Check that an English question file pairs with its Turkish file; return the problems.
+
+    The English file has the same IDs in the same order. Each English question equals its
+    Turkish twin in every field except `question`, `must_include`, `must_not_match`, `notes`
+    and the follow-up's `must_include` and `must_not_match`, and its text is not the Turkish
+    text. Language detection is not checked here.
+    """
+    en_ids = [q.id for q in en]
+    tr_ids = [q.id for q in tr]
+    errors = []
+    if en_ids != tr_ids:
+        differing = sorted(set(en_ids) ^ set(tr_ids)) or [
+            e for e, t in zip(en_ids, tr_ids, strict=False) if e != t
+        ]
+        errors.append(f"ids differ from the Turkish file: {', '.join(differing)}")
+    turkish = {q.id: q for q in tr}
+    for q in en:
+        if q.id in turkish:
+            errors.extend(f"{q.id}: {problem}" for problem in _pinned_errors(q, turkish[q.id]))
+    return errors
+
+
 def validate_questions(
     questions: list[Question],
     data_root: Path,

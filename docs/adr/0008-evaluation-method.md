@@ -27,11 +27,15 @@ retrieval methods. Even at 96 the intervals are wide, and they are published as 
 all tuning of prompts, parameters and models uses the dev set only. `eval/MANIFEST.json`
 holds a list of entries. Each entry records a version number, the date, the SHA-256 of
 `eval/questions/test.jsonl`, the SHA-256 of `eval/questions/dev.jsonl`, a tree hash of
-`data/collections/`, a reason and the name of the owner who approved the change. The
-tree hash is a SHA-256 over every file under `data/collections/`, taken in order of
+`data/collections/`, a reason and the name of the owner who approved the change. An entry
+made while the English question sets exist also records `dev_en_sha256` and
+`test_en_sha256`, the SHA-256 of `eval/questions/dev-en.jsonl` and
+`eval/questions/test-en.jsonl`; these two keys are optional, so older entries without them
+stay valid, and an English file that exists without a key in the last entry is reported as
+not frozen. The tree hash is a SHA-256 over every file under `data/collections/`, taken in order of
 relative POSIX path: the path in UTF-8, a NUL byte, the file's bytes, a NUL byte. Bytes are
 hashed as stored, so a change of line endings counts as a change. A change to the test
-set, the dev set or the corpus is allowed only with a new entry that has a reason and the
+set, the dev set, an English set or the corpus is allowed only with a new entry that has a reason and the
 owner's approval. The command `handbook-rag eval freeze` writes the entry, and
 `handbook-rag eval check-frozen` compares the files with the last entry and lists what
 changed.

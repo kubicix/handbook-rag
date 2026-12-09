@@ -6,6 +6,7 @@ import pytest
 
 from handbook_rag.cli import main
 from handbook_rag.eval.freeze import (
+    DEV_EN,
     check_frozen,
     corpus_tree_sha256,
     file_sha256,
@@ -138,6 +139,20 @@ def test_cli_freeze_then_check_frozen(tmp_repo: Path, capsys: pytest.CaptureFixt
     assert json.loads(capsys.readouterr().out)["version"] == 1
     assert main(["eval", "check-frozen", *repo]) == 0
     assert capsys.readouterr().out.strip() == "OK"
+
+
+def test_english_files_enter_the_manifest(tmp_repo: Path) -> None:
+    freeze(tmp_repo, reason="initial", approved_by="Owner")
+    assert check_frozen(tmp_repo) == []
+    (tmp_repo / DEV_EN).write_text('{"id": "d"}\n', encoding="utf-8")
+    assert check_frozen(tmp_repo) == [f"{DEV_EN} is not in manifest version 1"]
+    entry = freeze(tmp_repo, reason="add English dev", approved_by="Owner")
+    assert entry["dev_en_sha256"] == file_sha256(tmp_repo / DEV_EN)
+    assert "test_en_sha256" not in entry and check_frozen(tmp_repo) == []
+    (tmp_repo / DEV_EN).write_text('{"id": "e"}\n', encoding="utf-8")
+    assert check_frozen(tmp_repo) == [f"{DEV_EN} changed since manifest version 2"]
+    (tmp_repo / DEV_EN).unlink()
+    assert check_frozen(tmp_repo) == [f"{DEV_EN} is missing (manifest version 2 records it)"]
 
 
 def test_repository_is_frozen() -> None:
