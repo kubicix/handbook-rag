@@ -4,9 +4,10 @@
 # Usage: scripts/reproduce.ps1 [live|stub]   (default: live)
 #   live  needs Docker, uv and Ollama on the host with EMBED_MODEL and LLM_MODEL pulled (defaults
 #         bge-m3:567m and gemma4:12b). Writes eval/runs/reproduce-*.json and .md (git-ignored).
-#   stub  needs Docker only. Starts the stack with scripted answers and runs scripts/smoke.ps1.
+#   stub  needs Docker. Starts the stack with scripted answers and runs scripts/smoke.ps1.
 #         The evaluation CLI refuses stub mode (stub embeddings are trigram hashes, not meaning),
-#         so no table is produced; the script checks that the refusal happens.
+#         so no table is produced. If uv is on the host, the script checks that the refusal
+#         happens; without uv it skips that check.
 # Optional: $env:HANDBOOK_HARDWARE = "<machine description>" is recorded in the results files.
 # The test split and --final are never used.
 param([ValidateSet("live", "stub")][string]$Mode = "live")
@@ -122,13 +123,21 @@ try {
         & (Join-Path $PSScriptRoot "smoke.ps1") $BaseUrl
         if ($LASTEXITCODE -ne 0) { Stop-Reproduce "the smoke check failed" }
         Write-Host "== Checking that the evaluation CLI refuses stub mode"
-        Write-Host "+ uv run --project api handbook-rag eval retrieval --split dev --out $RetrievalJson"
-        $ErrorActionPreference = "Continue"
-        $refusal = & uv run --project api handbook-rag eval retrieval --split dev --out $RetrievalJson 2>&1
-        $code = $LASTEXITCODE
-        $ErrorActionPreference = "Stop"
-        $refusal | ForEach-Object { Write-Host "$_" }
-        if ($code -ne 2) { Stop-Reproduce "expected exit code 2 from eval retrieval in stub mode, got $code" }
+        if (Get-Command uv -ErrorAction SilentlyContinue) {
+            Write-Host "+ uv run --project api handbook-rag eval retrieval --split dev --out $RetrievalJson"
+            $ErrorActionPreference = "Continue"
+            $refusal = & uv run --project api handbook-rag eval retrieval --split dev --out $RetrievalJson 2>&1
+            $code = $LASTEXITCODE
+            $ErrorActionPreference = "Stop"
+            $refusalText = ($refusal | ForEach-Object { "$_" }) -join "`n"
+            Write-Host $refusalText
+            if ($code -ne 2) { Stop-Reproduce "expected exit code 2 from eval retrieval in stub mode, got $code" }
+            if (-not $refusalText.Contains("stub mode cannot measure")) {
+                Stop-Reproduce "eval retrieval exited with code 2 but did not print the stub-mode refusal"
+            }
+        } else {
+            Write-Host "skipped: uv not found"
+        }
         Write-Host "REPRODUCE OK (stub: stack, ingest and smoke passed; no evaluation tables in stub mode)"
         return
     }

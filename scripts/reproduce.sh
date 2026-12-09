@@ -5,9 +5,10 @@
 # Usage: scripts/reproduce.sh [live|stub]   (default: live)
 #   live  needs Docker, uv and Ollama on the host with EMBED_MODEL and LLM_MODEL pulled (defaults
 #         bge-m3:567m and gemma4:12b). Writes eval/runs/reproduce-*.json and .md (git-ignored).
-#   stub  needs Docker only. Starts the stack with scripted answers and runs scripts/smoke.sh.
+#   stub  needs Docker. Starts the stack with scripted answers and runs scripts/smoke.sh.
 #         The evaluation CLI refuses stub mode (stub embeddings are trigram hashes, not meaning),
-#         so no table is produced; the script checks that the refusal happens.
+#         so no table is produced. If uv is on the host, the script checks that the refusal
+#         happens; without uv it skips that check.
 # Optional: HANDBOOK_HARDWARE="<machine description>" is recorded in the results files.
 # The test split and --final are never used.
 set -euo pipefail
@@ -82,13 +83,21 @@ if [ "$MODE" = stub ]; then
   echo "== Smoke check against the stub stack (waits, ingests, checks ready, asks one question)"
   run bash scripts/smoke.sh "$BASE_URL"
   echo "== Checking that the evaluation CLI refuses stub mode"
-  set +e
-  echo "+ uv run --project api handbook-rag eval retrieval --split dev --out $RETRIEVAL_JSON"
-  refusal="$(uv run --project api handbook-rag eval retrieval --split dev --out "$RETRIEVAL_JSON" 2>&1)"
-  code=$?
-  set -e
-  echo "$refusal"
-  [ "$code" -eq 2 ] || fail "expected exit code 2 from eval retrieval in stub mode, got $code"
+  if command -v uv >/dev/null 2>&1; then
+    set +e
+    echo "+ uv run --project api handbook-rag eval retrieval --split dev --out $RETRIEVAL_JSON"
+    refusal="$(uv run --project api handbook-rag eval retrieval --split dev --out "$RETRIEVAL_JSON" 2>&1)"
+    code=$?
+    set -e
+    echo "$refusal"
+    [ "$code" -eq 2 ] || fail "expected exit code 2 from eval retrieval in stub mode, got $code"
+    case "$refusal" in
+      *"stub mode cannot measure"*) ;;
+      *) fail "eval retrieval exited with code 2 but did not print the stub-mode refusal" ;;
+    esac
+  else
+    echo "skipped: uv not found"
+  fi
   echo "REPRODUCE OK (stub: stack, ingest and smoke passed; no evaluation tables in stub mode)"
   exit 0
 fi

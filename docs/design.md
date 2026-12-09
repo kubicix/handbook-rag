@@ -498,8 +498,10 @@ clause cited) and citation precision, `must_include` and `must_not_match` pass r
 first-attempt validation pass rate (answers with `attempts == 1`), fallback rate, follow-up success for `clarify` cases,
 and stage latency p50 and p95. Three repeats at temperature 0 and seed 7 show
 run-to-run variation. Faithfulness ("does the cited text support the answer") is
-labelled by hand by the owner on every test answer of the final run, with a short
-rubric, as supported, partly supported or unsupported.
+labelled by hand on every test answer of the final run, with a short rubric, as
+supported, partly supported or unsupported. The labels were set by Claude on the owner's
+delegation, not by the owner, with one labeller and no agreement figure (see
+`docs/results/M3-answers.md`).
 
 Experiments: chunker ablation, embedding-model comparison, context size,
 cross-lingual retrieval (Turkish questions against the English originals),

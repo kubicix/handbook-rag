@@ -34,8 +34,8 @@
   Angular as claimed.
 - M5: clean-clone reproduction scripts with a stub and a live run that end in `REPRODUCE OK`;
   the dev retrieval counts matched M2 exactly and the dev answer kind accuracy matched M3 at
-  27/32 ([results](results/M5-reproduction.md)). Also the failure-scenario table, the claims
-  sheet, the README, the CI pipeline with caching, and CodeQL for Python and
+  27/32 ([results](results/M5-reproduction.md)). M5 also adds the failure-scenario table, the
+  claims sheet, the README, the CI pipeline with caching, and CodeQL for Python and
   JavaScript/TypeScript. The history scan (gitleaks and a text search) found nothing on
   2026-12-09. The demo video (O6) follows from the owner; `docs/publishing.md` lists the
   remaining owner steps. The Deferred-from-M2 item on duplicate `timings_ms` keys is
@@ -73,6 +73,9 @@
 - [M2 or later] `.gitattributes` rules have no test (a fresh clone with autocrlf reproduced the corpus hash on 2026-12-04).
 - [M5] README and claims must state that the six reviewed Clef translations were reviewed by Claude on the owner's delegation, not by the owner; `docs/design.md` §5.1 and `docs/plans/M5-showcase.md` still say "reviewed by the owner".
 - [M5] README and claims must state that the M3 faithfulness labels (O4) were set by Claude on the owner's delegation, with one labeller and no agreement figure.
+- Done in M5: both `[M5]` items above. The README and the claims sheet state that the Clef
+  translations and the M3 faithfulness labels were set by Claude on the owner's delegation,
+  and `docs/design.md` says the same.
 
 ## Deferred from M2
 
@@ -81,6 +84,8 @@
   `search(method="dense")` uses max(100, 5 × top_n); their dense lists can diverge once
   `CANDIDATE_DEPTH` is above 20.
 - Duplicate `timings_ms` keys must be resolved before M4.
+- Done in M5: the duplicate `timings_ms` keys are resolved. The keys are `retrieve`,
+  `version`, `generate`, `validate` and `total`, summed per name.
 - `restrict_clause_ids=[]` gives zero hits.
 - The index does not record the corpus hash it was built from.
 

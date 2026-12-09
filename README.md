@@ -68,8 +68,9 @@ three passages; the clause the answer cites is marked in each column.
 **Requirements.** Docker with Compose v2 (Docker Desktop on Windows). Bash
 (Git Bash on Windows) or PowerShell for the scripts. For live answers: Ollama on the host
 with `gemma4:12b` and `bge-m3:567m` pulled, or the Compose `ollama` profile; the
-measurements were taken on an NVIDIA GPU with 12 GB. For the live reproduction script:
-[uv](https://docs.astral.sh/uv/) on the host.
+measurements were taken on an NVIDIA GPU with 12 GB. For the reproduction script:
+[uv](https://docs.astral.sh/uv/) on the host in live mode; in stub mode uv is optional and
+only enables the check that the evaluation CLI refuses stub mode.
 
 ### Stub mode: no model, no GPU
 
@@ -77,6 +78,14 @@ measurements were taken on an NVIDIA GPU with 12 GB. For the live reproduction s
 LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 RETRIEVAL_METHOD=bm25 \
   docker compose --profile app up --build -d --wait
 ./scripts/smoke.sh
+```
+
+In PowerShell, set the variables first and use the script twin:
+
+```powershell
+$env:LLM_PROVIDER = "stub"; $env:K_CONTEXT = "400"; $env:CANDIDATE_DEPTH = "400"; $env:RETRIEVAL_METHOD = "bm25"
+docker compose --profile app up --build -d --wait
+./scripts/smoke.ps1
 ```
 
 This is the CI `compose` job. Stub mode replaces both model clients: the embedder hashes
@@ -143,15 +152,16 @@ come on top; their sizes were not measured.
 ### Reproduce the dev numbers
 
 ```bash
-./scripts/reproduce.sh stub    # Docker only: stack, ingest and smoke; no tables
-./scripts/reproduce.sh live    # Ollama on the host and uv: dev retrieval and answer tables
+./scripts/reproduce.sh stub    # Docker (uv optional): stack, ingest and smoke; no tables
+./scripts/reproduce.sh live    # Docker, Ollama on the host and uv: dev retrieval and answer tables
 ```
 
 PowerShell: `./scripts/reproduce.ps1 stub` and `./scripts/reproduce.ps1 live`. Both scripts
 run from the repository root, recreate the stack and ingest. In live mode they set the
 published configuration explicitly, run the dev evaluations on the host and print both
 summary tables; in stub mode they set the stub settings (`K_CONTEXT=400`,
-`CANDIDATE_DEPTH=400`, BM25 retrieval) and run the smoke check. They never touch the test split. On the owner's machine, a clean clone without a
+`CANDIDATE_DEPTH=400`, BM25 retrieval), run the smoke check and, if uv is on the host,
+check that the evaluation CLI refuses stub mode. They never touch the test split. On the owner's machine, a clean clone without a
 `.env` file took 50 s in stub mode and 188 s in live mode, with images and models already
 present ([M5 results](docs/results/M5-reproduction.md)).
 
@@ -532,6 +542,13 @@ then open Grafana at http://localhost:3000 (Explore, data source Tempo):
 ```bash
 OTEL_ENDPOINT=http://lgtm:4318 LLM_BASE_URL=http://host.docker.internal:11434/v1 \
   docker compose --profile app --profile obs up --build -d --wait
+```
+
+In PowerShell:
+
+```powershell
+$env:OTEL_ENDPOINT = "http://lgtm:4318"; $env:LLM_BASE_URL = "http://host.docker.internal:11434/v1"
+docker compose --profile app --profile obs up --build -d --wait
 ```
 
 The trace below is the question "İzinler nasıl birikiyor?" on the Clef collection. It has
