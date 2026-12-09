@@ -8,17 +8,17 @@ DOC = REPO / "docs" / "claims.md"
 NOT_CLAIMED = "## Not claimed"
 
 
-def claims_part() -> str:
-    """Return the part of docs/claims.md before the "Not claimed" heading."""
-    text = DOC.read_text(encoding="utf-8")
+def claims_part(path: Path) -> str:
+    """Return the part of a claims file before the "Not claimed" heading."""
+    text = path.read_text(encoding="utf-8")
     assert NOT_CLAIMED in text, f"{NOT_CLAIMED!r} heading missing"
     return text.split(NOT_CLAIMED)[0]
 
 
-def claim_rows() -> list[tuple[str, str, str]]:
-    """Parse the claims table into (claim, value, source) tuples."""
+def claim_rows(path: Path) -> list[tuple[str, str, str]]:
+    """Parse the claims table of `path` into (claim, value, source) tuples."""
     table: list[list[str]] = []
-    for line in claims_part().splitlines():
+    for line in claims_part(path).splitlines():
         if line.startswith("|"):
             table.append([c.strip() for c in line.strip().strip("|").split("|")])
         elif table:
@@ -33,7 +33,7 @@ def claim_rows() -> list[tuple[str, str, str]]:
 
 
 def test_every_claimed_value_occurs_in_its_source():
-    for claim, value, source in claim_rows():
+    for claim, value, source in claim_rows(DOC):
         assert claim, f"empty claim for value {value!r}"
         assert value, f"{claim}: empty value"
         path = REPO / "docs" / source
@@ -43,4 +43,4 @@ def test_every_claimed_value_occurs_in_its_source():
 
 
 def test_claims_never_say_production():
-    assert not re.search(r"\bproduction\b", claims_part(), re.I)
+    assert not re.search(r"\bproduction\b", DOC.read_text(encoding="utf-8"), re.I)

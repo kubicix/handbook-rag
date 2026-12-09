@@ -23,7 +23,7 @@ here; the README lists them under "What missed".
 | The dev question set has 32 questions. | `eval/questions/dev.jsonl` (32 questions) | results/M1-corpus.md |
 | The test question set has 96 questions. | `eval/questions/test.jsonl` (96 questions) | results/M1-corpus.md |
 | The question sets were written by Claude with Claude reviewers, then read and approved by the owner (O3). | The owner read them (O3). | results/M1-corpus.md |
-| The test set is frozen by its SHA-256 hash in `eval/MANIFEST.json` (version 2), before any retrieval code was tuned. | db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6 | results/M1-corpus.md |
+| The test set is frozen by its SHA-256 hash in `eval/MANIFEST.json` (version 2); it was frozen in M1, before any retrieval results existed. | db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6 | results/M1-corpus.md |
 | Retrieval on test, BM25, Hit@3 over 84 scored questions (published configuration: `bge-m3:567m`, `fixed` chunker). | 63/84 (75.0%) [64.8%, 83.0%] | results/data/m2-test-bge-fixed.md |
 | Retrieval on test, dense, Hit@3 over 84 scored questions (published configuration). | 77/84 (91.7%) [83.8%, 95.9%] | results/data/m2-test-bge-fixed.md |
 | Retrieval on test, hybrid (RRF), Hit@3 over 84 scored questions (published configuration). | 70/84 (83.3%) [73.9%, 89.8%] | results/data/m2-test-bge-fixed.md |
@@ -35,7 +35,7 @@ here; the README lists them under "What missed".
 | Embedder choice on dev (`fixed`, hybrid Hit@3, paired): `bge-m3:567m` only 5, `embeddinggemma:300m` only 0, same 23, so `bge-m3:567m` was chosen. | 5 / 0 / 23 | results/M2-retrieval.md |
 | Candidate depth 20 against 10 on dev was not separated (paired hybrid Hit@3: 0 / 0 / 28). | 0 / 0 / 28 | results/M2-retrieval.md |
 | Candidate depth 20 against 50 on dev was not separated (paired hybrid Hit@3: 2 / 0 / 26). | 2 / 0 / 26 | results/M2-retrieval.md |
-| Chunker ablation on test (`clause` instead of `fixed`, `bge-m3:567m`, hybrid Hit@3 paired). | fixed only 3, clause only 0, same 81; net wins fixed +3. | results/M2-retrieval.md |
+| Chunker ablation on test (`clause` instead of `fixed`, `bge-m3:567m`, hybrid Hit@3 paired against the published configuration), run at commit `e96695e`, not at the published-configuration commit. | fixed only 3, clause only 0, same 81; net wins fixed +3. | results/M2-retrieval.md |
 | Embedder ablation on test (`embeddinggemma:300m` instead of `bge-m3:567m`, `fixed`, hybrid Hit@3 paired): not separated. | bge only 2, gemma only 2 | results/M2-retrieval.md |
 | On test, dense retrieval alone favours `bge-m3:567m` over `embeddinggemma:300m` at Hit@3. | Dense alone favours `bge-m3:567m` (Hit@3 77/84 against 70/84) | results/M2-retrieval.md |
 | Cross-lingual retrieval on test (40 Clef questions in Turkish against the English Clef index, `clause` chunker, so not like-for-like with the published configuration): dense Hit@3. | 33/40 (82.5%) [68.0%, 91.3%] | results/data/m2-test-xling.md |
@@ -51,14 +51,14 @@ here; the README lists them under "What missed".
 | Answers on test (repeat 1): the follow-up after a clarification is answered correctly. | Follow-up pass: 3/4 (75.0%) [30.1%, 95.4%] | results/data/m3-test-final.md |
 | Answers on test (repeat 1): first-attempt validation pass rate. | First-attempt validation pass: 77/90 (85.6%) [76.8%, 91.4%] | results/data/m3-test-final.md |
 | Answers on test (repeat 1): fixed extractive fallback after two failed validations. | Fallback rate: 13/96 (13.5%) [8.1%, 21.8%] | results/data/m3-test-final.md |
-| Answers on test (repeat 1): the ambiguous family is the weakest. | is the weakest family (12/24) | results/M3-answers.md |
-| Answers on test (repeat 1): versioned questions, with 4 of 4 on dev. | questions are 6/12 (4/4 on dev) | results/M3-answers.md |
+| Answers on test (repeat 1): kind accuracy for the ambiguous family, the weakest family. | is the weakest family (12/24) | results/M3-answers.md |
+| Answers on test (repeat 1): kind accuracy on questions tagged versioned, with 4 of 4 on dev. | questions are 6/12 (4/4 on dev) | results/M3-answers.md |
 | Faithfulness on test (repeat 1): supported, partly supported and unsupported counts. The labels were set by Claude on the owner's delegation, with one labeller and no agreement figure. | 84 of 96 supported (87.5%, 79.4% to 92.7%), 9 partly, 3 unsupported | results/M3-answers.md |
 | The faithfulness labels were set by Claude on the owner's delegation, not by the owner. | The labels were set by Claude (Opus 5.5) on the owner's delegation on 2026-12-09 | results/M3-answers.md |
 | The faithfulness labels have one labeller and therefore no agreement figure. | One labeller, no second rater | results/M3-answers.md |
 | Latency on test, total per request, p50 in milliseconds, pooled over all 288 rows of the three repeats. | 2130 | results/M3-answers.md |
 | Latency on test, total per request, p95 in milliseconds, pooled over all 288 rows of the three repeats. | 5411 | results/M3-answers.md |
-| Hardware of the latency measurements and of every published run. | Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2 | results/M3-answers.md |
+| Hardware of the M2 and M3 measurement runs, including the latency figures. | Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2 | results/M3-answers.md |
 | Prompt iteration on dev: kind accuracy rose from prompt p1 to p4. | (p1 21/32 to p4 25/32 kind accuracy) | results/M3-answers.md |
 | Generation model choice on dev: `gemma4:12b` (prompt p4, `K_CONTEXT` 5). | Kind accuracy: 27/32 (84.4%) [68.2%, 93.1%] | results/data/m3-dev-p4-k5.md |
 | Generation model choice on dev: `qwen3:14b` (prompt p4, `K_CONTEXT` 5), the rejected alternative. | Kind accuracy: 21/32 (65.6%) [48.3%, 79.6%] | results/data/m3-dev-p4-k5-qwen3.md |
@@ -76,7 +76,7 @@ here; the README lists them under "What missed".
 
 From design section 15:
 
-- Production use.
+- Use in a live service or by a real company.
 - Real users.
 - Enterprise data.
 - LangChain or agent frameworks.
