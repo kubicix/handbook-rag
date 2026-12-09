@@ -4,7 +4,8 @@ from datetime import date
 
 from pydantic import ValidationError
 
-from handbook_rag.answer.prompts import build_date_prompt
+from handbook_rag.answer.language import QuestionLang
+from handbook_rag.answer.prompts import BASIS_QUESTION_EN, build_date_prompt
 from handbook_rag.answer.schema import AskRequest, BasisDate, ClarificationPrompt
 from handbook_rag.llm.client import ChatClient, LlmOutputError
 from handbook_rag.retrieval.service import Hit
@@ -26,9 +27,11 @@ def family_in_play(hits: list[Hit], trigger_rank: int) -> Hit | None:
     return None
 
 
-async def extract_basis_date(chat: ChatClient, question: str, validity_basis: str) -> date | None:
+async def extract_basis_date(
+    chat: ChatClient, question: str, validity_basis: str, lang: QuestionLang = "tr"
+) -> date | None:
     """The date the question states, or None. A year the question does not contain is rejected."""
-    system, user = build_date_prompt(question, validity_basis)
+    system, user = build_date_prompt(question, validity_basis, lang)
     try:
         with stage("version.extract_date"):
             result = await chat.complete_json(
@@ -43,7 +46,11 @@ async def extract_basis_date(chat: ChatClient, question: str, validity_basis: st
 
 
 async def select_version(
-    chat: ChatClient, hits: list[Hit], req: AskRequest, trigger_rank: int
+    chat: ChatClient,
+    hits: list[Hit],
+    req: AskRequest,
+    trigger_rank: int,
+    lang: QuestionLang = "tr",
 ) -> VersionDecision:
     hit = family_in_play(hits, trigger_rank)
     if hit is None:
@@ -52,8 +59,11 @@ async def select_version(
         return VersionDecision(req.clarification.date, None, False)
     if hit.validity_basis is None or hit.basis_question is None:
         return VersionDecision(None, None, False)
-    found = await extract_basis_date(chat, req.question, hit.validity_basis)
+    found = await extract_basis_date(chat, req.question, hit.validity_basis, lang)
     if found is not None:
         return VersionDecision(found, None, True)
-    prompt = ClarificationPrompt(question=hit.basis_question, expects="date", options=[])
+    question = hit.basis_question
+    if lang == "en":
+        question = BASIS_QUESTION_EN.get(question, question)
+    prompt = ClarificationPrompt(question=question, expects="date", options=[])
     return VersionDecision(None, prompt, False)

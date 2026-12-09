@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from pydantic import ValidationError
 
+from handbook_rag.answer.language import QuestionLang
 from handbook_rag.answer.schema import LlmAnswer
 from handbook_rag.llm.client import ChatClient, ChatResult, LlmOutputError
 from handbook_rag.retrieval.service import Hit
@@ -10,6 +11,9 @@ from handbook_rag.telemetry import stage
 
 FALLBACK_TEXT = (
     "Bu soruya doğrulanmış bir cevap üretemedim. En yakın maddeler aşağıda listelenmiştir."
+)
+FALLBACK_TEXT_EN = (
+    "I could not produce a verified answer to this question. The closest clauses are listed below."
 )
 MAX_ATTEMPTS = 2
 _NUMERAL = re.compile(r"\d{1,3}(?:\.\d{3})+(?!\d)(?:,\d+)?|\d+(?:,\d+)?")
@@ -149,11 +153,13 @@ async def generate_validated(
     *,
     selection_made: bool = False,
     timings: dict[str, float] | None = None,
+    lang: QuestionLang = "tr",
 ) -> Generated:
     """Ask the model, validate, retry once with the violations, else fall back.
 
     With `timings`, the milliseconds of the model calls and of the validation are added to
     its `generate` and `validate` keys, summed over attempts; token counts are summed too.
+    `lang` picks the language of the fallback text.
     """
     violations: list[str] = []
     model = ""
@@ -173,5 +179,6 @@ async def generate_validated(
             return Generated(answer, False, attempt, model, violations, *tokens)
         violations += found
         current = _retry_user(user, found)
-    fallback = LlmAnswer(kind="no_basis", answer_text=FALLBACK_TEXT, citations=[])
+    text = FALLBACK_TEXT_EN if lang == "en" else FALLBACK_TEXT
+    fallback = LlmAnswer(kind="no_basis", answer_text=text, citations=[])
     return Generated(fallback, True, MAX_ATTEMPTS, model, violations, *tokens)

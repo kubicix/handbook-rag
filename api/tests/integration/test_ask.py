@@ -189,3 +189,13 @@ async def test_instruction_in_the_question_cannot_plant_a_number(client: AsyncCl
 )
 async def test_input_limits(client: AsyncClient, question: str, status: int) -> None:
     assert (await post(client, "clef", question)).status_code == status
+
+
+@pytest.mark.integration
+async def test_english_question_gets_an_english_answer_with_clause_citations(
+    client: AsyncClient,
+) -> None:
+    body = (await post(client, "clef", "How many vacation days do I get?")).json()
+    assert body["prompt_version"] == "p7" and body["kind"] == "answer"
+    assert body["answer_lang"] == "en" and body["citations"]
+    assert all("/" in c["clause_id"] for c in body["citations"])

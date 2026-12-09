@@ -7,7 +7,8 @@ from opentelemetry import trace
 from opentelemetry.trace import Span
 
 from handbook_rag.answer.expand import expand_to_clauses
-from handbook_rag.answer.prompts import PROMPT_VERSION, build_answer_prompt
+from handbook_rag.answer.language import QuestionLang, detect_question_language
+from handbook_rag.answer.prompts import PROMPTS, build_answer_prompt
 from handbook_rag.answer.schema import (
     AskRequest,
     AskResponse,
@@ -78,16 +79,18 @@ class AnswerPipeline:
 
     async def _ask(self, req: AskRequest, timings: dict[str, float]) -> AskResponse:
         chosen = self._chosen_clause_ids(req)
+        lang = detect_question_language(req.question)
+        set_attributes(trace.get_current_span(), {"rag.question_lang": lang})
         hits = await self._retrieve(req, chosen, None, timings)
         with _timed(timings, "version"):
             decision = await select_version(
-                self._chat, hits, req, self._settings.version_trigger_rank
+                self._chat, hits, req, self._settings.version_trigger_rank, lang
             )
         if decision.clarify is not None:
-            return self._date_clarify(decision.clarify, hits, timings)
+            return self._date_clarify(decision.clarify, hits, timings, lang)
         if decision.as_of is not None:
             hits = await self._retrieve(req, chosen, decision.as_of, timings)
-        generated = await self._generate(req, hits, chosen, timings)
+        generated = await self._generate(req, hits, chosen, timings, lang)
         timings.setdefault("validate", 0.0)
         set_attributes(
             trace.get_current_span(),
@@ -97,7 +100,7 @@ class AnswerPipeline:
                 "rag.violations": generated.violations,
             },
         )
-        return self._respond(req.collection_id, generated, hits, timings)
+        return self._respond(req.collection_id, generated, hits, timings, lang)
 
     def _chosen_clause_ids(self, req: AskRequest) -> list[str] | None:
         """Stages 1 and 2: the collection exists and every selected clause belongs to it."""
@@ -136,10 +139,11 @@ class AnswerPipeline:
         hits: list[Hit],
         chosen: list[str] | None,
         timings: dict[str, float],
+        lang: QuestionLang,
     ) -> Generated:
         clauses = [self._store.clause(req.collection_id, c) for c in chosen or []]
         headings = [c.heading for c in clauses if c is not None]
-        system, user = build_answer_prompt(req.question, hits, chosen=headings or None)
+        system, user = build_answer_prompt(req.question, hits, chosen=headings or None, lang=lang)
         return await generate_validated(
             self._chat,
             system,
@@ -148,10 +152,15 @@ class AnswerPipeline:
             req.question,
             selection_made=_selection_made(req, chosen),
             timings=timings,
+            lang=lang,
         )
 
     def _date_clarify(
-        self, prompt: ClarificationPrompt, hits: list[Hit], timings: dict[str, float]
+        self,
+        prompt: ClarificationPrompt,
+        hits: list[Hit],
+        timings: dict[str, float],
+        lang: QuestionLang,
     ) -> AskResponse:
         return AskResponse(
             kind="clarify",
@@ -164,7 +173,8 @@ class AnswerPipeline:
             timings_ms=timings,
             trace_id=None,
             model=self._configured_model,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=PROMPTS[lang][0],
+            answer_lang=lang,
         )
 
     def _respond(
@@ -173,6 +183,7 @@ class AnswerPipeline:
         generated: Generated,
         hits: list[Hit],
         timings: dict[str, float],
+        lang: QuestionLang,
     ) -> AskResponse:
         answer = generated.answer
         return AskResponse(
@@ -186,7 +197,8 @@ class AnswerPipeline:
             timings_ms=timings,
             trace_id=None,
             model=generated.model or self._configured_model,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=PROMPTS[lang][0],
+            answer_lang=lang,
         )
 
     def _citations(self, collection_id: str, clause_ids: list[str]) -> list[Citation]:

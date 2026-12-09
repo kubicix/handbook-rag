@@ -75,6 +75,7 @@ async def test_one_ask_produces_one_trace_with_all_stages(exporter: InMemorySpan
     assert root.attributes["rag.kind"] == resp.kind
     assert root.attributes["rag.collection"] == "ornek-sirket"
     assert root.attributes["rag.prompt_version"] == PROMPT_VERSION
+    assert root.attributes["rag.question_lang"] == "tr"
     assert root.attributes["rag.fallback"] is False
     assert root.attributes["rag.attempts"] == 1
     assert root.attributes["rag.passage_ids"] == ("bordro/erisim",)

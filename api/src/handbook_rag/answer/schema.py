@@ -75,3 +75,4 @@ class AskResponse(BaseModel):
     trace_id: str | None
     model: str
     prompt_version: str
+    answer_lang: Literal["tr", "en"] = "tr"

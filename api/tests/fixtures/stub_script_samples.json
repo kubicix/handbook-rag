@@ -83,6 +83,15 @@
   },
   {
     "schema": "LlmAnswer",
+    "match": "<question>How many vacation days do I get?</question>",
+    "data": {
+      "kind": "answer",
+      "answer_text": "Clef gives 3 weeks (15 days) of paid vacation each year, on top of the holiday list.",
+      "citations": ["vacation-sick/vacation"]
+    }
+  },
+  {
+    "schema": "LlmAnswer",
     "match": "<question>İzinler nasıl birikiyor?</question>",
     "data": {
       "kind": "answer",
