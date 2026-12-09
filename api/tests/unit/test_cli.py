@@ -116,6 +116,22 @@ def test_english_questions_on_the_english_index_are_refused(
     assert "English questions run on the Turkish index only" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    "langs",
+    [
+        ["--lang", "en", "--index-lang", "tr"],
+        ["--lang", "en"],
+        ["--lang", "tr", "--index-lang", "en"],
+    ],
+)
+def test_english_questions_need_both_languages_turkish(
+    langs: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    argv = ["eval", "retrieval", "--split", "dev", "--question-lang", "en", *langs]
+    assert main([*argv, "--out", "x.json"]) == 2
+    assert "English questions run on the Turkish index only" in capsys.readouterr().err
+
+
 def test_question_lang_only_accepts_tr_and_en() -> None:
     with pytest.raises(SystemExit) as exit_:
         main(["eval", "answers", "--split", "dev", "--question-lang", "de", "--out", "x.json"])

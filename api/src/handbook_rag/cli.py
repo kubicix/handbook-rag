@@ -139,8 +139,9 @@ def _out_label(out: Path, repo: Path) -> str:
 
 def _split_refusal(args: argparse.Namespace) -> str | None:
     """Why the split/--final or the question/index language combination is refused, if it is."""
-    index_lang = getattr(args, "index_lang", None) or getattr(args, "lang", "tr")
-    if _question_lang(args) == "en" and index_lang == "en":
+    lang = getattr(args, "lang", "tr")
+    index_lang = getattr(args, "index_lang", None) or lang
+    if _question_lang(args) == "en" and (lang, index_lang) != ("tr", "tr"):
         return "English questions run on the Turkish index only"
     if args.split == "test" and not args.final:
         return "test split needs --final and a line in eval/TEST_RUNS.md"
