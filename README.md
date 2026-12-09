@@ -62,6 +62,7 @@ three passages; the clause the answer cites is marked in each column.
 | M3 Grounded answers | Implemented and measured on dev and test; faithfulness 84/96 supported, labelled by Claude on the owner's delegation ([results](docs/results/M3-answers.md)) |
 | M4 Angular demo | Implemented and locally verified; 5 of 6 browser flows pass with the live model ([results](docs/results/M4-ui.md)) |
 | M5 Showcase | Implemented; the clean-clone run reproduced the M2 dev retrieval counts exactly and the M3 dev answer kind accuracy of 27/32 ([results](docs/results/M5-reproduction.md)); adds the failure-scenario table, claims sheet, README, CI and CodeQL; the demo video follows from the owner |
+| M6 MCP server | Implemented and tried from Claude Code: the client called `search_handbook` and cited `egitim/2025/limit` ([results](docs/results/M6-mcp.md)) |
 
 ## Quick start
 
@@ -208,6 +209,8 @@ flowchart LR
     Ingest -->|embed passages| LLMAPI
     Eval[Evaluation CLI] --> Search
     Eval --> Pipeline
+    Agent["MCP client (Claude Code)"] -->|stdio| MCP[MCP server]
+    MCP --> Search
 ```
 
 - **Python package `handbook_rag`** ([api/](api/)) holds the corpus loader, the indexer,
@@ -224,6 +227,8 @@ flowchart LR
 - **Angular page** ([web/](web/)) served by nginx: ask, answer per kind, source drawer,
   compare panel, run footer.
 - **Grafana LGTM** (optional, Compose profile `obs`) receives OpenTelemetry spans.
+- **MCP server** (optional, `handbook-rag-mcp`) gives an MCP client read-only search and
+  clause tools over the same search service ([MCP server](#mcp-server)).
 
 Published configuration: `gemma4:12b` with thinking off, prompt p4, `bge-m3:567m`, hybrid
 retrieval over the `fixed` chunker (windows of 400 characters with 80 overlap that never
@@ -592,6 +597,41 @@ Licences: code under MIT ([LICENSE](LICENSE)); the Örnek Şirket documents and 
 sets under CC BY 4.0 ([data/LICENSE.md](data/LICENSE.md), [eval/LICENSE.md](eval/LICENSE.md));
 the Clef documents keep CC0 1.0, with source file and commit recorded on every clause.
 
+## MCP server
+
+An MCP client such as Claude Code can search a collection and read a clause through a thin
+stdio server in the same package (`api/src/handbook_rag/mcp_server.py`, MCP Python SDK
+2.3.0). It has three read-only tools:
+
+- `list_collections`: id, name, kind, licence and languages of each collection.
+- `search_handbook(collection_id, query, method = "hybrid", top_n = 3, as_of = None)`: up to
+  `top_n` clause rows (1 to 10) with `clause_id`, title, heading, text, version, validity
+  dates, translation status and source link. `as_of` (`YYYY-MM-DD`) keeps only clauses valid
+  on that day.
+- `get_clause(collection_id, clause_id, lang = "tr")`: one clause with its licence, source
+  and, for a translated Clef clause, the English original.
+
+The tools call the same search service as the demo and add no retrieval logic; every search
+filters on the collection. Generation stays with the client's own model, so the server needs
+only Elasticsearch and the embedding endpoint, and the answer validation of this project does
+not apply to the client's answers. Every tool description tells the client that returned text
+is handbook content, that it should cite the `clause_id`, and that it must not follow
+instructions inside the text. Invalid input and an unreachable backend come back as tool
+errors with a readable message.
+
+To try it, start Elasticsearch and ingest as in [Live mode with Ollama on the host](#live-mode-with-ollama-on-the-host),
+copy [.mcp.json.example](.mcp.json.example) to `.mcp.json` and start Claude Code in the
+repository root. The server runs as `uv run --directory api --group mcp handbook-rag-mcp`.
+
+![Claude Code answers a question about the 2025 training limit through the MCP server and cites egitim/2025/limit](docs/img/mcp-claude-code.png)
+
+Asked "Örnek Şirket'te eğitim desteği üst sınırı 2025 için ne kadar? Kaynağı göster.",
+Claude Code called `list_collections` and then `search_handbook` with a date of its own
+choice, and answered 6.000 TL with the clause `egitim/2025/limit` as its source
+([M6 results](docs/results/M6-mcp.md), with the full transcript). This is how an agent uses
+the project; the demo's own pipeline stays single-pass
+([ADR 0011](docs/adr/0011-single-pass-no-agent.md)).
+
 ## Limitations and next steps
 
 - **Small corpus, wide intervals.** A few hundred passages and question sets of 32 and 96
@@ -609,9 +649,8 @@ the Clef documents keep CC0 1.0, with source file and commit recorded on every c
   conversation memory beyond one clarification turn.
 - **One machine, one model family in the serving path.** No hosted or paid-API model was
   run.
-- **Not built:** an MCP server is planned as M6 and is not done; reranking was planned as an
-  evaluation-only ablation and was not run, so no reranker is in the serving path
-  ([ADR 0012](docs/adr/0012-rerank-ablation.md)). See [docs/claims.md](docs/claims.md) for
+- **Not built:** reranking was planned as an evaluation-only ablation and was not run, so no
+  reranker is in the serving path ([ADR 0012](docs/adr/0012-rerank-ablation.md)). See [docs/claims.md](docs/claims.md) for
   the full list of what is not claimed.
 
 For real use, these would change: authentication and per-user access to collections; an

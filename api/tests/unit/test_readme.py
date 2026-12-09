@@ -23,6 +23,7 @@ SECTIONS = [
     "Measurements",
     "Observability",
     "Data and licences",
+    "MCP server",
     "Limitations and next steps",
     "Repository layout",
     "Development notes",

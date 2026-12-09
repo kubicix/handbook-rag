@@ -43,6 +43,11 @@
   per name. The `[M5]` items deferred from M1 are done: the README and the claims sheet state
   that the Clef translations and the M3 faithfulness labels were set by Claude on the owner's
   delegation.
+- M6: a stdio MCP server (`handbook-rag-mcp`, MCP Python SDK 2.3.0 in the `mcp` dependency
+  group) with three read-only tools over the search service: `list_collections`,
+  `search_handbook` and `get_clause`. Tried from Claude Code: it called `search_handbook` and
+  cited `egitim/2025/limit` ([results](results/M6-mcp.md)). ADR 0011 says how the server
+  relates to the single-pass pipeline.
 
 ## Deferred from M0
 
