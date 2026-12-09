@@ -21,7 +21,10 @@ class Settings(BaseSettings):
     k_context: int = 5
     chunker: Literal["clause", "fixed"] = "fixed"
     candidate_depth: int = 20
+    # `retrieval_method` serves Turkish questions; `retrieval_method_en` serves questions
+    # detected as English (owner decision D12).
     retrieval_method: Literal["bm25", "dense", "hybrid"] = "hybrid"
+    retrieval_method_en: Literal["bm25", "dense", "hybrid"] = "dense"
     version_trigger_rank: int = 2
     data_dir: Path = Path("data/collections")
     otel_exporter_otlp_endpoint: str | None = None

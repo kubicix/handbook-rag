@@ -215,6 +215,7 @@ async def _answer_report(args: argparse.Namespace, repo: Path, settings: Setting
         await es.close()
     config = {
         "retrieval_method": settings.retrieval_method,
+        "retrieval_method_en": settings.retrieval_method_en,
         "k_context": settings.k_context,
         "candidate_depth": settings.candidate_depth,
         "chunker": settings.chunker,

@@ -83,6 +83,53 @@ async def test_turkish_question_is_unchanged(pipeline_with):
     assert resp.answer_lang == "tr"
 
 
+_ANSWER = {"kind": "answer", "answer_text": "Ok.", "citations": ["bordro/erisim"]}
+
+
+async def test_english_question_retrieves_with_dense_by_default(pipeline_with):
+    pipe, _ = pipeline_with([_ANSWER])
+    await pipe.ask(AskRequest(collection_id="ornek-sirket", question="Where can I get my payslip?"))
+    assert [c["method"] for c in pipe_search(pipe).calls] == ["dense"]
+
+
+async def test_turkish_question_retrieves_with_hybrid_by_default(pipeline_with):
+    pipe, _ = pipeline_with([_ANSWER])
+    await pipe.ask(
+        AskRequest(collection_id="ornek-sirket", question="Maaş bordromu nereden indirebilirim?")
+    )
+    assert [c["method"] for c in pipe_search(pipe).calls] == ["hybrid"]
+
+
+async def test_english_retrieval_method_is_configurable():
+    search = FakeSearch([hit("bordro/erisim")])
+    settings = Settings(
+        _env_file=None,
+        llm_provider="stub",
+        k_context=5,
+        data_dir=DATA,
+        retrieval_method_en="hybrid",
+    )
+    pipe = AnswerPipeline(search, FakeChat([_ANSWER]), CorpusStore(DATA), settings)  # type: ignore[arg-type]
+    await pipe.ask(AskRequest(collection_id="ornek-sirket", question="Where can I get my payslip?"))
+    assert [c["method"] for c in search.calls] == ["hybrid"]
+
+
+async def test_english_dated_question_keeps_dense_on_the_second_search(pipeline_with):
+    answer = {
+        "kind": "answer",
+        "answer_text": "The 2025 limit is 6,000 TL.",
+        "citations": ["egitim/2025/limit"],
+    }
+    pipe, _ = pipeline_with([{"date": "2025-12-31"}, answer], hits=[versioned_limit_hit])
+    await pipe.ask(
+        AskRequest(
+            collection_id="ornek-sirket",
+            question="I paid for a course on 31 December 2025. What is the limit?",
+        )
+    )
+    assert [c["method"] for c in pipe_search(pipe).calls] == ["dense", "dense"]
+
+
 async def test_english_fallback_text(pipeline_with):
     bad = {"kind": "answer", "answer_text": "It is 99,000.", "citations": ["bordro/erisim"]}
     pipe, _ = pipeline_with([bad, bad])

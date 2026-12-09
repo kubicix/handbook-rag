@@ -81,7 +81,7 @@ class AnswerPipeline:
         chosen = self._chosen_clause_ids(req)
         lang = detect_question_language(req.question)
         set_attributes(trace.get_current_span(), {"rag.question_lang": lang})
-        hits = await self._retrieve(req, chosen, None, timings)
+        hits = await self._retrieve(req, chosen, None, timings, lang)
         with _timed(timings, "version"):
             decision = await select_version(
                 self._chat, hits, req, self._settings.version_trigger_rank, lang
@@ -89,7 +89,7 @@ class AnswerPipeline:
         if decision.clarify is not None:
             return self._date_clarify(decision.clarify, hits, timings, lang)
         if decision.as_of is not None:
-            hits = await self._retrieve(req, chosen, decision.as_of, timings)
+            hits = await self._retrieve(req, chosen, decision.as_of, timings, lang)
         generated = await self._generate(req, hits, chosen, timings, lang)
         timings.setdefault("validate", 0.0)
         set_attributes(
@@ -120,12 +120,16 @@ class AnswerPipeline:
         chosen: list[str] | None,
         as_of: date | None,
         timings: dict[str, float],
+        lang: QuestionLang,
     ) -> list[Hit]:
+        method = (
+            self._settings.retrieval_method_en if lang == "en" else self._settings.retrieval_method
+        )
         with _timed(timings, "retrieve"):
             windows = await self._search.search(
                 collection_id=req.collection_id,
                 query=req.question,
-                method=self._settings.retrieval_method,
+                method=method,
                 top_n=self._settings.k_context,
                 as_of=as_of,
                 restrict_clause_ids=chosen,

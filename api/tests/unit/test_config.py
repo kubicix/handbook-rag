@@ -29,6 +29,13 @@ def test_retrieval_method_defaults_to_hybrid(monkeypatch: pytest.MonkeyPatch) ->
     assert Settings(_env_file=None).retrieval_method == "bm25"
 
 
+def test_retrieval_method_en_defaults_to_dense(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("RETRIEVAL_METHOD_EN", raising=False)
+    assert Settings(_env_file=None).retrieval_method_en == "dense"
+    monkeypatch.setenv("RETRIEVAL_METHOD_EN", "hybrid")
+    assert Settings(_env_file=None).retrieval_method_en == "hybrid"
+
+
 def test_env_override(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "stub")
     monkeypatch.setenv("K_CONTEXT", "8")
