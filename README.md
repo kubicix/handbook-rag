@@ -415,8 +415,8 @@ with the cause its results file gives:
   same violation twice: numbers the user wrote, a dollar amount with a `k` suffix that
   numeric grounding does not expand, one malformed clause ID, and one `no_basis` answer
   that cited a clause.
-- **Follow-up after a clarification, 3/4 (75.0%) [30.1%, 95.4%].** The test set has few
-  follow-ups, so the interval is wide.
+- **Follow-up after a clarification, 3/4 (75.0%) [30.1%, 95.4%].** The results file gives
+  no separate cause for the one miss; with so few follow-ups the interval is wide.
 - **`must_not_match`, 86/87.** A question about a performance bonus was answered with the
   referral bonus. The figure is in the cited clause, so validation accepted it: numeric
   grounding checks that a number is in the cited text, not that the text answers the
@@ -490,8 +490,8 @@ in stub mode. [docs/testing.md](docs/testing.md) has the commands for each level
 
 ## Measurements
 
-Stage latency of `POST /api/ask` on the final test run, pooled over the three repeats, in
-milliseconds ([M3 results](docs/results/M3-answers.md),
+Stage latency of the answer pipeline on the final test run, as the evaluation CLI ran it on
+the host, pooled over the three repeats, in milliseconds ([M3 results](docs/results/M3-answers.md),
 [report](docs/results/data/m3-test-final.md)).
 
 | Stage | p50 | p95 |
@@ -504,8 +504,9 @@ milliseconds ([M3 results](docs/results/M3-answers.md),
 
 The percentiles are taken per stage, so the stages do not add up to the total. Generate
 and validate cover only the requests that made a generation call. Most requests run no
-date extraction, hence the version p50 of 0. The same keys (`retrieve`, `version`,
-`generate`, `validate`, `total`) come back in `timings_ms` of every `/api/ask` response.
+date extraction, hence the version p50 of 0. The API uses the same stage names: every
+`/api/ask` response returns `retrieve`, `version`, `generate`, `validate` and `total` in
+`timings_ms`.
 
 Hardware: Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2,
 with Ollama on the host. These are not capacity numbers: each figure is the time of one
