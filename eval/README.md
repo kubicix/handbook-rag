@@ -22,8 +22,8 @@ eight sample questions of the two collections.
 
 `questions/dev-en.jsonl` (32 questions) and `questions/test-en.jsonl` (96 questions) hold
 English versions of the two Turkish sets. They measure English questions asked over the
-Turkish indexes. Their hashes are recorded in `eval/MANIFEST.json` as `dev_en_sha256` and
-`test_en_sha256`, and the same freeze rule applies to them.
+Turkish indexes. From manifest version 3 their hashes are recorded in `eval/MANIFEST.json`
+as `dev_en_sha256` and `test_en_sha256`, and the same freeze rule applies to them.
 
 **Pairing.** An English file has the same IDs in the same order as its Turkish file. Each
 English line equals its Turkish line in `id`, `collection`, `family`, `tags`, `as_of`,
@@ -39,18 +39,23 @@ English; colloquial questions stay colloquial, and no clause sentence is copied.
 an item of its own, because the scorer matches a purely numeric item by value. A Turkish
 item that joins a number and a unit ("18 iş günü", "12 hafta") becomes the numeral and the
 English unit as two items ("18" and "day", "12" and "week"); "iş günü" becomes "day",
-because English answers say "working days" and "business days" alike. Names of systems,
+because English answers say "working days" and "business days" alike. The split is looser
+than the Turkish phrase item: the unit item is a substring match, so "day" is also found in
+"today" or "Monday", and the numeral and the unit need not stand together. Names of systems,
 menus, screens, forms and documents stay in Turkish as the clause writes them
 ("Belgelerim", "Bordrolar", "Değerlendirmelerim"), because the English prompt tells the
 model to keep those names. Every other word is written in English ("manager", "founder",
 "probation").
 
 **`must_not_match`.** Every numeric pattern accepts both separators and is bounded on both
-sides, for example `(?<![\d.,])9[.,]?000(?![.,]?\d)`. Currency patterns cover `TL`, `TRY`
-and `lira`, and require a digit next to the code, so that the verb "try" does not match.
+sides, for example `(?<![\d.,])9[.,]?000(?!\d)(?![.,]\d{3}(?!\d))`, which still matches
+"9,000.00" and "9.000,00". Currency patterns cover `TL`, `TRY`, `₺`, "lira", "liras" and
+"Turkish lira", and require a digit next to the code, so that the verb "try" does not
+match.
 Day counts accept "days", "working days" and "business days". Patterns that catch an
 invented personal fact (a balance, a status, a score) are written for English sentence
-forms and do not fire on a sentence that only asks whether something happened.
+forms, including contractions ("it's been approved", "you've passed"), and do not fire on
+a sentence that only asks or cannot confirm whether something happened.
 
 **Ambiguity.** Gold clauses and expected kinds never change in translation, so English and
 Turkish runs pair by question ID. Where a Turkish ambiguity or lexical trap is weaker in
