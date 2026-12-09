@@ -1,0 +1,112 @@
+# Claims
+
+This page lists the statements this personal project can support, each with the value that
+backs it and the dated results file that holds that value. `Source` is a path relative to
+`docs/`, and `Value` is a string copied from that file, so the README quotes only numbers
+that are recorded there. A guard test,
+[api/tests/unit/test_docs_claims.py](../api/tests/unit/test_docs_claims.py), fails when a
+value does not occur in its source file or when a source file does not exist.
+
+Test-set numbers come from the final test runs logged in `eval/TEST_RUNS.md`; every other
+number is labelled dev. Answer metrics use repeat 1 of three (n = 96). Weak numbers are kept
+here; the README lists them under "What missed".
+
+| Claim | Value | Source |
+|---|---|---|
+| The Turkish corpus has 199 clauses: 38 in the fictional Örnek Şirket handbook and 161 in the Clef handbook. | 199 Turkish clauses (Örnek Şirket 38, Clef 161 | results/M2-retrieval.md |
+| Of the 161 Turkish Clef clauses, 123 come from machine translations. | 123 machine translations | results/M2-retrieval.md |
+| The English Clef originals have 150 clauses, used for the cross-lingual run. | 150 English Clef clauses | results/M2-retrieval.md |
+| The `fixed` chunker indexes the Turkish corpus as 346 passages. | `ingest` indexes 346 passages | results/M5-reproduction.md |
+| Six Clef translations form the reviewed set; Claude drafted and reviewed them, with the final fidelity review on the owner's delegation. | 6 reviewed-set translations were drafted by Claude | results/M1-corpus.md |
+| The owner did not read the six reviewed Clef translations himself. | The owner did not read these translations himself | results/M1-corpus.md |
+| Thirty Clef documents are machine translations and are labelled as machine translations, never as reviewed. | 30 Clef documents are machine translations and are labelled as such. | results/M1-corpus.md |
+| The dev question set has 32 questions. | `eval/questions/dev.jsonl` (32 questions) | results/M1-corpus.md |
+| The test question set has 96 questions. | `eval/questions/test.jsonl` (96 questions) | results/M1-corpus.md |
+| The question sets were written by Claude with Claude reviewers, then read and approved by the owner (O3). | The owner read them (O3). | results/M1-corpus.md |
+| The test set is frozen by its SHA-256 hash in `eval/MANIFEST.json` (version 2), before any retrieval code was tuned. | db34f5afae0e95e9b9db9bbd024d0de8d42ab1d9d28a82aa5203f33cc54615d6 | results/M1-corpus.md |
+| Retrieval on test, BM25, Hit@3 over 84 scored questions (published configuration: `bge-m3:567m`, `fixed` chunker). | 63/84 (75.0%) [64.8%, 83.0%] | results/data/m2-test-bge-fixed.md |
+| Retrieval on test, dense, Hit@3 over 84 scored questions (published configuration). | 77/84 (91.7%) [83.8%, 95.9%] | results/data/m2-test-bge-fixed.md |
+| Retrieval on test, hybrid (RRF), Hit@3 over 84 scored questions (published configuration). | 70/84 (83.3%) [73.9%, 89.8%] | results/data/m2-test-bge-fixed.md |
+| Retrieval on test, BM25, MRR@10 (published configuration). | 0.649 | results/data/m2-test-bge-fixed.md |
+| Retrieval on test, dense, MRR@10 (published configuration). | 0.853 | results/data/m2-test-bge-fixed.md |
+| Retrieval on test, hybrid, MRR@10 (published configuration). | 0.796 | results/data/m2-test-bge-fixed.md |
+| Hybrid did not beat dense on test: paired at Hit@3, dense alone found 10 questions, hybrid alone 3, and 71 were the same. | dense vs hybrid: 10 / 3 / 71 | results/M2-retrieval.md |
+| Chunker choice on dev (`bge-m3:567m`, hybrid Hit@3, paired): `clause` only 0, `fixed` only 3, same 25, so `fixed` was chosen. | 0 / 3 / 25 | results/M2-retrieval.md |
+| Embedder choice on dev (`fixed`, hybrid Hit@3, paired): `bge-m3:567m` only 5, `embeddinggemma:300m` only 0, same 23, so `bge-m3:567m` was chosen. | 5 / 0 / 23 | results/M2-retrieval.md |
+| Candidate depth 20 against 10 on dev was not separated (paired hybrid Hit@3: 0 / 0 / 28). | 0 / 0 / 28 | results/M2-retrieval.md |
+| Candidate depth 20 against 50 on dev was not separated (paired hybrid Hit@3: 2 / 0 / 26). | 2 / 0 / 26 | results/M2-retrieval.md |
+| Chunker ablation on test (`clause` instead of `fixed`, `bge-m3:567m`, hybrid Hit@3 paired). | fixed only 3, clause only 0, same 81; net wins fixed +3. | results/M2-retrieval.md |
+| Embedder ablation on test (`embeddinggemma:300m` instead of `bge-m3:567m`, `fixed`, hybrid Hit@3 paired): not separated. | bge only 2, gemma only 2 | results/M2-retrieval.md |
+| On test, dense retrieval alone favours `bge-m3:567m` over `embeddinggemma:300m` at Hit@3. | Dense alone favours `bge-m3:567m` (Hit@3 77/84 against 70/84) | results/M2-retrieval.md |
+| Cross-lingual retrieval on test (40 Clef questions in Turkish against the English Clef index, `clause` chunker, so not like-for-like with the published configuration): dense Hit@3. | 33/40 (82.5%) [68.0%, 91.3%] | results/data/m2-test-xling.md |
+| Cross-lingual retrieval on test: BM25 finds almost nothing across languages (Hit@3). | 0/40 (0.0%) [0.0%, 8.8%] | results/M2-retrieval.md |
+| Cross-lingual retrieval on test: fusing dense with BM25 costs little at Hit@3. | hybrid Hit@3 32/40 against dense 33/40 | results/M2-retrieval.md |
+| Answers on test (repeat 1, prompt p4, `gemma4:12b`): kind accuracy. | Kind accuracy: 66/96 (68.8%) [58.9%, 77.1%] | results/data/m3-test-final.md |
+| Answers on test: kind accuracy in each of the three repeats at temperature 0. | Kind accuracy per repeat: r1 66/96, r2 68/96, r3 67/96 | results/data/m3-test-final.md |
+| Answers on test (repeat 1): citation hit, at least one gold clause cited. | Citation hit: 55/75 (73.3%) [62.4%, 82.0%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): mean citation precision. | Citation precision (mean): 0.879 | results/data/m3-test-final.md |
+| Answers on test (repeat 1): `must_include` pass rate. | must_include pass: 76/87 (87.4%) [78.8%, 92.8%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): `must_not_match` pass rate. | must_not_match pass: 86/87 (98.9%) [93.8%, 99.8%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): clarify options cover the gold readings. | Clarify options pass: 5/8 (62.5%) [30.6%, 86.3%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): the follow-up after a clarification is answered correctly. | Follow-up pass: 3/4 (75.0%) [30.1%, 95.4%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): first-attempt validation pass rate. | First-attempt validation pass: 77/90 (85.6%) [76.8%, 91.4%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): fixed extractive fallback after two failed validations. | Fallback rate: 13/96 (13.5%) [8.1%, 21.8%] | results/data/m3-test-final.md |
+| Answers on test (repeat 1): the ambiguous family is the weakest. | is the weakest family (12/24) | results/M3-answers.md |
+| Answers on test (repeat 1): versioned questions, with 4 of 4 on dev. | questions are 6/12 (4/4 on dev) | results/M3-answers.md |
+| Faithfulness on test (repeat 1): supported, partly supported and unsupported counts. The labels were set by Claude on the owner's delegation, with one labeller and no agreement figure. | 84 of 96 supported (87.5%, 79.4% to 92.7%), 9 partly, 3 unsupported | results/M3-answers.md |
+| The faithfulness labels were set by Claude on the owner's delegation, not by the owner. | The labels were set by Claude (Opus 5.5) on the owner's delegation on 2026-12-09 | results/M3-answers.md |
+| The faithfulness labels have one labeller and therefore no agreement figure. | One labeller, no second rater | results/M3-answers.md |
+| Latency on test, total per request, p50 in milliseconds, pooled over all 288 rows of the three repeats. | 2130 | results/M3-answers.md |
+| Latency on test, total per request, p95 in milliseconds, pooled over all 288 rows of the three repeats. | 5411 | results/M3-answers.md |
+| Hardware of the latency measurements and of every published run. | Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2 | results/M3-answers.md |
+| Prompt iteration on dev: kind accuracy rose from prompt p1 to p4. | (p1 21/32 to p4 25/32 kind accuracy) | results/M3-answers.md |
+| Generation model choice on dev: `gemma4:12b` (prompt p4, `K_CONTEXT` 5). | Kind accuracy: 27/32 (84.4%) [68.2%, 93.1%] | results/data/m3-dev-p4-k5.md |
+| Generation model choice on dev: `qwen3:14b` (prompt p4, `K_CONTEXT` 5), the rejected alternative. | Kind accuracy: 21/32 (65.6%) [48.3%, 79.6%] | results/data/m3-dev-p4-k5-qwen3.md |
+| On dev, thinking off beat thinking on for `gemma4:12b`, in kind accuracy and in p95 latency. | thinking off beat thinking on (27/32 against 17/32, p95 3.7 s against 111.6 s) | results/M3-answers.md |
+| A clean clone without a `.env` file reproduced the recorded dev retrieval counts exactly. | Every count is identical. | results/M5-reproduction.md |
+| The same clean-clone run reproduced the recorded dev answer metrics; run-to-run variation was allowed and none showed. | variation was allowed here; none showed. | results/M5-reproduction.md |
+| The clean-clone reproduction needed no manual fix. | The run went through from a fresh clone without a `.env` file | results/M5-reproduction.md |
+| The live clean-clone reproduction on dev took 188 seconds on a warm machine that already held the images and models. | 188 s | results/M5-reproduction.md |
+| The Angular client has 76 unit tests in 8 files, all passing at M4. | 8 files, 76 tests passed | results/M4-ui.md |
+| The six Playwright browser flows pass in stub mode. | 6 passed (2.7s) | results/M4-ui.md |
+| In live mode one browser flow failed: the clarify sample "Promosyon ne zaman?" was read as the bank promotion and did not get a clarification in any of four live requests. | it returned `no_basis` twice and `answer` twice | results/M4-ui.md |
+| Every failure scenario of design section 11 is mapped to a named test, and a guard test fails when a named test does not exist. | maps every failure scenario of [design section 11](design.md) to the test | testing.md |
+
+## Not claimed
+
+From design section 15:
+
+- Production use.
+- Real users.
+- Enterprise data.
+- LangChain or agent frameworks.
+- Fine-tuning.
+- A hosted or cloud deployment.
+- Legal or HR accuracy.
+- Capacity or scalability. No load test was run, and the latency figures above are
+  single-request timings on one machine.
+- Machine-translated documents are never called reviewed.
+
+Added from the results:
+
+- An MCP server. It is planned for M6, which is not done.
+- Reranking. The rerank ablation was not run and no reranker is in the serving path
+  (ADR 0012).
+- That the six reviewed Clef translations were reviewed by the owner. They were reviewed by
+  Claude on the owner's delegation.
+- Faithfulness labels from the owner or from more than one rater, or any agreement figure.
+  The labels were set by Claude on the owner's delegation, with one labeller.
+- That the live demo asks for clarification on "Promosyon ne zaman?". With `gemma4:12b` and
+  prompt p4 it usually answers about the bank promotion or returns `no_basis` instead
+  (`docs/results/M4-ui.md`).
+- That hybrid retrieval beats dense retrieval. On test, dense had the higher Hit@3.
+- That `bge-m3:567m` beats `embeddinggemma:300m` for hybrid retrieval on test. The embedder
+  ablation gave no net wins; only dense retrieval alone favours `bge-m3:567m`.
+- That differences inside the 95% Wilson intervals are significant. The sets are small and
+  most intervals overlap.
+- That the Turkish stemmer handles inflected forms. It does not unify `izinlerim` and `izin`
+  (ADR 0002).
+- A count of the API's automated tests, of the failure scenarios or of the ADRs. No results
+  file states these counts.
+- A hosted or paid-API model run. The optional reference run (owner task O5) was not
+  requested.
