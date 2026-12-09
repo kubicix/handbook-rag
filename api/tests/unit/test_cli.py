@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from handbook_rag.cli import main
+from handbook_rag.cli import TEST_RUNS, _log_test_run, main
 from handbook_rag.config import Settings
 from handbook_rag.eval.answer_eval import AnswerReport
 from handbook_rag.eval.freeze import file_sha256
@@ -99,13 +99,23 @@ def test_old_results_files_load_as_turkish() -> None:
     assert report.info.question_lang == "tr"
 
 
-def test_every_published_results_file_still_loads_as_turkish() -> None:
+def test_every_published_results_file_loads_with_its_question_language() -> None:
     files = sorted(RESULTS.glob("*.json"))
     assert len(files) > 30
     for path in files:
         text = path.read_text(encoding="utf-8")
-        model = AnswerReport if json.loads(text).get("kind") == "answers" else RetrievalReport
-        assert model.model_validate_json(text).info.question_lang == "tr", path.name
+        raw = json.loads(text)
+        model = AnswerReport if raw.get("kind") == "answers" else RetrievalReport
+        stamped = raw["info"].get("question_lang", "tr")
+        assert model.model_validate_json(text).info.question_lang == stamped, path.name
+
+
+def test_an_english_test_run_is_logged_with_its_language(tmp_repo: Path) -> None:
+    stub = Settings(llm_provider="stub", data_dir=tmp_repo / "data/collections")
+    info = asyncio.run(collect_run_info(stub, "dev", repo=tmp_repo, question_lang="en"))
+    _log_test_run(tmp_repo, info, "answers", tmp_repo / "docs/results/data/x.json")
+    line = (tmp_repo / TEST_RUNS).read_text(encoding="utf-8")
+    assert line == f"| {info.date} | {info.commit} | answers (en) | docs/results/data/x.json |\n"
 
 
 def test_english_questions_on_the_english_index_are_refused(
