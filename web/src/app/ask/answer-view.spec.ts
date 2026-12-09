@@ -168,6 +168,18 @@ describe('AnswerView', () => {
     expect(q('citation')?.getAttribute('lang')).toBe('tr');
   });
 
+  it('marks an English answer with lang="en" and keeps citations Turkish', async () => {
+    await respond(
+      askResponse({
+        answer_lang: 'en',
+        answer_text: 'The cap is 6,000 TL.',
+        citations: [{ clause_id: 'egitim/2025/limit', doc_title: 'Eğitim', heading: 'Limit', version: null }],
+      }),
+    );
+    expect(q('answer-text')?.getAttribute('lang')).toBe('en');
+    expect(q('citation')?.getAttribute('lang')).toBe('tr');
+  });
+
   it('shows the stub badge when response.model is "stub"', async () => {
     await respond(askResponse({ model: 'stub' }));
     expect(q('stub-badge')).not.toBeNull();

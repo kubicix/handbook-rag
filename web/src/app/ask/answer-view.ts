@@ -42,7 +42,7 @@ const KIND_LABELS: Record<Kind, string> = {
             }
 
             @if (r.kind !== 'clarify') {
-              <p lang="tr" data-testid="answer-text">{{ r.answer_text }}</p>
+              <p [attr.lang]="r.answer_lang" data-testid="answer-text">{{ r.answer_text }}</p>
             }
 
             @if (r.citations.length > 0) {
@@ -58,7 +58,7 @@ const KIND_LABELS: Record<Kind, string> = {
             }
 
             @if (r.clarification; as clarification) {
-              <p lang="tr" data-testid="clarify-question">{{ clarification.question }}</p>
+              <p [attr.lang]="r.answer_lang" data-testid="clarify-question">{{ clarification.question }}</p>
               @if (clarification.expects === 'date') {
                 <input
                   type="date"
@@ -76,7 +76,7 @@ const KIND_LABELS: Record<Kind, string> = {
                 </button>
               } @else {
                 @for (o of clarification.options ?? []; track o.label) {
-                  <button type="button" lang="tr" data-testid="clarify-option" (click)="store.chooseOption(o)">
+                  <button type="button" [attr.lang]="r.answer_lang" data-testid="clarify-option" (click)="store.chooseOption(o)">
                     {{ o.label }}
                   </button>
                 }

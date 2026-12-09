@@ -50,6 +50,7 @@ export interface ClarificationPrompt {
 export interface AskResponse {
   kind: Kind;
   answer_text: string;
+  answer_lang: 'tr' | 'en';
   citations: Citation[];
   clarification: ClarificationPrompt | null;
   passages: Hit[];

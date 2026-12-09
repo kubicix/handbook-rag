@@ -5,6 +5,7 @@ export function askResponse(overrides: Partial<AskResponse> = {}): AskResponse {
   return {
     kind: 'answer',
     answer_text: '',
+    answer_lang: 'tr',
     citations: [],
     clarification: null,
     passages: [],
