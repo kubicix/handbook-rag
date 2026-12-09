@@ -40,3 +40,15 @@ and `clef-dev-007` and `clef-dev-009` get the right kind but still miss the gold
 | `K_CONTEXT` | 3 / 4 / 5 / 6 | 25 / 25 / 27 / 26 | 5 (not worse; the gap is within run-to-run variation, ADR 0006) |
 | Generation model (K 5) | `gemma4:12b` / `qwen3:14b` | 27 / 21 | `gemma4:12b` (ADR 0009) |
 | Thinking (K 5) | off / on | 27 / 17 | off (ADR 0009) |
+
+## English prompt (M7)
+
+English questions (`eval/questions/dev-en.jsonl`) use p7: p4 with only the output language
+changed (Task 3 of the M7 plan). The Turkish prompt stays p4. Same setup as above with
+`K_CONTEXT` 5; each row names its retrieval method. Results files are
+`docs/results/data/m7-dev-en-*.json` with a rendered `.md` beside each.
+
+| Version | Change | Retrieval | Kind | must_not_match | must_include | Kept |
+|---|---|---|---:|---:|---:|---|
+| p7 | p4 with English output; system, menu and document names kept as the passages write them | hybrid | 24/32 | 30/30 | 27/30 | baseline |
+| p7 | Same prompt; English questions retrieve with dense (D12) | dense | 25/32 | 29/29 | 28/29 | yes |

@@ -1,0 +1,1480 @@
+{
+  "kind": "answers",
+  "info": {
+    "date": "2026-12-09",
+    "commit": "0078ebeec01e7fdac8a2cf269d6f7b7241f67a42",
+    "dirty": false,
+    "corpus_sha256": "a315c6efff57a5a6cb52cd43fe5ea1ca8e5505d8cd2217b09587ad4599e2eb80",
+    "questions_sha256": "3c3cefdefd66775f3ce06710f82452bc230dcaf2e74904de9ae57ebcf58a2ff2",
+    "split": "dev",
+    "embed_model": "bge-m3:567m",
+    "embed_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "llm_model": "gemma4:12b",
+    "llm_digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "prompt_version": "p7",
+    "hardware": "Ryzen 5 7500F, 32 GB, RTX 4070 SUPER 12 GB, Windows 11, Docker Desktop WSL2",
+    "repeats": 1,
+    "question_lang": "en"
+  },
+  "config": {
+    "retrieval_method": "hybrid",
+    "retrieval_method_en": "dense",
+    "k_context": 5,
+    "candidate_depth": 20,
+    "chunker": "fixed",
+    "version_trigger_rank": 2,
+    "llm_reasoning_effort": "none",
+    "llm_timeout_s": 60.0,
+    "questions in split": 32
+  },
+  "rows": [
+    {
+      "question_id": "os-dev-001",
+      "question": "Where can I download my payslip?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "bordro/erisim"
+      ],
+      "timings_ms": {
+        "retrieve": 4231.33370000869,
+        "version": 0.007499998901039362,
+        "generate": 12672.652600012952,
+        "validate": 0.10959999053739011,
+        "total": 16904.745199979516
+      },
+      "answer_text": "You can access your payslip through the Çalışan Portalı → Belgelerim → Bordrolar path. The payslips are listed on this screen on a monthly basis.",
+      "passage_ids": [
+        "izin/bakiye",
+        "ise-baslangic/evraklar",
+        "bordro/erisim",
+        "bordro/itiraz",
+        "bordro/odeme-gunu",
+        "masraf/belgeler",
+        "masraf/onay-limitleri"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-002",
+      "question": "Why was money taken out of my salary this month?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "personal_record",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "bordro/itiraz"
+      ],
+      "timings_ms": {
+        "retrieve": 301.6969000163954,
+        "version": 0.007000024197623134,
+        "generate": 2482.700600026874,
+        "validate": 0.12229999992996454,
+        "total": 2784.752799983835
+      },
+      "answer_text": "The assistant cannot determine the specific reason for your personal deductions. To address an unexplained deduction, you can submit a \"Bordro inceleme\" request via the portal and select the relevant month.",
+      "passage_ids": [
+        "fazla-mesai/karsilik",
+        "bordro/erisim",
+        "bordro/itiraz",
+        "bordro/odeme-gunu",
+        "yemek/2026/gunluk-tutar",
+        "hastalik/ucret",
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-003",
+      "question": "When do we get the promotion?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "kariyer/terfi"
+      ],
+      "timings_ms": {
+        "retrieve": 39.2264999973122,
+        "version": 0.006699992809444666,
+        "generate": 2749.936300009722,
+        "validate": 0.10320000001229346,
+        "total": 2789.507200010121
+      },
+      "answer_text": "Promotion evaluations are conducted in April and October. To be considered, an employee must submit a request via the Çalışan Portalı → Kariyer → Terfi Talebi path by the end of the month preceding the evaluation period.",
+      "passage_ids": [
+        "yan-hak/banka-promosyonu",
+        "yan-hak/banka-degisikligi",
+        "referans/odeme-kosulu",
+        "referans/tutar",
+        "kariyer/terfi",
+        "kariyer/performans-gorusmesi",
+        "kariyer/ic-ilan"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-004",
+      "question": "I took the training in December 2025 and I'll apply in January 2026. Which limit applies?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned"
+      ],
+      "expected_kinds": [
+        "answer",
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.5,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "egitim/2025/limit",
+        "egitim/basvuru"
+      ],
+      "timings_ms": {
+        "retrieve": 182.45270001352765,
+        "version": 614.3348000186961,
+        "generate": 2510.7095999992453,
+        "validate": 0.13589998707175255,
+        "total": 3307.8877000079956
+      },
+      "answer_text": "The upper limit is determined by the date of the expenditure rather than the application date. Since your training expenditure occurred in December 2025, the 2025 annual limit of 6,000 TL applies.",
+      "passage_ids": [
+        "egitim/2025/limit",
+        "egitim/basvuru",
+        "izin/bildirim",
+        "izin/devir",
+        "izin/bakiye",
+        "ise-baslangic/deneme-suresi",
+        "ise-baslangic/evraklar",
+        "yemek/2025/gunluk-tutar"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-001",
+      "question": "What's the policy for paid annual leave?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/vacation"
+      ],
+      "timings_ms": {
+        "retrieve": 38.986100000329316,
+        "version": 0.0049000082071870565,
+        "generate": 3467.8449999773875,
+        "validate": 0.12179999612271786,
+        "total": 3507.1494999865536
+      },
+      "answer_text": "Clef provides 3 weeks (15 days) of paid annual leave each year, which accrues at a rate of 1.25 days for each month of work. Employees must plan their leave at least one week in advance, notify the rest of the team, and add it to the shared work calendar.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "holiday-list/p1",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual",
+        "continuing-education/speaker-support"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-002",
+      "question": "How does my leave accrue?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/vacation"
+      ],
+      "timings_ms": {
+        "retrieve": 23.568900011014193,
+        "version": 0.0052000104915350676,
+        "generate": 2888.2965000229888,
+        "validate": 0.10989999282173812,
+        "total": 2912.190000002738
+      },
+      "answer_text": "Paid annual leave accrues at a rate of 1.25 days for each month of work. In addition to the [Tatil Listesi], Clef provides 3 weeks (15 days) of paid annual leave each year.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual",
+        "holiday-list/p2",
+        "clef-offer-letter/p1-2",
+        "clef-offer-letter/p1-3",
+        "referral-bonuses/bonus"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-003",
+      "question": "I'll be on holiday for a whole month next month. When should I tell the team?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 22.472600016044453,
+        "version": 0.005099980626255274,
+        "generate": 2571.586100006243,
+        "validate": 0.18720002844929695,
+        "total": 2594.5138999959454
+      },
+      "answer_text": "I could not produce a verified answer to this question. The closest clauses are listed below.",
+      "passage_ids": [
+        "communication-and-transparency/p2-4",
+        "holiday-list/p2",
+        "onboarding/p6",
+        "working-remotely/extended-approval",
+        "working-remotely/extended-notice"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-004",
+      "question": "How many days of leave do I have left today?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "personal_record",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/reporting"
+      ],
+      "timings_ms": {
+        "retrieve": 41.24489999958314,
+        "version": 0.0048000074457377195,
+        "generate": 2274.781100015389,
+        "validate": 0.09249997674487531,
+        "total": 2316.3180999981705
+      },
+      "answer_text": "You can find your accrued leave days in the payroll system, which tracks and displays your accumulated days on every payslip.",
+      "passage_ids": [
+        "holiday-list/p1",
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "sabbatical/p2",
+        "sabbatical/p3"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-005",
+      "question": "How many days of annual leave am I entitled to?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "izin/yillik-hak"
+      ],
+      "timings_ms": {
+        "retrieve": 19.888299982994795,
+        "version": 0.006699992809444666,
+        "generate": 2199.2977999907453,
+        "validate": 0.10810000821948051,
+        "total": 2219.5021999941673
+      },
+      "answer_text": "Every employee is entitled to 18 business days of paid annual leave per year. This right accumulates as 1.5 business days for each month worked.",
+      "passage_ids": [
+        "izin/yillik-hak",
+        "izin/bildirim",
+        "izin/devir",
+        "izin/bakiye",
+        "hastalik/ucret",
+        "egitim-izni/konferans",
+        "egitim-izni/sinav-izni"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-006",
+      "question": "I was in the office on New Year's Day (1 January 2026). How much meal money goes onto my card for that day?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "yemek/2026/gunluk-tutar"
+      ],
+      "timings_ms": {
+        "retrieve": 47.10580001119524,
+        "version": 574.5700999977998,
+        "generate": 2563.190599990776,
+        "validate": 0.12280000373721123,
+        "total": 3185.2074999769684
+      },
+      "answer_text": "For every day worked starting from January 1, 2026, 335 TL is loaded onto the meal card. This amount is determined based on the day worked rather than the date the loading is performed.",
+      "passage_ids": [
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "egitim/2026/limit",
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri",
+        "hastalik/ucret"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-007",
+      "question": "For a course fee I paid on 31 December 2025, what is the yearly cap on training support?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "direct",
+      "tags": [
+        "versioned"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "egitim/2025/limit"
+      ],
+      "timings_ms": {
+        "retrieve": 53.50840001483448,
+        "version": 513.4047000028659,
+        "generate": 2499.7459999867715,
+        "validate": 0.1120000088121742,
+        "total": 3066.9815000146627
+      },
+      "answer_text": "The yearly cap for eligible training expenses incurred during the 2025 calendar year is 6,000 TL. This limit applies to the total of all eligible expenses made during the year, based on the date of the expenditure.",
+      "passage_ids": [
+        "egitim/2025/limit",
+        "egitim/basvuru",
+        "egitim/uygun-harcamalar",
+        "egitim-izni/konferans",
+        "yemek/2025/gunluk-tutar"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-008",
+      "question": "I left the office really late last night, do I get paid for that?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": false,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 31.952899997122586,
+        "version": 0.00580001506023109,
+        "generate": 5118.904300034046,
+        "validate": 0.27390001923777163,
+        "total": 5151.394399988931
+      },
+      "answer_text": "I could not produce a verified answer to this question. The closest clauses are listed below.",
+      "passage_ids": [
+        "fazla-mesai/karsilik",
+        "fazla-mesai/onay",
+        "uzaktan/yurtdisi",
+        "referans/odeme-kosulu",
+        "hastalik/ucret"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-009",
+      "question": "my stomach is really bad and i won't make it in tomorrow, who do i have to tell and by what time at the latest",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "hastalik/rapor-bildirimi"
+      ],
+      "timings_ms": {
+        "retrieve": 289.04340000008233,
+        "version": 0.005700014298781753,
+        "generate": 2495.3285999945365,
+        "validate": 0.13100000796839595,
+        "total": 2784.7140000085346
+      },
+      "answer_text": "Employees who cannot come to work due to illness must notify their manager by 10:00 AM on the same day. Additionally, the medical report must be uploaded to the Çalışan Portalı → İzinlerim → Rapor Yükle screen within 3 business days from the start date of the report.",
+      "passage_ids": [
+        "hastalik/rapor-bildirimi",
+        "uzaktan/yurtdisi",
+        "hastalik/ucret",
+        "yemek/kullanim",
+        "fazla-mesai/onay",
+        "fazla-mesai/karsilik"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-010",
+      "question": "How often can I work from home, and is there a limit?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.5,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "uzaktan/gun-sayisi",
+        "uzaktan/yurtdisi"
+      ],
+      "timings_ms": {
+        "retrieve": 44.55900000175461,
+        "version": 0.005099980626255274,
+        "generate": 2987.196200003382,
+        "validate": 0.13279999257065356,
+        "total": 3032.080999983009
+      },
+      "answer_text": "Office employees can work remotely for a maximum of 3 days per week. If you work from abroad, you are allowed a maximum of 25 business days per calendar year.",
+      "passage_ids": [
+        "uzaktan/gun-sayisi",
+        "uzaktan/ekipman",
+        "uzaktan/yurtdisi",
+        "fazla-mesai/onay",
+        "fazla-mesai/karsilik",
+        "hastalik/ucret"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-011",
+      "question": "I'm taking the PMP next week. If I don't come into the office that day, does it come out of my vacation days?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": false,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 90.40890002506785,
+        "version": 0.008200004231184721,
+        "generate": 2121.1624999996275,
+        "validate": 0.10570001904852688,
+        "total": 2211.952300014673
+      },
+      "answer_text": "The provided documents do not contain information regarding professional certification exams or the specific rules for taking time off for such events.",
+      "passage_ids": [
+        "hastalik/rapor-bildirimi",
+        "egitim-izni/konferans",
+        "uzaktan/gun-sayisi",
+        "uzaktan/ekipman",
+        "hastalik/ucret",
+        "uzaktan/yurtdisi"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-012",
+      "question": "What's the latest I can hand in the report?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "lexical_trap"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "masraf/beyan-suresi"
+      ],
+      "timings_ms": {
+        "retrieve": 21.272600017255172,
+        "version": 0.0050000089686363935,
+        "generate": 2388.219999993453,
+        "validate": 0.12290000449866056,
+        "total": 2409.835700003896
+      },
+      "answer_text": "The expense report must be submitted by the 10th of the month following the month in which the expense was incurred. Reports submitted after this date will only be paid with the approval of the unit director.",
+      "passage_ids": [
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri",
+        "hastalik/rapor-bildirimi",
+        "ise-baslangic/deneme-suresi",
+        "ise-baslangic/evraklar",
+        "hastalik/ucret",
+        "ekipman/iade"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-013",
+      "question": "how many tl a day goes onto my meal card",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "ambiguous",
+      "tags": [
+        "versioned",
+        "ascii"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "clarify",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": null,
+        "must_not_match_ok": null,
+        "clarify_ok": true
+      },
+      "follow_up": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "fallback": false,
+      "attempts": 0,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 20.901399984722957,
+        "version": 460.1957999984734,
+        "total": 481.1883000074886
+      },
+      "answer_text": "On what date did you work that day? []",
+      "passage_ids": [
+        "yemek/2025/gunluk-tutar",
+        "yemek/2026/gunluk-tutar",
+        "yemek/kullanim",
+        "hastalik/ucret",
+        "masraf/beyan-suresi",
+        "masraf/onay-limitleri"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-014",
+      "question": "how much net pay will land in my account this month",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "clarify",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": null,
+        "must_not_match_ok": null,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 0,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 20.236899988958612,
+        "version": 273.5491000057664,
+        "total": 293.86979999253526
+      },
+      "answer_text": "On what date did you work that day? []",
+      "passage_ids": [
+        "yemek/2026/gunluk-tutar",
+        "referans/tutar",
+        "referans/odeme-kosulu",
+        "yemek/2025/gunluk-tutar",
+        "bordro/erisim",
+        "bordro/itiraz",
+        "bordro/odeme-gunu"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-015",
+      "question": "How many weeks of maternity leave do I get?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 18.677599990041927,
+        "version": 0.0052000104915350676,
+        "generate": 1648.7645000161137,
+        "validate": 0.09479999425821006,
+        "total": 1667.7608000172768
+      },
+      "answer_text": "The provided documents do not contain information regarding maternity leave.",
+      "passage_ids": [
+        "hastalik/ucret",
+        "izin/yillik-hak",
+        "izin/bildirim",
+        "uzaktan/gun-sayisi",
+        "uzaktan/ekipman",
+        "uzaktan/yurtdisi"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "os-dev-016",
+      "question": "If I get married, how many days off do I get?",
+      "repeat": 1,
+      "collection": "ornek-sirket",
+      "family": "limits",
+      "tags": [],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 36.86860000016168,
+        "version": 0.004499976057559252,
+        "generate": 1828.6348000110593,
+        "validate": 0.08659999002702534,
+        "total": 1865.7852000033017
+      },
+      "answer_text": "The provided documents do not contain information regarding marriage leave or the number of days off granted for marriage.",
+      "passage_ids": [
+        "hastalik/ucret",
+        "izin/yillik-hak",
+        "izin/bildirim",
+        "izin/devir",
+        "izin/bakiye",
+        "egitim-izni/konferans",
+        "uzaktan/yurtdisi"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-005",
+      "question": "How much do I get as a referral bonus?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.5,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2-2"
+      ],
+      "timings_ms": {
+        "retrieve": 27.038700005505234,
+        "version": 0.0047000066842883825,
+        "generate": 2358.096599986311,
+        "validate": 0.1365999924018979,
+        "total": 2385.4490000230726
+      },
+      "answer_text": "You are awarded a $5,000 referral bonus for every new hire that comes from an employee referral. This bonus is available to all employees except for the founders.",
+      "passage_ids": [
+        "referral-bonuses/process",
+        "referral-bonuses/bonus",
+        "sourcing-candidates/p2-1",
+        "sourcing-candidates/p2-2"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-006",
+      "question": "how much does a technical employee with less than 5 years of experience earn",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "direct",
+      "tags": [
+        "ascii"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "salary-equity/rubric"
+      ],
+      "timings_ms": {
+        "retrieve": 24.60780000546947,
+        "version": 0.0048000074457377195,
+        "generate": 2316.559500002768,
+        "validate": 0.1260999997612089,
+        "total": 2341.48429997731
+      },
+      "answer_text": "A technical employee with less than 5 years of experience earns $100k. This amount is based on the standard salary table which categorizes employees by job description and years of experience.",
+      "passage_ids": [
+        "salary-equity/rubric",
+        "salary-equity/equity-trade",
+        "salary-equity/annual-adjustment",
+        "salary-equity/founders",
+        "salary-equity/equity-grant",
+        "referral-bonuses/process",
+        "referral-bonuses/bonus",
+        "salary-equity/vesting"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-007",
+      "question": "Our baby has just arrived, how long can I take off work without losing my pay?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "new-parent-leave/entitlement"
+      ],
+      "timings_ms": {
+        "retrieve": 21.567099989624694,
+        "version": 0.004499976057559252,
+        "generate": 2178.267000010237,
+        "validate": 0.09980000322684646,
+        "total": 2200.109800003702
+      },
+      "answer_text": "Clef offers all full-time employees 12 weeks of paid leave following the birth or adoption of a child. This leave must be used within one year of the birth or adoption.",
+      "passage_ids": [
+        "new-parent-leave/accrual",
+        "new-parent-leave/california",
+        "new-parent-leave/notice",
+        "new-parent-leave/entitlement",
+        "other-protected-absences/p1",
+        "sabbatical/p3"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-008",
+      "question": "If I took an online course, how much of the cost could I get back?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "continuing-education/learning-budget"
+      ],
+      "timings_ms": {
+        "retrieve": 19.60599998710677,
+        "version": 0.0050000089686363935,
+        "generate": 2237.436900002649,
+        "validate": 0.13279999257065356,
+        "total": 2257.3735999758355
+      },
+      "answer_text": "Each employee has an annual learning budget of $4,000 to cover costs such as tuition fees, courses, and other learning experiences. This budget is limited to $2,000 for employees who join the company during their first year or after May in a calendar year.",
+      "passage_ids": [
+        "continuing-education/learning-budget",
+        "continuing-education/learning-hours",
+        "continuing-education/speaker-support"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-009",
+      "question": "i referred a friend, if i leave two weeks after they start do i still get the money",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "colloquial",
+      "tags": [
+        "colloquial",
+        "ascii",
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "referral-bonuses/bonus"
+      ],
+      "timings_ms": {
+        "retrieve": 20.523500017588958,
+        "version": 0.0045000051613897085,
+        "generate": 2322.0382999861613,
+        "validate": 0.1306000049225986,
+        "total": 2342.866699997103
+      },
+      "answer_text": "To receive the referral bonus, the referring employee must still be employed at Clef for the first 30 days after the referred person starts their employment. Since you plan to leave two weeks after they start, you would not meet this requirement.",
+      "passage_ids": [
+        "referral-bonuses/bonus",
+        "continuing-education/learning-budget",
+        "continuing-education/learning-hours",
+        "referral-bonuses/process"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-010",
+      "question": "I'm going to a conference, will the company pay for my travel and hotel?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": false,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "continuing-education/speaker-support",
+        "continuing-education/learning-budget"
+      ],
+      "timings_ms": {
+        "retrieve": 20.31560000614263,
+        "version": 0.005099980626255274,
+        "generate": 3152.5789000152145,
+        "validate": 0.156299996888265,
+        "total": 3173.2366000069305
+      },
+      "answer_text": "If you are invited to speak at an industry conference, Clef covers flight and hotel expenses up to $1,000 per event, for up to 4 events per year. Alternatively, travel and hotel costs for industry conferences can be covered by your annual learning budget of $4,000.",
+      "passage_ids": [
+        "continuing-education/speaker-support",
+        "clef-offer-letter/p1-3",
+        "clef-offer-letter/p1-4",
+        "interview-process/p5",
+        "continuing-education/learning-budget",
+        "clef-offer-letter/p1-2"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-011",
+      "question": "How many days ahead do I have to tell the team, at the very least?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [],
+      "expected_kinds": [
+        "clarify"
+      ],
+      "kind": "clarify",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": null,
+        "must_not_match_ok": null,
+        "clarify_ok": false
+      },
+      "follow_up": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "working-remotely/extended-notice",
+        "sabbatical/p2"
+      ],
+      "timings_ms": {
+        "retrieve": 31.022900016978383,
+        "version": 0.0047000066842883825,
+        "generate": 2918.593900016276,
+        "validate": 0.22109999554231763,
+        "total": 2950.046999991173
+      },
+      "answer_text": "Could you please specify which type of notice you are referring to? [Remote work notice | Sabbatical leave notice]",
+      "passage_ids": [
+        "working-remotely/extended-approval",
+        "working-remotely/extended-notice",
+        "communication-and-transparency/p2-2",
+        "sabbatical/p2",
+        "onboarding/p6",
+        "onboarding/p7",
+        "onboarding/p8"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-012",
+      "question": "How many days of paid leave do I get per year?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer",
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 0.5,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/vacation",
+        "clef-offer-letter/p1-2"
+      ],
+      "timings_ms": {
+        "retrieve": 24.857300013536587,
+        "version": 0.0045000051613897085,
+        "generate": 2585.8698999800254,
+        "validate": 0.15189999248832464,
+        "total": 2611.0778999864124
+      },
+      "answer_text": "Clef provides 3 weeks (15 days) of paid annual leave every year. This leave accrues at a rate of 1.25 days for each month of work.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "holiday-list/p1",
+        "clef-offer-letter/p1-2",
+        "clef-offer-letter/p1-3",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "new-parent-leave/notice",
+        "new-parent-leave/accrual"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-013",
+      "question": "What happens if my illness goes on for a long time?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "ambiguous",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "answer",
+        "clarify"
+      ],
+      "kind": "answer",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/chronic-illness",
+        "vacation-sick/sick-leave"
+      ],
+      "timings_ms": {
+        "retrieve": 23.183599987532943,
+        "version": 0.0047000066842883825,
+        "generate": 3506.512300024042,
+        "validate": 0.12020001304335892,
+        "total": 3530.005100008566
+      },
+      "answer_text": "Employees with a chronic or fatal illness should discuss their needs for remote work, flexible hours, disability leave, and/or other types of support with their designated founder. Additionally, employees accumulate 1 hour of sick leave for every 30 hours worked, but they cannot accumulate more than 5 days of sick leave.",
+      "passage_ids": [
+        "vacation-sick/reporting",
+        "vacation-sick/chronic-illness",
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "clef-offer-letter/p1-2",
+        "sabbatical/p3",
+        "acknowledgment-of-receipt/p2-2",
+        "acknowledgment-of-receipt/p2-3"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-014",
+      "question": "how many sick days have i used so far this year",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "ascii"
+      ],
+      "expected_kinds": [
+        "personal_record"
+      ],
+      "kind": "personal_record",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": true,
+        "citation_precision": 1.0,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": false,
+      "attempts": 1,
+      "cited": [
+        "vacation-sick/reporting"
+      ],
+      "timings_ms": {
+        "retrieve": 27.89100000518374,
+        "version": 0.0048999791033566,
+        "generate": 2105.6354999891482,
+        "validate": 0.09740001405589283,
+        "total": 2133.825600001728
+      },
+      "answer_text": "You can find the information regarding your accumulated and used sick leave days in the payroll system, where these days are tracked and displayed on each payslip.",
+      "passage_ids": [
+        "vacation-sick/vacation",
+        "vacation-sick/sick-leave",
+        "vacation-sick/reporting",
+        "clef-offer-letter/p1-2",
+        "clef-offer-letter/p1-3",
+        "sabbatical/p2",
+        "sabbatical/p3"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-015",
+      "question": "Do we get a meal card for lunch, and how much is it per day?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 26.32210002047941,
+        "version": 0.0052000104915350676,
+        "generate": 2294.083299988415,
+        "validate": 0.19840002642013133,
+        "total": 2320.8766999887303
+      },
+      "answer_text": "I could not produce a verified answer to this question. The closest clauses are listed below.",
+      "passage_ids": [
+        "welcome-to-clef/p2-2",
+        "continuing-education/speaker-support",
+        "sourcing-candidates/p2-1",
+        "referral-bonuses/process",
+        "onboarding/p6"
+      ],
+      "answer_lang": "en"
+    },
+    {
+      "question_id": "clef-dev-016",
+      "question": "If I work overtime, do I get paid extra for it?",
+      "repeat": 1,
+      "collection": "clef",
+      "family": "limits",
+      "tags": [
+        "cross_collection_trap"
+      ],
+      "expected_kinds": [
+        "no_basis"
+      ],
+      "kind": "no_basis",
+      "checks": {
+        "kind_ok": true,
+        "citation_hit": null,
+        "citation_precision": null,
+        "must_include_ok": true,
+        "must_not_match_ok": true,
+        "clarify_ok": null
+      },
+      "follow_up": null,
+      "fallback": true,
+      "attempts": 2,
+      "cited": [],
+      "timings_ms": {
+        "retrieve": 24.084300006506965,
+        "version": 0.0050000089686363935,
+        "generate": 2409.9505999765825,
+        "validate": 0.17740001203492284,
+        "total": 2434.4691000005696
+      },
+      "answer_text": "I could not produce a verified answer to this question. The closest clauses are listed below.",
+      "passage_ids": [
+        "new-parent-leave/california",
+        "working-remotely/extended-definition",
+        "working-remotely/extended-approval",
+        "working-remotely/coworking-subsidy",
+        "working-remotely/regular-one-on-ones",
+        "continuing-education/learning-budget",
+        "continuing-education/learning-hours",
+        "sabbatical/p1"
+      ],
+      "answer_lang": "en"
+    }
+  ]
+}
