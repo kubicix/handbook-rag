@@ -65,7 +65,7 @@ function Write-Summary([string]$Path) {
 }
 
 # Environment variables this script sets are restored when it ends, so the caller's shell is unchanged.
-$touched = "LLM_PROVIDER", "K_CONTEXT", "CANDIDATE_DEPTH", "RETRIEVAL_METHOD", "CHUNKER", "VERSION_TRIGGER_RANK",
+$touched = "LLM_PROVIDER", "K_CONTEXT", "CANDIDATE_DEPTH", "RETRIEVAL_METHOD", "RETRIEVAL_METHOD_EN", "CHUNKER", "VERSION_TRIGGER_RANK",
     "LLM_REASONING_EFFORT", "EMBED_MODEL", "LLM_MODEL", "PYTHONUTF8", "ES_URL", "LLM_BASE_URL", "EMBED_BASE_URL"
 $saved = @{}
 foreach ($name in $touched) { $saved[$name] = [Environment]::GetEnvironmentVariable($name) }
@@ -76,7 +76,7 @@ try {
 
     # Settings of the published configuration, set explicitly so an edited .env cannot change them.
     if ($Mode -eq "live") {
-        $env:LLM_PROVIDER = "openai_compat"; $env:K_CONTEXT = "5"; $env:CANDIDATE_DEPTH = "20"; $env:RETRIEVAL_METHOD = "hybrid"
+        $env:LLM_PROVIDER = "openai_compat"; $env:K_CONTEXT = "5"; $env:CANDIDATE_DEPTH = "20"; $env:RETRIEVAL_METHOD = "hybrid"; $env:RETRIEVAL_METHOD_EN = "dense"
     } else {
         $env:LLM_PROVIDER = "stub"; $env:K_CONTEXT = "400"; $env:CANDIDATE_DEPTH = "400"; $env:RETRIEVAL_METHOD = "bm25"
     }

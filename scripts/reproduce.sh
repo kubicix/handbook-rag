@@ -37,7 +37,7 @@ run() { echo "+ $*"; "$@"; }
 COMPOSE_LLM_BASE_URL=http://host.docker.internal:11434/v1
 # Settings of the published configuration, set explicitly so an edited .env cannot change them.
 if [ "$MODE" = live ]; then
-  export LLM_PROVIDER=openai_compat K_CONTEXT=5 CANDIDATE_DEPTH=20 RETRIEVAL_METHOD=hybrid
+  export LLM_PROVIDER=openai_compat K_CONTEXT=5 CANDIDATE_DEPTH=20 RETRIEVAL_METHOD=hybrid RETRIEVAL_METHOD_EN=dense
 else
   export LLM_PROVIDER=stub K_CONTEXT=400 CANDIDATE_DEPTH=400 RETRIEVAL_METHOD=bm25
 fi

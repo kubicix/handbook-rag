@@ -41,7 +41,7 @@ class ChatSpy:
 
 
 def samples_settings(es_url: str, retrieval_method: str = "bm25") -> Settings:
-    # Stub runs search with BM25: stub dense scores are trigram-hash noise.
+    # Stub runs search with BM25 for both languages: stub dense scores are trigram-hash noise.
     return Settings(
         _env_file=None,
         es_url=es_url,
@@ -49,6 +49,7 @@ def samples_settings(es_url: str, retrieval_method: str = "bm25") -> Settings:
         k_context=400,
         candidate_depth=400,
         retrieval_method=retrieval_method,  # type: ignore[arg-type]
+        retrieval_method_en=retrieval_method,  # type: ignore[arg-type]
         data_dir=DATA,
         stub_script=SCRIPT,
     )

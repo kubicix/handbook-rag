@@ -40,6 +40,7 @@ services:
       CANDIDATE_DEPTH: ${CANDIDATE_DEPTH:-20}
       VERSION_TRIGGER_RANK: ${VERSION_TRIGGER_RANK:-2}
       RETRIEVAL_METHOD: ${RETRIEVAL_METHOD:-hybrid}
+      RETRIEVAL_METHOD_EN: ${RETRIEVAL_METHOD_EN:-dense}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
