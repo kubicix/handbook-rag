@@ -8,7 +8,7 @@ from handbook_rag.eval.retrieval_eval import RetrievalReport, RetrievalRow
 from handbook_rag.eval.runinfo import RunInfo
 
 
-def make_info(questions_sha256: str) -> RunInfo:
+def make_info(questions_sha256: str, question_lang: str = "tr") -> RunInfo:
     return RunInfo(
         date="2026-12-04",
         commit="abc123",
@@ -23,6 +23,7 @@ def make_info(questions_sha256: str) -> RunInfo:
         prompt_version="p0",
         hardware="RTX 4070 12 GB",
         repeats=1,
+        question_lang=question_lang,
     )
 
 
@@ -32,6 +33,7 @@ def make_run(
     method: str = "hybrid",
     chunker: str = "clause",
     questions_sha256: str = "q" * 64,
+    question_lang: str = "tr",
 ) -> RetrievalReport:
     rows = [
         RetrievalRow(
@@ -46,7 +48,9 @@ def make_run(
         for qid, rank in ranks.items()
     ]
     config = {"lang": "tr", "chunker": chunker, "depth": 10, "candidate_depth": 20}
-    return RetrievalReport(info=make_info(questions_sha256), config=config, rows=rows)
+    return RetrievalReport(
+        info=make_info(questions_sha256, question_lang), config=config, rows=rows
+    )
 
 
 # Hit@3 per question: q1 a-only, q2 b-only, q3 both, q4 neither (rank 4 is not a Hit@3), q5 a-only.
@@ -180,3 +184,34 @@ def test_cli_compare_rejects_k_below_one(
             main(["eval", "compare", "--a", path, "--b", path, "--k", k])
         assert exit_.value.code == 2
         assert "at least 1" in capsys.readouterr().err
+
+
+def test_compare_across_languages_needs_pair_by_id() -> None:
+    tr = make_run(A, questions_sha256="tr-hash")
+    en = make_run(B, questions_sha256="en-hash", question_lang="en")
+    with pytest.raises(ValueError, match="different question files"):
+        compare_runs(tr, en)
+    paired = compare_runs(tr, en, pair_by_id=True)
+    assert (paired.n, paired.only_a, paired.only_b, paired.same) == (5, 2, 1, 2)
+
+
+def test_pair_by_id_still_needs_the_same_question_ids() -> None:
+    tr = make_run(A, questions_sha256="tr-hash")
+    en = make_run({**B, "q6": 1}, questions_sha256="en-hash", question_lang="en")
+    with pytest.raises(ValueError, match="question IDs differ"):
+        compare_runs(tr, en, pair_by_id=True)
+
+
+def test_cli_compare_pair_by_id(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    a = _write(tmp_path / "tr.json", make_run(A, questions_sha256="tr-hash"))
+    b = _write(tmp_path / "en.json", make_run(B, questions_sha256="en-hash", question_lang="en"))
+    assert main(["eval", "compare", "--a", a, "--b", b]) == 2
+    assert "different question files" in capsys.readouterr().err
+    assert main(["eval", "compare", "--a", a, "--b", b, "--pair-by-id"]) == 0
+    out = capsys.readouterr().out
+    assert "paired by question ID across question files" in out
+    assert "question language: tr" in out and "question language: en" in out
+    assert "paired (only a / only b / same): 2 / 1 / 2" in out
+    same = _write(tmp_path / "same.json", make_run(A))
+    assert main(["eval", "compare", "--a", same, "--b", same, "--pair-by-id"]) == 0
+    assert "paired by question ID across question files" not in capsys.readouterr().out

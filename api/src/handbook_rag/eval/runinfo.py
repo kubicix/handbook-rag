@@ -8,7 +8,8 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel
 
-from handbook_rag.answer.prompts import PROMPT_VERSION
+from handbook_rag.answer.language import QuestionLang
+from handbook_rag.answer.prompts import PROMPTS
 from handbook_rag.config import Settings
 from handbook_rag.eval.freeze import corpus_tree_sha256, file_sha256
 
@@ -29,6 +30,7 @@ class RunInfo(BaseModel):
     prompt_version: str
     hardware: str
     repeats: int
+    question_lang: str = "tr"  # results files from before M7 carry no language: Turkish
 
 
 def _git(repo: Path, *args: str) -> str | None:
@@ -92,10 +94,25 @@ async def _digests(settings: Settings) -> tuple[str, str, str, str]:
     return (settings.embed_model, embed, settings.llm_model, llm)
 
 
+def question_path(repo: Path, split: str, question_lang: QuestionLang = "tr") -> Path:
+    """The question file of a split: `{split}.jsonl`, or `{split}-en.jsonl` for English."""
+    suffix = "-en" if question_lang == "en" else ""
+    return repo / "eval" / "questions" / f"{split}{suffix}.jsonl"
+
+
 async def collect_run_info(
-    settings: Settings, split: str, repeats: int = 1, *, repo: Path
+    settings: Settings,
+    split: str,
+    repeats: int = 1,
+    *,
+    repo: Path,
+    question_lang: QuestionLang = "tr",
 ) -> RunInfo:
-    """Stamp for a run in `repo`: git state, corpus and question hashes, models, hardware."""
+    """Stamp for a run in `repo`: git state, corpus and question hashes, models, hardware.
+
+    The question hash is that of the file for `question_lang`; the prompt version is the one
+    that language runs with.
+    """
     commit, dirty = git_state(repo)
     embed_model, embed_digest, llm_model, llm_digest = await _digests(settings)
     return RunInfo(
@@ -103,13 +120,14 @@ async def collect_run_info(
         commit=commit,
         dirty=dirty,
         corpus_sha256=corpus_tree_sha256(settings.data_dir),
-        questions_sha256=file_sha256(repo / "eval" / "questions" / f"{split}.jsonl"),
+        questions_sha256=file_sha256(question_path(repo, split, question_lang)),
         split=split,
         embed_model=embed_model,
         embed_digest=embed_digest,
         llm_model=llm_model,
         llm_digest=llm_digest,
-        prompt_version=PROMPT_VERSION,
+        prompt_version=PROMPTS[question_lang][0],
         hardware=os.environ.get("HANDBOOK_HARDWARE") or UNKNOWN,
         repeats=repeats,
+        question_lang=question_lang,
     )

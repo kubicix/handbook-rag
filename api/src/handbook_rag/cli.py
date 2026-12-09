@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+from handbook_rag.answer.language import QuestionLang
 from handbook_rag.answer.pipeline import AnswerPipeline
 from handbook_rag.config import Settings, get_settings
 from handbook_rag.corpus.clef_import import import_clef
@@ -22,7 +23,7 @@ from handbook_rag.eval.retrieval_eval import (
     run_retrieval_eval,
     select_cross_lingual,
 )
-from handbook_rag.eval.runinfo import RunInfo, collect_run_info, git_state
+from handbook_rag.eval.runinfo import RunInfo, collect_run_info, git_state, question_path
 from handbook_rag.index.es import make_es
 from handbook_rag.index.indexer import CHUNKERS, ingest
 from handbook_rag.llm.factory import make_clients
@@ -78,7 +79,7 @@ METHODS = ("bm25", "dense", "hybrid")
 async def _retrieval_report(
     args: argparse.Namespace, repo: Path, settings: Settings
 ) -> RetrievalReport:
-    questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
+    questions = load_questions(question_path(repo, args.split, _question_lang(args)))
     scored = [q for q in questions if q.gold_clause_ids]
     skipped = 0
     if args.index_lang != args.lang:
@@ -87,7 +88,9 @@ async def _retrieval_report(
     es = make_es(settings)
     try:
         search = SearchService(es, make_clients(settings)[1], settings)
-        info = await collect_run_info(settings, args.split, repo=repo)
+        info = await collect_run_info(
+            settings, args.split, repo=repo, question_lang=_question_lang(args)
+        )
         rows = await run_retrieval_eval(
             search,
             scored,
@@ -112,6 +115,11 @@ async def _retrieval_report(
     return RetrievalReport(info=info, config=config, rows=rows)
 
 
+def _question_lang(args: argparse.Namespace) -> QuestionLang:
+    """The --question-lang of a run; Turkish when the namespace was built without it."""
+    return "en" if getattr(args, "question_lang", "tr") == "en" else "tr"
+
+
 def _final_refusals(repo: Path) -> list[str]:
     """Reasons a --final run may not start: unfrozen sets or corpus, or a dirty tree."""
     messages = check_frozen(repo)
@@ -130,7 +138,10 @@ def _out_label(out: Path, repo: Path) -> str:
 
 
 def _split_refusal(args: argparse.Namespace) -> str | None:
-    """Why the split/--final combination is refused, if it is."""
+    """Why the split/--final or the question/index language combination is refused, if it is."""
+    index_lang = getattr(args, "index_lang", None) or getattr(args, "lang", "tr")
+    if _question_lang(args) == "en" and index_lang == "en":
+        return "English questions run on the Turkish index only"
     if args.split == "test" and not args.final:
         return "test split needs --final and a line in eval/TEST_RUNS.md"
     if args.final and args.split != "test":
@@ -160,6 +171,8 @@ def _run_context(args: argparse.Namespace, what: str) -> tuple[Path, Settings] |
 
 
 def _log_test_run(repo: Path, info: RunInfo, kind: str, out: Path) -> None:
+    if info.question_lang == "en":
+        kind = f"{kind} (en)"
     line = f"| {info.date} | {info.commit} | {kind} | {_out_label(out, repo)} |"
     with (repo / TEST_RUNS).open("a", encoding="utf-8", newline="\n") as log:
         log.write(line + "\n")
@@ -186,14 +199,16 @@ def retrieval_command(args: argparse.Namespace) -> int:
 
 
 async def _answer_report(args: argparse.Namespace, repo: Path, settings: Settings) -> AnswerReport:
-    questions = load_questions(repo / "eval" / "questions" / f"{args.split}.jsonl")
+    questions = load_questions(question_path(repo, args.split, _question_lang(args)))
     es = make_es(settings)
     try:
         chat, embedder = make_clients(settings)
         pipeline = AnswerPipeline(
             SearchService(es, embedder, settings), chat, CorpusStore(settings.data_dir), settings
         )
-        info = await collect_run_info(settings, args.split, args.repeats, repo=repo)
+        info = await collect_run_info(
+            settings, args.split, args.repeats, repo=repo, question_lang=_question_lang(args)
+        )
         rows = await run_answer_eval(pipeline, questions, repeats=args.repeats)
     finally:
         await es.close()
@@ -277,6 +292,7 @@ def _positive_int(text: str) -> int:
 def _run_line(label: str, path: Path, report: RetrievalReport) -> str:
     config = report.config
     parts = [f"{key}: {config[key]}" for key in ("lang", "chunker", "depth", "candidate_depth")]
+    parts.append(f"question language: {report.info.question_lang}")
     parts.append(f"embedding: {report.info.embed_model}")
     return f"- {label}: {path.name} ({', '.join(parts)})"
 
@@ -293,6 +309,10 @@ def _compare_markdown(
         _run_line("a", args.a, a),
         _run_line("b", args.b, b),
         "",
+    ]
+    if args.pair_by_id and a.info.questions_sha256 != b.info.questions_sha256:
+        lines += ["paired by question ID across question files", ""]
+    lines += [
         f"Hit@{result.k} a: {result.hits_a}/{result.n}, b: {result.hits_b}/{result.n}",
         f"paired (only a / only b / same): {result.only_a} / {result.only_b} / {result.same}",
         f"net wins: {net}",
@@ -305,7 +325,7 @@ def compare_command(args: argparse.Namespace) -> int:
     """Run `eval compare`: paired Hit@k counts of two result files; exit 2 when they cannot pair."""
     try:  # pydantic's ValidationError is a ValueError
         a, b = load_report(args.a), load_report(args.b)
-        result = compare_runs(a, b, method=args.method, k=args.k)
+        result = compare_runs(a, b, method=args.method, k=args.k, pair_by_id=args.pair_by_id)
     except (OSError, ValueError) as error:
         print(f"cannot compare: {error}", file=sys.stderr)
         return 2
@@ -382,6 +402,13 @@ def main(argv: list[str] | None = None) -> int:
         "run on the English index and only Clef questions with English gold are scored.",
     )
     retrieval_cmd.add_argument(
+        "--question-lang",
+        choices=("tr", "en"),
+        default="tr",
+        help="Language of the questions: tr reads eval/questions/<split>.jsonl, en reads "
+        "<split>-en.jsonl. English questions run on the Turkish index only (keep --lang tr).",
+    )
+    retrieval_cmd.add_argument(
         "--chunker", choices=CHUNKERS, default=None, help="Default: the CHUNKER setting."
     )
     retrieval_cmd.add_argument(
@@ -395,6 +422,13 @@ def main(argv: list[str] | None = None) -> int:
     answers_cmd = eval_commands.add_parser("answers", help="Run the answer pipeline on a split.")
     answers_cmd.add_argument("--split", choices=("dev", "test"), required=True)
     answers_cmd.add_argument("--final", action="store_true", help="Required for the test split.")
+    answers_cmd.add_argument(
+        "--question-lang",
+        choices=("tr", "en"),
+        default="tr",
+        help="Language of the questions: tr reads eval/questions/<split>.jsonl, en reads "
+        "<split>-en.jsonl and runs prompt p7.",
+    )
     answers_cmd.add_argument("--repeats", type=_positive_int, default=3)
     answers_cmd.add_argument("--out", type=Path, required=True, help="JSON results file.")
     answers_cmd.add_argument("--repo", type=Path, help="Repository root (default: found upward).")
@@ -408,6 +442,11 @@ def main(argv: list[str] | None = None) -> int:
     compare_cmd.add_argument("--b", type=Path, required=True, help="Second JSON results file.")
     compare_cmd.add_argument("--method", choices=METHODS, default="hybrid")
     compare_cmd.add_argument("--k", type=_positive_int, default=3)
+    compare_cmd.add_argument(
+        "--pair-by-id",
+        action="store_true",
+        help="Pair by question ID even when the question files differ (Turkish and English).",
+    )
     args = parser.parse_args(argv)
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:

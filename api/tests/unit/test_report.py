@@ -263,3 +263,12 @@ def test_test_runs_line_uses_the_repo_relative_path(tmp_path: Path) -> None:
     from handbook_rag.cli import _out_label
 
     assert _out_label(tmp_path / "eval" / "runs" / "a.json", tmp_path) == "eval/runs/a.json"
+
+
+def test_report_header_names_the_question_language() -> None:
+    report = make_report([row("q1", "hybrid", 1)])
+    assert "- question language: tr" in render_retrieval_markdown(report)
+    english = report.model_copy(
+        update={"info": report.info.model_copy(update={"question_lang": "en"})}
+    )
+    assert "- question language: en" in render_retrieval_markdown(english)

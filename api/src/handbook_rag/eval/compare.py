@@ -35,17 +35,24 @@ def _outcomes(report: RetrievalReport, method: str, k: int, label: str) -> dict[
 
 
 def compare_runs(
-    a: RetrievalReport, b: RetrievalReport, *, method: str = "hybrid", k: int = 3
+    a: RetrievalReport,
+    b: RetrievalReport,
+    *,
+    method: str = "hybrid",
+    k: int = 3,
+    pair_by_id: bool = False,
 ) -> CompareResult:
     """Join the `method` rows of two runs on question_id and count Hit@k outcomes.
 
     Raises ValueError when the runs used different question files, lack the method, or scored
-    different question sets.
+    different question sets. With `pair_by_id` the question files may differ (the Turkish and
+    the English file of a split); the question IDs must still match.
     """
-    if a.info.questions_sha256 != b.info.questions_sha256:
+    if not pair_by_id and a.info.questions_sha256 != b.info.questions_sha256:
         raise ValueError(
             "runs used different question files (questions_sha256 differs: "
-            f"{a.info.questions_sha256} and {b.info.questions_sha256})"
+            f"{a.info.questions_sha256} and {b.info.questions_sha256}); "
+            "use --pair-by-id to pair the Turkish and English files by question ID"
         )
     first = _outcomes(a, method, k, "a")
     second = _outcomes(b, method, k, "b")

@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from handbook_rag.answer.language import QuestionLang
+from handbook_rag.answer.language import QuestionLang, detect_question_language
 from handbook_rag.answer.pipeline import AnswerPipeline
 from handbook_rag.answer.schema import AskRequest, AskResponse, Clarification, Kind
 from handbook_rag.answer.validation import numeral_readings, numerals
@@ -143,7 +143,9 @@ def _linked_clause_ids(resp: AskResponse) -> list[str]:
     return list(dict.fromkeys(ids))
 
 
-async def _follow_up_checks(pipeline: AnswerPipeline, q: Question) -> Checks | None:
+async def _follow_up_checks(
+    pipeline: AnswerPipeline, q: Question, lang: QuestionLang
+) -> Checks | None:
     follow = q.follow_up
     if follow is None:
         return None
@@ -157,15 +159,23 @@ async def _follow_up_checks(pipeline: AnswerPipeline, q: Question) -> Checks | N
         follow.must_not_match,
         None,
         second,
+        lang,
     )
 
 
 async def _run_once(pipeline: AnswerPipeline, q: Question, repeat: int) -> AnswerRow:
     resp = await pipeline.ask(AskRequest(collection_id=q.collection, question=q.question))
+    lang = detect_question_language(q.question)  # the language the answer is written in
     checks = check_answer(
-        q.expected_kinds, q.gold_clause_ids, q.must_include, q.must_not_match, q.clarify_gold, resp
+        q.expected_kinds,
+        q.gold_clause_ids,
+        q.must_include,
+        q.must_not_match,
+        q.clarify_gold,
+        resp,
+        lang,
     )
-    follow_up = await _follow_up_checks(pipeline, q) if resp.kind == "clarify" else None
+    follow_up = await _follow_up_checks(pipeline, q, lang) if resp.kind == "clarify" else None
     return AnswerRow(
         question_id=q.id,
         question=q.question,
@@ -189,7 +199,11 @@ async def _run_once(pipeline: AnswerPipeline, q: Question, repeat: int) -> Answe
 async def run_answer_eval(
     pipeline: AnswerPipeline, questions: Sequence[Question], repeats: int = 3
 ) -> list[AnswerRow]:
-    """One row per question and repeat; a clarify response gets the question's `follow_up`."""
+    """One row per question and repeat; a clarify response gets the question's `follow_up`.
+
+    Each row, and its follow-up, is scored in the language of the question; the follow-up
+    request repeats the original question, so its answer is in that language too.
+    """
     return [
         await _run_once(pipeline, q, repeat) for q in questions for repeat in range(1, repeats + 1)
     ]

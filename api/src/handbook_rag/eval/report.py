@@ -31,6 +31,7 @@ def _header(title: str, info: RunInfo, config: dict[str, Any]) -> list[str]:
         f"- embedding model: {info.embed_model} ({info.embed_digest})",
         f"- generation model: {info.llm_model} ({info.llm_digest})",
         f"- prompt version: {info.prompt_version}",
+        f"- question language: {info.question_lang}",
         f"- hardware: {info.hardware}",
         f"- repeats: {info.repeats}",
     ]
