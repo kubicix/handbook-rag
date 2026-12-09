@@ -18,6 +18,7 @@ dependencies = [
 
 [project.scripts]
 handbook-rag = "handbook_rag.cli:main"
+handbook-rag-mcp = "handbook_rag.mcp_server:main"
 
 [dependency-groups]
 dev = [
@@ -27,6 +28,10 @@ dev = [
     "ruff>=0.17,<0.18",
     "mypy>=2.4,<2.5",
     "types-pyyaml>=6.0,<6.1",
+    {include-group = "mcp"},
+]
+mcp = [
+    "mcp>=2.3,<2.4",
 ]
 
 [build-system]

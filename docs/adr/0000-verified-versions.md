@@ -34,6 +34,7 @@ resolved release from `api/uv.lock`.
 | types-pyyaml | not listed | 6.0.12.20261122 | pypi.org/pypi/types-pyyaml |
 | opentelemetry-sdk | 1.45.x | 1.45.3 | pypi.org/pypi/opentelemetry-sdk |
 | opentelemetry-exporter-otlp-proto-http | not listed | 1.45.3 | pypi.org/pypi/opentelemetry-exporter-otlp-proto-http |
+| mcp (MCP Python SDK; dependency group `mcp` only, not in the API image) | not listed | 2.3.0 (MIT, released 2026-10-02; looked up 2026-12-09) | pypi.org/pypi/mcp |
 | grafana/otel-lgtm (Compose profile `obs`) | not listed | 0.42.0 (pushed 2026-12-04) | hub.docker.com/v2/repositories/grafana/otel-lgtm/tags; image not pulled yet |
 | uv | 0.13.x | 0.11.7 installed (see deviations) | `uv --version` |
 | Node | `^24.15` | 24.22.1 | `node --version` |

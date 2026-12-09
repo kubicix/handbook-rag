@@ -17,12 +17,10 @@ from handbook_rag.api.errors import (
     install_handlers,
 )
 from handbook_rag.api.models import (
-    ClauseInDoc,
     ClauseView,
     CompareRequest,
     CompareResponse,
-    OriginalText,
-    clef_source_url,
+    build_clause_view,
 )
 from handbook_rag.config import Settings, get_settings
 from handbook_rag.corpus.model import CollectionInfo
@@ -150,23 +148,6 @@ def create_app(
         found = store.clause(collection_id, clause_id, lang)
         if found is None:
             raise UnknownClause(f"unknown clause {clause_id!r} in {collection_id!r}")
-        english = store.clause(collection_id, clause_id, "en") if lang == "tr" else None
-        original = (
-            OriginalText(lang="en", heading=english.heading, text=english.text)
-            if english is not None and found.translation_status != "original"
-            else None
-        )
-        # The link names the English file of the same document, even for clauses the
-        # translation split differently from the original.
-        source = english or next(iter(store.document(collection_id, found.doc_id, "en")), None)
-        return ClauseView(
-            **{k: getattr(found, k) for k in ClauseView.model_fields if hasattr(found, k)},
-            source_url=clef_source_url(source) if collection_id == "clef" else None,
-            document=[
-                ClauseInDoc(clause_id=c.clause_id, heading=c.heading, text=c.text)
-                for c in store.document(collection_id, found.doc_id, lang)
-            ],
-            original=original,
-        )
+        return build_clause_view(store, collection_id, found, lang)
 
     return app

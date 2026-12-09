@@ -48,3 +48,21 @@ def hit(clause_id: str, text: str = "Metin.", **kw) -> Hit:
     )
     base.update(kw)
     return Hit(**base)
+
+
+class FakeSearch:
+    """Records the keyword arguments of every `search` call and returns canned hits."""
+
+    def __init__(self, hits: list[Hit] | None = None) -> None:
+        self.hits = hits if hits is not None else []
+        self.calls: list[dict[str, Any]] = []
+        self.error: Exception | None = None
+
+    def fail_with(self, error: Exception) -> None:
+        self.error = error
+
+    async def search(self, **kwargs: Any) -> list[Hit]:
+        self.calls.append(kwargs)
+        if self.error is not None:
+            raise self.error
+        return list(self.hits)

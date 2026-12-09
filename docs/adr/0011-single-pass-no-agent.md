@@ -13,6 +13,10 @@ One pass. The pipeline retrieves once (twice when a date selects a clause versio
 generates once, and retries generation at most once when validation fails (ADR 0007). The
 model never chooses what to retrieve.
 
+The MCP server (`handbook_rag.mcp_server`, milestone M6) is how an agent uses this project.
+It offers read-only search and clause tools, and the agent that calls them brings its own
+model and its own loop. The demo's own pipeline stays single-pass.
+
 ## Measured cost of the single pass
 
 Final test run (`docs/results/M3-answers.md`, 288 answers, `gemma4:12b` on an RTX 4070
