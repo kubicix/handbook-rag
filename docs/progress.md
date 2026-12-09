@@ -32,6 +32,17 @@
 - M4 Task 7: Angular reading guide ([angular-notes](angular-notes.md)). O8 done on 2026-12-06:
   the owner read the guide next to the code and answered its eight questions, so M5 may list
   Angular as claimed.
+- M5: clean-clone reproduction scripts with a stub and a live run that end in `REPRODUCE OK`;
+  the dev retrieval counts matched M2 exactly and the dev answer kind accuracy matched M3 at
+  27/32 ([results](results/M5-reproduction.md)). Also the failure-scenario table, the claims
+  sheet, the README, the CI pipeline with caching, and CodeQL for Python and
+  JavaScript/TypeScript. The history scan (gitleaks and a text search) found nothing on
+  2026-12-09. The demo video (O6) follows from the owner; `docs/publishing.md` lists the
+  remaining owner steps. The Deferred-from-M2 item on duplicate `timings_ms` keys is
+  resolved: the keys are `retrieve`, `version`, `generate`, `validate` and `total`, summed
+  per name. The `[M5]` items deferred from M1 are done: the README and the claims sheet state
+  that the Clef translations and the M3 faithfulness labels were set by Claude on the owner's
+  delegation.
 
 ## Deferred from M0
 

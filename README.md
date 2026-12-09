@@ -61,7 +61,7 @@ three passages; the clause the answer cites is marked in each column.
 | M2 Retrieval | Implemented and measured on dev and test ([results](docs/results/M2-retrieval.md)) |
 | M3 Grounded answers | Implemented and measured on dev and test; faithfulness 84/96 supported, labelled by Claude on the owner's delegation ([results](docs/results/M3-answers.md)) |
 | M4 Angular demo | Implemented and locally verified; 5 of 6 browser flows pass with the live model ([results](docs/results/M4-ui.md)) |
-| M5 Showcase | In progress; the clean-clone reproduction is recorded ([results](docs/results/M5-reproduction.md)) |
+| M5 Showcase | Implemented; the clean-clone run reproduced the M2 dev retrieval counts exactly and the M3 dev answer kind accuracy of 27/32 ([results](docs/results/M5-reproduction.md)); adds the failure-scenario table, claims sheet, README, CI and CodeQL; the demo video follows from the owner |
 
 ## Quick start
 
