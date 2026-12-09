@@ -7,6 +7,7 @@ import pytest
 from elasticsearch import AsyncElasticsearch
 from test_ask import DATA, SCRIPT, samples_settings
 
+from handbook_rag.answer.language import QuestionLang
 from handbook_rag.answer.pipeline import AnswerPipeline
 from handbook_rag.answer.schema import (
     AskRequest,
@@ -61,7 +62,7 @@ class _Scripted:
         return self.responses.pop(0)
 
 
-def _response(text: str, *, clarify: bool = False) -> AskResponse:
+def _response(text: str, *, clarify: bool = False, lang: QuestionLang = "tr") -> AskResponse:
     prompt = ClarificationPrompt(
         question="Which one?",
         expects="option",
@@ -81,6 +82,7 @@ def _response(text: str, *, clarify: bool = False) -> AskResponse:
         trace_id=None,
         model="stub",
         prompt_version="p",
+        answer_lang=lang,
     )
 
 
@@ -95,11 +97,21 @@ def _question(text: str, include: list[str], **extra: Any) -> Question:
 
 async def test_english_rows_are_scored_with_english_number_formats() -> None:
     english = _question("How much is the fee, in total?", ["6000"])
-    rows = await run_answer_eval(_Scripted(_response("The fee is 6,000 TL.")), [english], repeats=1)
-    assert rows[0].checks.must_include_ok is True
+    reply = _response("The fee is 6,000 TL.", lang="en")
+    rows = await run_answer_eval(_Scripted(reply), [english], repeats=1)
+    assert rows[0].checks.must_include_ok is True and rows[0].answer_lang == "en"
     turkish = _question("Ücret toplam ne kadar?", ["6000"])
     rows = await run_answer_eval(_Scripted(_response("Ücret 6,000 TL.")), [turkish], repeats=1)
     assert rows[0].checks.must_include_ok is False  # Turkish reads "6,000" as six
+    assert rows[0].answer_lang == "tr"
+
+
+async def test_rows_record_and_score_the_language_the_pipeline_answered_in() -> None:
+    """An English question the pipeline answered in Turkish (p4) is scored and recorded as tr."""
+    english = _question("How much is the fee, in total?", ["6000"])
+    rows = await run_answer_eval(_Scripted(_response("Ücret 6,000 TL.")), [english], repeats=1)
+    assert rows[0].answer_lang == "tr"
+    assert rows[0].checks.must_include_ok is False  # read the Turkish way, not re-detected
 
 
 async def test_english_follow_up_is_scored_in_the_language_of_the_question() -> None:
@@ -112,6 +124,8 @@ async def test_english_follow_up_is_scored_in_the_language_of_the_question() -> 
         "When do we get the promotion?", [], expected_kinds=["clarify"], clarify_gold=gold,
         follow_up=follow,
     )  # fmt: skip
-    scripted = _Scripted(_response("", clarify=True), _response("It is 6,000 TL."))
+    scripted = _Scripted(
+        _response("", clarify=True, lang="en"), _response("It is 6,000 TL.", lang="en")
+    )
     rows = await run_answer_eval(scripted, [english], repeats=1)
     assert rows[0].follow_up is not None and rows[0].follow_up.must_include_ok is True
