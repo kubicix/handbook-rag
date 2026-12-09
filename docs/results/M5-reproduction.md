@@ -29,11 +29,15 @@ The second clone was made after a review fix to the scripts (the model warm-ups 
 before their first use, and `EMBED_BASE_URL` is now set explicitly for the host-side
 evaluation). Its Elasticsearch volume was removed first, so the index was built from scratch.
 
-After the final review, commit `5f0845d` changed only the stub path of both scripts: the
-evaluation refusal check now runs only when `uv` is present and requires both exit code 2 and
-the text "stub mode cannot measure". A third clone at `5f0845d` (new Elasticsearch volume, no
+After the final review, commit `5f0845d` changed the stub path of both scripts, their header
+comments, and the Git file mode of `reproduce.sh` (now executable): the evaluation refusal
+check now runs only when `uv` is present and requires both exit code 2 and the text "stub mode
+cannot measure". No line of the live path changed. A third clone at `5f0845d` (new Elasticsearch volume, no
 `.env`) gave `REPRODUCE OK` in stub mode with both twins: `reproduce.ps1 stub` in 35 s and
-`reproduce.sh stub` in 31 s. The live path is unchanged since `49f0ab5`.
+`reproduce.sh stub` in 31 s. In the same clone, `reproduce.sh stub` with `uv` removed from
+`PATH` printed "skipped: uv not found" and `REPRODUCE OK` in 27 s, and `reproduce.sh live`
+gave `REPRODUCE OK` in 154 s with the same counts as the PowerShell live run above
+(retrieval identical to M2 dev; kind accuracy 27/32, citation hit 19/25, fallback 1/32).
 
 Stub mode proves the wiring only: the stack starts, `ingest` indexes 346 passages, the ready
 check passes, and the smoke question gets a scripted `answer` citing `bordro/erisim`. The

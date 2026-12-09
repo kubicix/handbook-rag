@@ -48,23 +48,23 @@ word "production" appears only in the "What this is and is not" block.
   `eval/runs/`; render both reports to `eval/runs/*.md`; print the two summary
   tables and `REPRODUCE OK`. The scripts never use `--final`.
 
-- [ ] **Step 1: Write both scripts.** They fail on the first error, print each
+- [x] **Step 1: Write both scripts.** They fail on the first error, print each
   command before running it, and in `live` mode check that the embedding and
   generation models are present at the model endpoint before starting.
-- [ ] **Step 2: Reproduce from a clean clone.** Clone the repository into a new
+- [x] **Step 2: Reproduce from a clean clone.** Clone the repository into a new
   directory (`git clone <path> ../handbook-rag-clean`), run `./scripts/reproduce.ps1 stub`,
   then `./scripts/reproduce.ps1 live` on the owner's machine.
   Expected: `REPRODUCE OK` twice. Anything that had to be fixed by hand (a missing
   file, an undocumented variable) is a defect: fix it in the repository and start
   again from a new clone.
-- [ ] **Step 3: Compare with the recorded dev results.** Retrieval counts on dev must
+- [x] **Step 3: Compare with the recorded dev results.** Retrieval counts on dev must
   equal the M2 dev run of the chosen configuration exactly. Answer kind accuracy may
   differ by run-to-run variation; record both counts.
-- [ ] **Step 4: Write `docs/results/M5-reproduction.md`.** Date, commit, the clone
+- [x] **Step 4: Write `docs/results/M5-reproduction.md`.** Date, commit, the clone
   path used, wall-clock duration of each step, the first-run downloads with sizes
   (Docker images, the two models), the comparison of Step 3, and every manual fix
   that was needed before the run went through.
-- [ ] **Step 5: Commit.** `git commit -m "build: add clean-clone reproduction scripts and record"`
+- [x] **Step 5: Commit.** `git commit -m "build: add clean-clone reproduction scripts and record"`
 
 ---
 
@@ -79,7 +79,7 @@ word "production" appears only in the "What this is and is not" block.
   row per scenario of design section 11; `Level` is `unit`, `integration` or
   `browser`; `File` is a repository-relative link.
 
-- [ ] **Step 1: Write the failing guard test**
+- [x] **Step 1: Write the failing guard test**
 
 ```python
 def rows():   # parses the first table of docs/testing.md into dicts
@@ -95,7 +95,7 @@ def test_every_named_test_exists_in_the_named_file():
         assert f"def {name}(" in source or f"test('{name}'" in source, r
 ```
 
-- [ ] **Step 2: Write `docs/testing.md`.** Map each scenario to the test that pins it.
+- [x] **Step 2: Write `docs/testing.md`.** Map each scenario to the test that pins it.
   The tests already exist in M2 to M4, for example: "Model returns an unknown clause
   ID" → `test_retry_carries_the_violation_and_succeeds` and
   `test_second_failure_gives_the_fallback` in `api/tests/unit/test_generate_validated.py`;
@@ -105,8 +105,8 @@ def test_every_named_test_exists_in_the_named_file():
   test `a failed request keeps the question and retry succeeds`. Below the table,
   describe the three test levels, the `live` marker, and how to run each level.
   Where a scenario has no test yet, write the test in its owning module first.
-- [ ] **Step 3: Run.** `uv run pytest tests/unit/test_docs_testing.py -v`. Expected: 2 passed.
-- [ ] **Step 4: Commit.** `git commit -m "docs: map failure scenarios to tests with a guard"`
+- [x] **Step 3: Run.** `uv run pytest tests/unit/test_docs_testing.py -v`. Expected: 2 passed.
+- [x] **Step 4: Commit.** `git commit -m "docs: map failure scenarios to tests with a guard"`
 
 ---
 
@@ -122,7 +122,7 @@ def test_every_named_test_exists_in_the_named_file():
   linked results file. (2) "Not claimed", copied from design section 15 and
   extended with anything the results did not support.
 
-- [ ] **Step 1: Write the failing guard test**
+- [x] **Step 1: Write the failing guard test**
 
 ```python
 def test_every_claimed_value_occurs_in_its_source():
@@ -135,7 +135,7 @@ def test_claims_never_say_production():
     assert "production" not in body.lower()
 ```
 
-- [ ] **Step 2: Write the claims table from the results files.** Candidate rows, each
+- [x] **Step 2: Write the claims table from the results files.** Candidate rows, each
   only if its results file supports it: corpus size (documents, clauses, languages);
   question-set sizes and the freeze; Hit@3 and MRR of the three methods on test with
   counts; the chunker and embedder ablation outcome, including "not separated" where
@@ -144,11 +144,11 @@ def test_claims_never_say_production():
   with the hardware; number of automated tests; number of failure scenarios with
   tests; number of ADRs. Do not round in a flattering direction and do not drop a
   row because the number is weak; move it to the "What missed" section of the README.
-- [ ] **Step 3: Write the "Not claimed" part.** Start from design section 15. Add
+- [x] **Step 3: Write the "Not claimed" part.** Start from design section 15. Add
   Angular unless M4 Task 7 Step 2 is done, MCP unless M6 is done, and reranking
   unless ADR 0012 adopted it.
-- [ ] **Step 4: Run.** Expected: 2 passed.
-- [ ] **Step 5: Commit.** `git commit -m "docs: add claims sheet checked against results files"`
+- [x] **Step 4: Run.** Expected: 2 passed.
+- [x] **Step 5: Commit.** `git commit -m "docs: add claims sheet checked against results files"`
 
 ---
 
@@ -197,7 +197,7 @@ def test_claims_never_say_production():
   19. **Development notes**: built with Claude Code; question sets written with AI
       assistance and reviewed by the owner.
 
-- [ ] **Step 1: Write the failing guard test**
+- [x] **Step 1: Write the failing guard test**
 
 ```python
 SECTIONS = ["What this is and is not", "Demo", "Status", "Quick start", "Try these questions",
@@ -225,14 +225,14 @@ def test_readme_numbers_come_from_the_claims_sheet():
         assert value in claimed, value
 ```
 
-- [ ] **Step 2: Write the README** from the results files and `docs/claims.md`. Copy
+- [x] **Step 2: Write the README** from the results files and `docs/claims.md`. Copy
   tables from the rendered reports. Keep paragraphs short; put detail behind links to
   `docs/results/`. Follow the tone of the Ledgerline README: plain statements, misses
   named with their cause.
-- [ ] **Step 3: Run.** `uv run pytest tests/unit/test_readme.py -v`. Expected: 4 passed.
+- [x] **Step 3: Run.** `uv run pytest tests/unit/test_readme.py -v`. Expected: 4 passed.
 - [ ] **Step 4: Read the rendered README once on GitHub's preview or a Markdown
   viewer.** Check that Mermaid diagrams render, tables fit, and images show.
-- [ ] **Step 5: Commit.** `git commit -m "docs: final README with evaluation, failure scenarios and measurements"`
+- [x] **Step 5: Commit.** `git commit -m "docs: final README with evaluation, failure scenarios and measurements"`
 
 ---
 
@@ -247,16 +247,16 @@ def test_readme_numbers_come_from_the_claims_sheet():
   CodeQL for Python and JavaScript/TypeScript on push to `main` and weekly;
   `docs/publishing.md` as a checklist for the owner.
 
-- [ ] **Step 1: Finish CI.** Add dependency caching for uv and npm, a concurrency
+- [x] **Step 1: Finish CI.** Add dependency caching for uv and npm, a concurrency
   group that cancels superseded runs, and the guard tests of Tasks 2 to 4 to the
   `test` job (they are ordinary unit tests). Add `codeql.yml`.
-- [ ] **Step 2: Scan the history before it becomes public.**
+- [x] **Step 2: Scan the history before it becomes public.**
   `git log -p | grep -inE "api[_-]?key|secret|token|password|C:\\\\Users"` and a run of
   `gitleaks detect` (via its Docker image). Expected: no findings other than the
   placeholder values of `.env.example`. History is not rewritten in this project
   (results files cite commit SHAs), so a finding stops the task: report the commit
   and the line to the owner, who decides how to handle it before the first push.
-- [ ] **Step 3: Write `docs/publishing.md`.** Checklist: licences present (`LICENSE`,
+- [x] **Step 3: Write `docs/publishing.md`.** Checklist: licences present (`LICENSE`,
   the CC BY note in `data/` and `eval/`, `LICENSE-CC0.txt` for Clef); repository
   description "Turkish RAG over employee handbooks: hybrid retrieval, cited answers,
   reproducible evaluation"; topics `rag`, `retrieval-augmented-generation`,
@@ -269,5 +269,5 @@ def test_readme_numbers_come_from_the_claims_sheet():
   Grafana. He adds the link to the README Demo section.
 - [ ] **Step 5: Owner (O7).** Kubilay creates the GitHub repository, pushes, sets
   description and topics, and checks the badges. An agent does not push.
-- [ ] **Step 6: Update the README Status row for M5 and commit.**
+- [x] **Step 6: Update the README Status row for M5 and commit.**
   `git commit -m "ci: complete pipeline, add CodeQL and publishing checklist"`
