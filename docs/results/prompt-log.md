@@ -50,9 +50,9 @@ Results files are `docs/results/data/m7-dev-en-*.json` with a rendered `.md` bes
 
 The rule is the one at the top of this page, run on English dev only. An English iteration
 would be p8, then p9 and so on (p5 and p6 are taken), and a rejected iteration keeps its
-number. A new version was to be written only if the English dev answers showed a failure
-about the English instructions: an answer not in English, a Turkish system or menu name
-translated, or clarify options not in English.
+number. A new version was to be written only if p7 showed a failure about the English
+instructions on English dev: an answer partly in Turkish, labels in Turkish, or translated
+menu names.
 
 | Version | Change | Retrieval | Kind | must_not_match | must_include | Kept |
 |---|---|---|---:|---:|---:|---|

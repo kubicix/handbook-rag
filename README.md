@@ -263,7 +263,7 @@ sequenceDiagram
     participant S as Search service
     participant M as Model endpoint
     C->>P: POST /api/ask
-    Note over P: Stage 0, detect the language; stage 1, validate input
+    Note over P: Stage 0, detect the language, then stage 1, validate input
     P->>S: Stage 2, retrieve (hybrid for Turkish, dense for English, top K_CONTEXT)
     S->>M: embed the question
     S-->>P: passages of the selected collection
@@ -700,8 +700,9 @@ the project; the demo's own pipeline stays single-pass
   [What missed](#what-missed)).
 - **Language detection is a word-list rule.** It knows Turkish and English only. ASCII-typed
   Turkish with English HR words can be read as English, and an English question such as
-  "Is remote work allowed?" as Turkish; the answer then comes in the other language with the
-  same citations. English answers over the English Clef originals were not measured
+  "Is remote work allowed?" as Turkish; the answer then comes in the other language, with
+  that language's prompt and retrieval method, and its citations are still Turkish clause
+  IDs. English answers over the English Clef originals were not measured
   ([ADR 0013](docs/adr/0013-english-questions.md)).
 - **No authentication, no user accounts, no document upload, no streaming,** and no
   conversation memory beyond one clarification turn.

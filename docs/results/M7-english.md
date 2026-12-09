@@ -19,7 +19,9 @@ use 32 questions. Most intervals overlap. No number here is a pass or fail crite
 are English translations of the frozen Turkish sets, written by Claude, with the same IDs,
 gold clauses and expected kinds, so an English run pairs with a Turkish run question by
 question. The owner read both sets side by side with the Turkish ones and approved the
-freeze (owner task O9, manifest version 3). Where English loses an ambiguity that the
+freeze (owner task O9, manifest version 3); the task review of the matching patterns and
+of the parity with the Turkish sets was delegated to Claude, as the manifest entry states.
+Where English loses an ambiguity that the
 Turkish question has, the `notes` field says so with the prefix `translation:` (decision
 D6); six questions carry such a note: `os-dev-003`, `os-dev-012`, `clef-test-001`,
 `clef-test-030`, `clef-test-041` and `clef-test-043`.
@@ -270,10 +272,11 @@ configuration and still differ in two checks (`os-dev-002` and `clef-dev-010`), 
 hybrid run is at an earlier commit. The choice of dense rests on the retrieval rule above,
 not on these answer numbers.
 
-**No p8 was needed.** Task 7 Step 5 of the plan called for a new English prompt only if the
-dev answers showed a failure about the English instructions. None did: every English answer
-is in English, Turkish system and menu names are kept, and the clarify option labels are
-English. p7 is final ([prompt log](prompt-log.md)).
+**No p8 was needed.** Task 7 Step 5 of the plan allowed a new English prompt only if p7
+showed a failure about the English instructions (an answer partly in Turkish, labels in
+Turkish, translated menu names). None did: every English dev answer is in English, Turkish
+system and menu names are kept, and the clarify option labels are English. p7 is final
+([prompt log](prompt-log.md)).
 
 ## Date questions on non-versioned questions
 
@@ -340,9 +343,10 @@ results files do not record the violation codes, and the fallbacks were not repl
 their causes are not confirmed. Five of the seven name a number other than a year in the
 question ("31 December 2025", "7,500 TL", "the 7th", "16 february 2026", "20-24 October
 2025"); in M3, replays tied this pattern to the rule that allows only four-digit years from
-the question (ADR 0007), so that cause is likely for these five. `os-test-011`, `os-test-013`,
-`os-test-022` and `os-test-024` also fell back in the Turkish M3 run. No cause is recorded
-for `clef-test-016` and `clef-test-026`.
+the question (ADR 0007). Four of the five, `os-test-011`, `os-test-013`, `os-test-022` and
+`os-test-024`, also fell back in the Turkish M3 run, so that cause is likely for them.
+`os-test-009` got the right kind in the Turkish run with the same date in the question, so
+its cause is open, as are those of `clef-test-016` and `clef-test-026`.
 
 **Ambiguous questions answered for one reading:** `os-test-026` (expense approval, not
 training-support approval), `os-test-028` (the meal-card balance, not the leave balance),
@@ -406,8 +410,9 @@ Recorded during M7 and not fixed; each is a boundary of what the numbers above s
 **Language detection.**
 
 - ASCII-typed Turkish that uses English HR nouns ("leave talebim onaylanmadi", "salary
-  advance alabilir miyim") is detected as English and gets an English answer. The citations
-  are the same. No dev question gave evidence to tune on, and requiring two domain nouns
+  advance alabilir miyim") is detected as English and gets an English answer, with the
+  English prompt and dense retrieval; its citations are still Turkish clause IDs. No dev
+  question gave evidence to tune on, and requiring two domain nouns
   would break short English questions such as "Vacation policy?".
 - A short ASCII-typed Turkish question that uses "paid", "holidays" or "weekends" can be
   detected as English.
@@ -415,7 +420,9 @@ Recorded during M7 and not fixed; each is a boundary of what the numbers above s
   allowed?", is detected as Turkish.
 - Very short ASCII-typed Turkish fragments that contain "a", "an" or "it" can be detected as
   English, now that "is" counts for neither language.
-- Detection covers Turkish and English only; any other language is answered as Turkish.
+- The rule knows Turkish and English only. A question in another language is read as
+  Turkish unless it has enough words from the English list; a short one with "a" or "it" can
+  be read as English.
 
 **Numbers in English answers (ADR 0007).**
 

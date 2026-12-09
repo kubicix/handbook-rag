@@ -80,7 +80,7 @@ here; the README lists them under "What missed".
 | An MCP server exposes three read-only tools (list collections, search a collection, read a clause) over the same search service. | exposes three read-only tools | results/M6-mcp.md |
 | Tried from Claude Code, the client answered the 2025 training-limit question through the server: it called `search_handbook` and cited the expected clause. | `egitim/2025/limit`. Result: as expected. | results/M6-mcp.md |
 | The English question sets (32 dev, 96 test) are translations of the frozen Turkish sets, written by Claude, with the same IDs, gold clauses and expected kinds. | written by Claude, with the same IDs, | results/M7-english.md |
-| The owner read the English sets beside the Turkish ones and approved their freeze (O9, manifest version 3). | The owner read both sets side by side with the Turkish ones and approved the | results/M7-english.md |
+| The owner read the English sets beside the Turkish ones and approved their freeze (O9, manifest version 3); the task review of the matching patterns and of the parity with the Turkish sets was delegated to Claude. | The owner read both sets side by side with the Turkish ones and approved the | results/M7-english.md |
 | Language detection on English dev and Turkish dev: every question is detected in its own language. | all 32 Turkish questions are detected as Turkish and all 32 English | results/M7-english.md |
 | Language detection on test, run once with the final detector before the English test runs: every question is detected in its own language. | 96 of 96 Turkish test questions were detected as Turkish and 96 of 96 | results/M7-english.md |
 | On Turkish dev, the M7 code returns the same kinds and checks as the M3 rehearsal (repeat 1, paired by question). | the returned kind and 0 differ in any check | results/M7-english.md |
@@ -155,9 +155,9 @@ Added from the results:
   Turkish index only; the M2 cross-lingual run is the only measurement across indexes.
 - A translation of the corpus. Clauses are never translated, and every citation of an
   English answer is a Turkish clause ID.
-- That language detection works beyond Turkish and English. Any other language is treated as
-  Turkish, and the detector has known limits for mixed and very short questions
-  (`docs/results/M7-english.md`).
+- That language detection works beyond Turkish and English. A question in another language
+  is read as Turkish unless it has enough words from the English list, and the detector has
+  known limits for mixed and very short questions (`docs/results/M7-english.md`).
 - That English questions are answered better than Turkish ones. The English test kind
   accuracy is higher, but the runs differ in prompt, retrieval method and question wording at
   once, and on dev the order is reversed.

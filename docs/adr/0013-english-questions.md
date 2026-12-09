@@ -57,10 +57,12 @@ Two choices were made by the owner during M7 and depart from the plan:
 - **A `lang` field in the request.** Detection needs no client change, so the demo page, the
   MCP server and the evaluation harness keep working unchanged. A field would also let a
   client ask for an English answer to a Turkish question, which is a full English mode.
-- **Translating the corpus,** that is, an English index of the Örnek Şirket clauses with a
-  full English mode. It doubles the corpus to review and changes the corpus hash; clauses
-  stay Turkish, and every citation stays a Turkish clause ID.
-- **UI-only internationalisation.** It changes labels, not answers.
+- **Translating the corpus,** that is, a full English mode with the 38 Örnek Şirket clauses
+  translated. It changes the corpus and its hash and adds translated clauses to review; the
+  project keeps clauses in their original language, and every citation stays a Turkish
+  clause ID.
+- **UI-only internationalisation.** Translating the interface labels does not answer an
+  English question in English.
 
 ## Consequences
 
@@ -73,9 +75,10 @@ Two choices were made by the owner during M7 and depart from the plan:
 - The detector has known limits: ASCII-typed Turkish with English HR nouns, or with "paid",
   "holidays" or "weekends", can be read as English; an English question such as "Is remote
   work allowed?" can be read as Turkish; very short ASCII Turkish fragments with "a", "an"
-  or "it" can be read as English. A misread question gets an answer in the other language
-  with the same citations. Any language other than Turkish and English is treated as
-  Turkish.
+  or "it" can be read as English. A misread question gets an answer in the other language,
+  with that language's prompt and retrieval method; its citations are still Turkish clause
+  IDs. The rule knows Turkish and English only: a question in another language is read as
+  Turkish unless it has enough words from the English list.
 - Two retrieval methods serve the answer path, one per language. The compare panel of the
   demo still shows all three rankings.
 - English answers over the English Clef originals are not measured; English questions
